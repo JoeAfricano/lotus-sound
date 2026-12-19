@@ -57,7 +57,7 @@
       <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelected" Color="#FFFFFFFF"/>
       <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
       <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPointerOver" Color="#14F2A7BE"/>
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#1FE0408A"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#2AE0408A"/>
       <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#2EE0408A"/>
       <Thickness x:Key="TopNavigationViewItemContentPresenterMargin">10,0,14,0</Thickness>
       <Style x:Key="GlassCardStyle" TargetType="Border">

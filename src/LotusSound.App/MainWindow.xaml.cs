@@ -38,7 +38,7 @@ public sealed partial class MainWindow : Window
 
         foreach (var section in viewModel.Items)
         {
-            var item = new NavigationViewItem { Content = section.Title, Tag = section.Key, Icon = new FontIcon { Glyph = section.Glyph } };
+            var item = new NavigationViewItem { Content = new TabHeader(section.Glyph, section.Title), Tag = section.Key };
             AutomationProperties.SetAutomationId(item, section.AutomationId);
             AutomationProperties.SetName(item, section.Title);
             Nav.MenuItems.Add(item);
@@ -53,6 +53,7 @@ public sealed partial class MainWindow : Window
     {
         if (args.SelectedItem is not NavigationViewItem { Tag: string key } item) return;
         var section = ViewModel.Find(key);
+        foreach (var other in Nav.MenuItems.OfType<NavigationViewItem>()) (other.Content as TabHeader)?.SetSelected(other == item);
         ViewModel.Selected = section;
         if (!views.TryGetValue(key, out var view))
             views[key] = view = key switch
