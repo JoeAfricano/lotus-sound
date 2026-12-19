@@ -85,6 +85,48 @@
           </StackPanel>
         </Border>
       </Grid>
+
+      <!-- M4: teach the Realtek switch once, then switch with one button (experimental, ADR-003). -->
+      <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind Retask.IsAvailable, Mode=OneWay}" AutomationProperties.AutomationId="RetaskCard" MaxWidth="1000" HorizontalAlignment="Left">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <FontIcon Glyph="&#xE7F6;" FontSize="20" Foreground="{StaticResource PinkBrush}"/>
+            <TextBlock Text="{x:Bind Retask.Title}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+            <Border Background="{StaticResource PillBrush}" CornerRadius="8" Padding="8,2" VerticalAlignment="Center">
+              <TextBlock Text="{x:Bind Retask.Badge}" FontSize="10" FontWeight="SemiBold" CharacterSpacing="60" Foreground="{StaticResource RoseBrush}"/>
+            </Border>
+          </StackPanel>
+          <TextBlock Text="{x:Bind Retask.Intro}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" LineHeight="20"/>
+
+          <StackPanel Spacing="10" Visibility="{x:Bind Retask.ShowTeach, Mode=OneWay}">
+            <TextBlock Text="{x:Bind Retask.StepText, Mode=OneWay}" FontSize="14" Foreground="{StaticResource TextBrush}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="RetaskStep"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button Content="{x:Bind Retask.StartLabel}" Click="OnTeachStart" Style="{StaticResource AccentButtonStyle}" Visibility="{x:Bind Retask.ShowStart, Mode=OneWay}" AutomationProperties.AutomationId="RetaskStart"/>
+              <Button Content="{x:Bind Retask.FinishLabel}" Click="OnTeachFinish" Style="{StaticResource AccentButtonStyle}" Visibility="{x:Bind Retask.ShowFinish, Mode=OneWay}" AutomationProperties.AutomationId="RetaskFinish"/>
+              <Button Content="{x:Bind Retask.OpenConsoleLabel}" Click="OnOpenConsole" AutomationProperties.AutomationId="RetaskOpenConsole"/>
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Spacing="10" Visibility="{x:Bind Retask.ShowSwitch, Mode=OneWay}">
+            <TextBlock Text="{x:Bind Retask.CurrentText, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource RoseBrush}" AutomationProperties.AutomationId="RetaskNow"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button Click="OnUseSpeakers" IsEnabled="{x:Bind Retask.CanSwitch, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.AutomationId="RetaskUseSpeakers">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE7F5;" FontSize="16"/><TextBlock Text="{x:Bind Retask.SpeakersLabel}"/></StackPanel>
+              </Button>
+              <Button Click="OnUseHeadphones" IsEnabled="{x:Bind Retask.CanSwitch, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.AutomationId="RetaskUseHeadphones">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE7F6;" FontSize="16"/><TextBlock Text="{x:Bind Retask.HeadphonesLabel}"/></StackPanel>
+              </Button>
+              <Button Content="{x:Bind Retask.ForgetLabel}" Click="OnForget" IsEnabled="{x:Bind Retask.CanSwitch, Mode=OneWay}" AutomationProperties.AutomationId="RetaskForget"/>
+            </StackPanel>
+          </StackPanel>
+
+          <ProgressBar IsIndeterminate="{x:Bind Retask.IsBusy, Mode=OneWay}" Visibility="{x:Bind Retask.IsBusy, Mode=OneWay}"/>
+          <StackPanel Orientation="Horizontal" Spacing="10" Visibility="{x:Bind Retask.HasResult, Mode=OneWay}">
+            <Ellipse Width="10" Height="10" Fill="{x:Bind app:StateBrush.For(Retask.ResultState), Mode=OneWay}" VerticalAlignment="Center"/>
+            <TextBlock Text="{x:Bind Retask.ResultText, Mode=OneWay}" FontSize="13" Foreground="{StaticResource TextBrush}" TextWrapping="WrapWholeWords" MaxWidth="900" AutomationProperties.AutomationId="RetaskResult"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

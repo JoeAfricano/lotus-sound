@@ -9,16 +9,43 @@ namespace LotusSound.App.Views;
 /// <summary>Conexões (M2). Drag and drop only carries the role name; the ViewModel decides what it means.</summary>
 public sealed partial class ConnectionsView : UserControl
 {
-    public ConnectionsView(ConnectionsViewModel viewModel)
+    public ConnectionsView(ConnectionsViewModel viewModel, RetaskViewModel retask)
     {
         ViewModel = viewModel;
+        Retask = retask;
+        retask.Changed += (_, _) => _ = viewModel.RefreshAsync();
         InitializeComponent();
         Root.DataContext = viewModel;
     }
 
     public ConnectionsViewModel ViewModel { get; }
+    public RetaskViewModel Retask { get; }
 
-    private void OnLoaded(object sender, RoutedEventArgs e) => ViewModel.Activate();
+    private void OnLoaded(object sender, RoutedEventArgs e) { ViewModel.Activate(); _ = Retask.RefreshAsync(); }
+
+    private async void OnTeachStart(object sender, RoutedEventArgs e) => await Retask.StartTeachingAsync();
+    private async void OnTeachFinish(object sender, RoutedEventArgs e) => await Retask.FinishTeachingAsync();
+    private void OnOpenConsole(object sender, RoutedEventArgs e) => Retask.OpenConsole();
+    private void OnForget(object sender, RoutedEventArgs e) => Retask.Forget();
+    private void OnUseSpeakers(object sender, RoutedEventArgs e) => _ = ConfirmAndUse(LotusSound.Core.Realtek.OutputTarget.Speakers);
+    private void OnUseHeadphones(object sender, RoutedEventArgs e) => _ = ConfirmAndUse(LotusSound.Core.Realtek.OutputTarget.Headphones);
+
+    /// <summary>Nothing changes in Windows without this confirmation (master prompt 7.2).</summary>
+    private async Task ConfirmAndUse(LotusSound.Core.Realtek.OutputTarget target)
+    {
+        try
+        {
+            var dialog = new ContentDialog
+            {
+                XamlRoot = XamlRoot, Title = Retask.ConfirmTitle,
+                Content = new TextBlock { Text = Retask.ConfirmText, TextWrapping = TextWrapping.WrapWholeWords, MaxWidth = 420 },
+                PrimaryButtonText = Retask.ConfirmLabel, CloseButtonText = Retask.CancelLabel, DefaultButton = ContentDialogButton.Close,
+                RequestedTheme = ElementTheme.Dark,
+            };
+            if (await dialog.ShowAsync() == ContentDialogResult.Primary) await Retask.UseAsync(target);
+        }
+        catch (Exception ex) { Infrastructure.Logging.LogSetup.Error(ex, "Switch confirmation failed"); }
+    }
     private void OnUnloaded(object sender, RoutedEventArgs e) { if (!IsLoaded) ViewModel.Deactivate(); }
     private void OnUndo(object sender, RoutedEventArgs e) => ViewModel.Undo();
 

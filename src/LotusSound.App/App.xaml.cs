@@ -70,12 +70,18 @@ public partial class App : Application
         collection.AddSingleton<HomeViewModel>();
         collection.AddSingleton<LotusSound.Core.Connections.IPortDeclarationStore, SqlitePortDeclarationStore>();
         collection.AddSingleton<ConnectionsViewModel>();
+        collection.AddSingleton<LotusSound.Core.Realtek.IRealtekDeviceReader, LotusSound.Infrastructure.Realtek.RealtekRegistryReader>();
+        collection.AddSingleton<LotusSound.Core.Realtek.ILearnedRetaskStore, LotusSound.Infrastructure.Realtek.SqliteLearnedRetaskStore>();
+        collection.AddSingleton<LotusSound.Core.Realtek.IRealtekConsole, LotusSound.Infrastructure.Realtek.RealtekConsoleAutomation>();
+        collection.AddSingleton(sp => new LotusSound.Core.Realtek.RetaskService(sp.GetRequiredService<LotusSound.Core.Realtek.IRealtekDeviceReader>(), sp.GetRequiredService<LotusSound.Core.Realtek.IRealtekConsole>(),
+            sp.GetRequiredService<LotusSound.Core.Realtek.ILearnedRetaskStore>(), sp.GetRequiredService<IAudioEndpointReader>(), sp.GetRequiredService<OperationJournal>(), TimeProvider.System));
+        collection.AddSingleton<RetaskViewModel>();
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
 
         try
         {
-            window = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<ConnectionsViewModel>());
+            window = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>());
             window.Closed += (_, _) => { Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
             window.Activate();
         }

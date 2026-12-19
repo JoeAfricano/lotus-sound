@@ -28,4 +28,12 @@
     <ProjectReference Include="../LotusSound.Core/LotusSound.Core.csproj"/>
     <ProjectReference Include="../LotusSound.Infrastructure/LotusSound.Infrastructure.csproj"/>
   </ItemGroup>
+  <!-- The elevated helper (ADR-005) is built with the app and copied next to it. -->
+  <ItemGroup>
+    <ProjectReference Include="../LotusSound.Elevated/LotusSound.Elevated.csproj" ReferenceOutputAssembly="false" Private="false"/>
+  </ItemGroup>
+  <Target Name="CopyElevatedHelper" AfterTargets="Build">
+    <ItemGroup><ElevatedFiles Include="../LotusSound.Elevated/bin/$(Configuration)/net10.0-windows/LotusSound.Elevated.*"/></ItemGroup>
+    <Copy SourceFiles="@(ElevatedFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true"/>
+  </Target>
 </Project>

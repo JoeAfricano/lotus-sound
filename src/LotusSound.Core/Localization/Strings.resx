@@ -109,4 +109,42 @@
   <data name="Case_NoDetection_Title" xml:space="preserve"><value>Sem detecção de conectores</value></data>
   <data name="Case_NoDetection_Text" xml:space="preserve"><value>O driver não informa os conectores. O Lotus Sound segue o que você indicar, e tudo aparece como não verificado.</value></data>
   <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. O Windows não consegue escolher entre eles; quem decide é o driver de som.</value></data>
+  <data name="Action_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Retask_Title" xml:space="preserve"><value>Trocar fone e caixa sem abrir o Realtek</value></data>
+  <data name="Retask_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>
+  <data name="Retask_Intro" xml:space="preserve"><value>Ensine uma vez: o Lotus Sound observa a troca que você faz no Realtek Audio Console e depois faz a mesma escolha nele sozinho. Não precisa de administrador e o som não é reiniciado. O Realtek pode aparecer na tela por alguns segundos.</value></data>
+  <data name="Retask_Step1" xml:space="preserve"><value>Passo 1: abra o Realtek em Configurações avançadas do dispositivo, deixe os conectores do jeito que você usa a caixa e toque em Gravar caixa.</value></data>
+  <data name="Retask_Step2" xml:space="preserve"><value>Passo 2: no mesmo lugar do Realtek, mude o conector para o jeito que você usa o fone. Depois toque em Gravar fone.</value></data>
+  <data name="Retask_Start" xml:space="preserve"><value>Gravar caixa</value></data>
+  <data name="Retask_Finish" xml:space="preserve"><value>Gravar fone</value></data>
+  <data name="Retask_OpenConsole" xml:space="preserve"><value>Abrir o Realtek</value></data>
+  <data name="Retask_UseSpeakers" xml:space="preserve"><value>Usar caixa</value></data>
+  <data name="Retask_UseHeadphones" xml:space="preserve"><value>Usar fone</value></data>
+  <data name="Retask_Forget" xml:space="preserve"><value>Ensinar de novo</value></data>
+  <data name="Retask_Now" xml:space="preserve"><value>Agora: {0}</value></data>
+  <data name="Retask_Now_Unknown" xml:space="preserve"><value>não reconhecido</value></data>
+  <data name="Retask_Confirm_Title" xml:space="preserve"><value>Trocar agora?</value></data>
+  <data name="Retask_Confirm_Text" xml:space="preserve"><value>O Lotus Sound vai abrir o Realtek Audio Console e fazer a mesma escolha que você ensinou. Depois confere pelos conectores que o Windows mostra. Se não funcionar, ele volta sozinho como estava.</value></data>
+  <data name="Retask_Confirm_Go" xml:space="preserve"><value>Trocar</value></data>
+  <data name="Retask_Working" xml:space="preserve"><value>Trocando pelo Realtek…</value></data>
+  <data name="Retask_Learned" xml:space="preserve"><value>Aprendido. Você mudou {0} conector(es) no Realtek entre caixa e fone. Agora é só usar os botões.</value></data>
+  <data name="Retask_Result_Done" xml:space="preserve"><value>Pronto: {0}. Conferido pelos conectores que o Windows mostra.</value></data>
+  <data name="Retask_Result_AlreadyThere" xml:space="preserve"><value>Já está em {0}. Nada foi mudado.</value></data>
+  <data name="Retask_Result_NotLearned" xml:space="preserve"><value>Ensine a troca primeiro.</value></data>
+  <data name="Retask_Result_DriverChanged" xml:space="preserve"><value>O driver do Realtek mudou desde que você ensinou. Ensine de novo para continuar. Nada foi mudado.</value></data>
+  <data name="Retask_Result_TooSoon" xml:space="preserve"><value>Espere alguns segundos entre uma troca e outra.</value></data>
+  <data name="Retask_Result_Failed" xml:space="preserve"><value>A troca falhou. Agora: {0}. Veja o histórico.</value></data>
+  <data name="Retask_Result_RevertedAfterFailure" xml:space="preserve"><value>Os conectores não mudaram como esperado, então tudo voltou como estava. Agora: {0}.</value></data>
+  <data name="Retask_Problem_NoRealtek" xml:space="preserve"><value>Não encontrei o Realtek deste PC.</value></data>
+  <data name="Retask_Problem_StepOrder" xml:space="preserve"><value>Comece pelo passo 1.</value></data>
+  <data name="Retask_Problem_DriverChanged" xml:space="preserve"><value>O driver mudou no meio do ensino. Comece de novo.</value></data>
+  <data name="Retask_Problem_NothingChanged" xml:space="preserve"><value>Nada mudou no Realtek entre os dois passos. Mude o conector no Realtek Audio Console e toque em Gravar fone de novo.</value></data>
+  <data name="Retask_Problem_NoSignature" xml:space="preserve"><value>O Windows mostrou os mesmos conectores nos dois passos, então não daria para conferir a troca. Nada foi salvo.</value></data>
+  <data name="Retask_Problem_Unexpected" xml:space="preserve"><value>Algo deu errado. Nada foi confirmado; veja o histórico.</value></data>
+  <data name="Retask_Problem_PageChanged" xml:space="preserve"><value>A página do Realtek mudou entre os dois passos. Comece de novo.</value></data>
+  <data name="Retask_Problem_Console_NotInstalled" xml:space="preserve"><value>Não encontrei o Realtek Audio Console neste PC. Ele vem com o driver Realtek (Microsoft Store).</value></data>
+  <data name="Retask_Problem_Console_NotOpen" xml:space="preserve"><value>Abra o Realtek Audio Console (botão Abrir o Realtek) e vá em Configurações avançadas do dispositivo.</value></data>
+  <data name="Retask_Problem_Console_PageNotFound" xml:space="preserve"><value>Não achei a página dos conectores no Realtek. Abra Configurações avançadas do dispositivo e tente de novo.</value></data>
+  <data name="Retask_Problem_Console_OptionNotFound" xml:space="preserve"><value>O Realtek não mostrou a opção que você ensinou. Ele pode ter mudado; ensine de novo. Nada foi mudado.</value></data>
+  <data name="Retask_Problem_Console_Unresponsive" xml:space="preserve"><value>O Realtek não respondeu a tempo. Veja no Realtek como ficou e tente de novo.</value></data>
 </root>

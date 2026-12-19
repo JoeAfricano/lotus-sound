@@ -11,6 +11,7 @@ namespace LotusSound.Infrastructure.Audio;
 /// </summary>
 public sealed class CoreAudioReader : IAudioEndpointReader
 {
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> Reported = new();
     private const int Render = 0, RoleConsole = 0, RoleCommunications = 2;
     private const uint StateActiveDisabledUnplugged = 0x1 | 0x2 | 0x8;
     private static readonly PropertyKey FriendlyName = new(new("A45C254E-DF1C-4EFD-8020-67D146A850E0"), 14);
@@ -73,7 +74,7 @@ public sealed class CoreAudioReader : IAudioEndpointReader
         catch (Exception ex) when (ex is COMException or InvalidCastException or NullReferenceException)
         {
             jacksError = $"0x{ex.HResult:X8}";
-            Log.Information("Jack description unavailable for {Endpoint}: {Error}", name, jacksError);
+            if (Reported.TryAdd(id + jacksError, 0)) Log.Information("Jack description unavailable for {Endpoint}: {Error}", name, jacksError); // once per endpoint and error
         }
         return new RawEndpoint(id, name, adapter, adapterId, state, formFactor, jacks, jacksError);
     }

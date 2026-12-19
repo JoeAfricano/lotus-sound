@@ -3,8 +3,9 @@ using LotusSound.Infrastructure;
 using LotusSound.Infrastructure.Logging;
 using Serilog;
 
-// Usage: LotusSound.Elevated --request <file.json> --sha256 <hex>
-// Exit codes: 0 done, 2 rejected, 3 accepted but not implemented yet (M0), 4 failed.
+// Usage: LotusSound.Elevated --request <file.json> --sha256 <hex> [--dev-instance]
+// Exit codes: 0 done, 2 rejected, 3 accepted but not implemented yet, 4 failed.
+// M4 switches the Realtek jacks through its own console (no admin); the commands here arrive with the equalizer (M8).
 var paths = AppPaths.Resolve(args.Contains("--dev-instance"));
 LogSetup.Configure(paths.LogsFolder);
 try
@@ -17,7 +18,7 @@ try
         Log.Warning("Elevated helper rejected {Command}: {Reason}", check.Request?.Command, check.Rejection);
         return 2;
     }
-    Log.Information("Elevated helper accepted {Command}; not implemented before M4/M8", check.Request!.Command);
+    Log.Information("Elevated helper accepted {Command}; not implemented yet", check.Request!.Command);
     return 3;
 }
 catch (Exception ex) { LogSetup.Error(ex, "Elevated helper failed"); return 4; }

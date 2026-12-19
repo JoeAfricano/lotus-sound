@@ -14,12 +14,14 @@ public sealed partial class MainWindow : Window
 
     private readonly HomeViewModel home;
     private readonly ConnectionsViewModel connections;
+    private readonly RetaskViewModel retask;
 
-    public MainWindow(ShellViewModel viewModel, HomeViewModel home, ConnectionsViewModel connections)
+    public MainWindow(ShellViewModel viewModel, HomeViewModel home, ConnectionsViewModel connections, RetaskViewModel retask)
     {
         ViewModel = viewModel;
         this.home = home;
         this.connections = connections;
+        this.retask = retask;
         InitializeComponent();
         Title = viewModel.AppName;
         ExtendsContentIntoTitleBar = true;
@@ -50,7 +52,7 @@ public sealed partial class MainWindow : Window
             views[key] = view = key switch
             {
                 Sections.Home => new HomeView(home),
-                Sections.Connections => new ConnectionsView(connections),
+                Sections.Connections => new ConnectionsView(connections, retask),
                 _ => new SectionView(section, ViewModel),
             };
         SectionHost.Content = view;
