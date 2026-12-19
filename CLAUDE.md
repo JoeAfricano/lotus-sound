@@ -24,13 +24,21 @@ Projeto em `C:\Projetos\Lotus Sound`. O Lotus (`C:\Projetos\Lotus`) é **somente
 - PC de referência (lido em 19/12): Realtek ALC897 (`VEN_10EC&DEV_0897`), endpoint "Alto-falantes" com **verde e azul traseiros no mesmo endpoint**, ambos plugados e com detecção de presença (Caso B confirmado pela leitura). Frontal verde em "Realtek HD Audio 2nd output". Fixture: `tests/LotusSound.Tests/Fixtures/reference-pc-snapshot.json`.
 - Testes de tela usam áudio falso (`LOTUSSOUND_FAKE_AUDIO` + `--dev-instance`). Prova: 36 de 36 unitários, 2 de 2 de tela, 3 de 3 de hardware (`HARDWARE=1`, leitura), app real conferido por UI Automation.
 - Não verificado: atualização ao vivo ao plugar/desplugar (precisa de alguém mexer no cabo); medidores por grupo ficam para o M6 (precisam das sessões).
+## Estado em 19/12/2026 — M2 Conexões (parte 1) concluído
+
+- `Core/Connections`: conector identificado pelo conteúdo (`hdaudio#func_01&ven_10ec&dev_0897&subsys…|Rear|#0000FF|0`), `ConnectionClassifier` (Caso A separados / B mesmo dispositivo / C sem detecção / Incompleto) e checagem leve do que o usuário declarou (divergência = AVISO, nunca bloqueia).
+- `ConnectionsViewModel` + tela Conexões: arrastar Caixa/Fone/Headset/Nada para o conector, ou escolher na lista (teclado e testes de tela). Desfazer desfaz só a última resposta. Sem conectores informados → escolher desenho do painel (3, 6, 6 + óptico).
+- SQLite v2: `port_declarations`, `port_layout`. Só dados do Lotus Sound; nada muda no Windows.
+- Logo final (conceito B) no menu e ícone do app/janela (`Assets/LotusSoundMark.png`, `Assets/LotusSound.ico`, copiados de `docs/brand/logo/final`).
+- Prova: 47 de 47 unitários; 3 de 3 de tela (inclui Caixa=azul, Fone=verde → "Mesmo dispositivo de som").
+- Não verificado: arrastar com o mouse de verdade (teste automático usa a lista).
 ## Pendências
 - Definir o repositório GitHub (o prompt deixa "[link do GitHub]").
 - Logo final e ícone (`docs/brand/logo`).
 - Não verificados no M0: textos em inglês na tela (só teste automático), troca de seção com animações do Windows desligadas.
 
 ## Próximo marco
-- **M2 — Conexões (parte 1)**: declaração interativa (arrastar Caixa/Fone/Headset/Nada), classificação A/B/C, explicação.
+- **M3 — Spike Realtek**: só com autorização explícita do dono, no PC dele. Sem código de produção até concluir com evidências.
 - M3 (spike Realtek) e qualquer gravação de registro/reinício de dispositivo exigem autorização explícita do dono.
 
 ## Comandos

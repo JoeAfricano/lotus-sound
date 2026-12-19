@@ -72,6 +72,25 @@ public class ShellTests
     });
 
     [UiFact]
+    public void Connections_explains_case_B_after_choosing_speakers_and_headphones() => RunApp(window =>
+    {
+        var nav = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_connections")), "nav");
+        nav.Patterns.SelectionItem.Pattern.Select();
+        Choose(window, "Slot_Rear_0000FF_0", "Caixa");
+        Choose(window, "Slot_Rear_00FF00_0", "Fone");
+        var title = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("CaseTitle")) is { Name: "Mesmo dispositivo de som" } e ? e : null, "case B");
+        Assert.Equal("Mesmo dispositivo de som", title.Name);
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "02b-connections-case-b.png"));
+    });
+
+    private static void Choose(Window window, string slotId, string role)
+    {
+        var combo = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId(slotId)), slotId).AsComboBox();
+        combo.Select(role);
+    }
+
+    [UiFact]
     public void Every_section_opens_and_shows_its_title() => RunApp(window =>
     {
         var index = 1;

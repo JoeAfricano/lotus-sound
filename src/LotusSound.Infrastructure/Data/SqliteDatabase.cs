@@ -7,7 +7,7 @@ public sealed record Migration(int Version, string Sql);
 /// <summary>
 /// One SQLite file in %LOCALAPPDATA%\LotusSound with versioned migrations (PRAGMA user_version), applied in a
 /// transaction each, the way the Lotus journal does it. A newer schema than the app knows is refused, never rewritten.
-/// Tables arrive with the milestone that uses them (M0: settings, operation_journal, events_log).
+/// Tables arrive with the milestone that uses them (v1 M0: settings, operation_journal, events_log; v2 M2: port_declarations, port_layout).
 /// </summary>
 public sealed class SqliteDatabase(string path)
 {
@@ -22,6 +22,10 @@ public sealed class SqliteDatabase(string path)
             CREATE INDEX operation_journal_status ON operation_journal(status);
             CREATE TABLE events_log(id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL, level TEXT NOT NULL,
                 source TEXT NOT NULL, message TEXT NOT NULL, data_json TEXT);
+            """),
+        new(2, """
+            CREATE TABLE port_declarations(jack_key TEXT PRIMARY KEY, role TEXT NOT NULL, updated_at TEXT NOT NULL);
+            CREATE TABLE port_layout(id INTEGER PRIMARY KEY CHECK(id = 1), layout TEXT NOT NULL);
             """),
     ];
 

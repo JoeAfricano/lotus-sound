@@ -4,6 +4,7 @@
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\LotusSound.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -23,6 +24,7 @@
     <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.5.1"/>
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705"/>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0"/>
+    <Content Include="Assets\*.png;Assets\*.ico" CopyToOutputDirectory="PreserveNewest"/>
     <ProjectReference Include="../LotusSound.Core/LotusSound.Core.csproj"/>
     <ProjectReference Include="../LotusSound.Infrastructure/LotusSound.Infrastructure.csproj"/>
   </ItemGroup>

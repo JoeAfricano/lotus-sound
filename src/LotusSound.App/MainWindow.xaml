@@ -15,15 +15,10 @@
                     SelectionChanged="OnSelectionChanged" AutomationProperties.AutomationId="MainNav">
       <NavigationView.PaneHeader>
         <StackPanel Orientation="Horizontal" Spacing="10" Margin="18,4,0,18">
-          <!-- Placeholder mark until the final Lotus Sound logo is chosen (docs/brand/logo). -->
-          <Viewbox Width="30" Height="30">
-            <Canvas Width="24" Height="24">
-              <Path Fill="{StaticResource AccentGradientBrush}" Data="M12,2.5 C15.2,6.6 15.2,12.4 12,17.5 C8.8,12.4 8.8,6.6 12,2.5 Z"/>
-              <Path Fill="{StaticResource PinkBrush}" Opacity="0.85" Data="M12,17.5 C7,16.6 3.6,12.6 2.6,8.2 C7,8.4 10.4,11.6 12,17.5 Z"/>
-              <Path Fill="{StaticResource PinkBrush}" Opacity="0.85" Data="M12,17.5 C17,16.6 20.4,12.6 21.4,8.2 C17,8.4 13.6,11.6 12,17.5 Z"/>
-              <Path Stroke="{StaticResource RoseBrush}" StrokeThickness="1.2" Opacity="0.7" Data="M4,20.5 C9,18.6 15,18.6 20,20.5"/>
-            </Canvas>
-          </Viewbox>
+          <!-- Final mark (concept B, docs/brand/logo/final), decoded at the size it is shown. -->
+          <Image Width="32" Height="32" AutomationProperties.AccessibilityView="Raw">
+            <Image.Source><BitmapImage UriSource="ms-appx:///Assets/LotusSoundMark.png" DecodePixelWidth="64"/></Image.Source>
+          </Image>
           <TextBlock VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Text="{x:Bind ViewModel.AppName}"/>
         </StackPanel>
       </NavigationView.PaneHeader>

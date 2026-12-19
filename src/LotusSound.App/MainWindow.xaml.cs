@@ -13,16 +13,19 @@ public sealed partial class MainWindow : Window
     private readonly Dictionary<string, UIElement> views = [];
 
     private readonly HomeViewModel home;
+    private readonly ConnectionsViewModel connections;
 
-    public MainWindow(ShellViewModel viewModel, HomeViewModel home)
+    public MainWindow(ShellViewModel viewModel, HomeViewModel home, ConnectionsViewModel connections)
     {
         ViewModel = viewModel;
         this.home = home;
+        this.connections = connections;
         InitializeComponent();
         Title = viewModel.AppName;
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBar);
         AppWindow.Resize(new Windows.Graphics.SizeInt32(1240, 800));
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "LotusSound.ico"));
         if (Motion.Enabled)
             SectionHost.ContentTransitions = [new EntranceThemeTransition { FromVerticalOffset = 14, IsStaggeringEnabled = false }];
 
@@ -44,7 +47,12 @@ public sealed partial class MainWindow : Window
         var section = ViewModel.Find(key);
         ViewModel.Selected = section;
         if (!views.TryGetValue(key, out var view))
-            views[key] = view = key == Sections.Home ? new HomeView(home) : new SectionView(section, ViewModel);
+            views[key] = view = key switch
+            {
+                Sections.Home => new HomeView(home),
+                Sections.Connections => new ConnectionsView(connections),
+                _ => new SectionView(section, ViewModel),
+            };
         SectionHost.Content = view;
     }
 }

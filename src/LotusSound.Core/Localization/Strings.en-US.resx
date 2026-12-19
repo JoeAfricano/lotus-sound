@@ -74,4 +74,39 @@
   <data name="Color_Red" xml:space="preserve"><value>Red</value></data>
   <data name="Color_Brown" xml:space="preserve"><value>Brown</value></data>
   <data name="Color_Unknown" xml:space="preserve"><value>No color reported</value></data>
+  <data name="Role_None" xml:space="preserve"><value>Not told</value></data>
+  <data name="Role_Speakers" xml:space="preserve"><value>Speakers</value></data>
+  <data name="Role_Speakers_Hint" xml:space="preserve"><value>Speaker output</value></data>
+  <data name="Role_Headphones" xml:space="preserve"><value>Headphones</value></data>
+  <data name="Role_Headphones_Hint" xml:space="preserve"><value>Headphones</value></data>
+  <data name="Role_Headset" xml:space="preserve"><value>Headset</value></data>
+  <data name="Role_Headset_Hint" xml:space="preserve"><value>Headphones + microphone</value></data>
+  <data name="Role_Nothing" xml:space="preserve"><value>Nothing</value></data>
+  <data name="Role_Nothing_Hint" xml:space="preserve"><value>No output</value></data>
+  <data name="Connections_DragHint" xml:space="preserve"><value>Drag each item onto the jack it is plugged into. You can also pick it in the list of each jack.</value></data>
+  <data name="Connections_Status" xml:space="preserve"><value>Jack status</value></data>
+  <data name="Connections_Layout" xml:space="preserve"><value>Panel drawing</value></data>
+  <data name="Action_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Layout_three" xml:space="preserve"><value>3 jacks</value></data>
+  <data name="Layout_six" xml:space="preserve"><value>6 jacks</value></data>
+  <data name="Layout_six-optical" xml:space="preserve"><value>6 jacks + optical</value></data>
+  <data name="Check_NotDeclared" xml:space="preserve"><value>Tell what is plugged in here</value></data>
+  <data name="Check_not-declared" xml:space="preserve"><value>Tell what is plugged in here</value></data>
+  <data name="Check_no-presence-detection" xml:space="preserve"><value>Set · not verified (the jack does not detect presence)</value></data>
+  <data name="Check_plugged" xml:space="preserve"><value>Set · detected</value></data>
+  <data name="Check_empty" xml:space="preserve"><value>Set · empty</value></data>
+  <data name="Check_declared-but-empty" xml:space="preserve"><value>The jack says it is empty. Check the cable.</value></data>
+  <data name="Check_declared-nothing-but-plugged" xml:space="preserve"><value>You chose Nothing, but the jack says something is plugged in.</value></data>
+  <data name="Case_Incomplete_Title" xml:space="preserve"><value>Almost there</value></data>
+  <data name="Case_Incomplete_Text" xml:space="preserve"><value>Drag Speakers and Headphones (or Headset) onto the jacks they are plugged into.</value></data>
+  <data name="Case_SeparateDevices_Title" xml:space="preserve"><value>Separate devices</value></data>
+  <data name="Case_SeparateDevices_Text" xml:space="preserve"><value>Your headphones and speakers are separate devices in Windows. To switch, you only pick which one is the default.</value></data>
+  <data name="Case_SeparateDevices_Next" xml:space="preserve"><value>The Headphones ⇄ Speakers button arrives in stage M5.</value></data>
+  <data name="Case_SameDevice_Title" xml:space="preserve"><value>Same sound device</value></data>
+  <data name="Case_SameDevice_Text" xml:space="preserve"><value>Your headphones and speakers are on the same sound device. Windows cannot choose between them; the Realtek driver decides.</value></data>
+  <data name="Case_SameDevice_Next_Realtek" xml:space="preserve"><value>Next step: teach Lotus Sound to switch inside the Realtek driver (Experimental, with your permission).</value></data>
+  <data name="Case_SameDevice_Next_Other" xml:space="preserve"><value>This driver is not from Realtek. The alternatives come in the next stage.</value></data>
+  <data name="Case_NoDetection_Title" xml:space="preserve"><value>No jack detection</value></data>
+  <data name="Case_NoDetection_Text" xml:space="preserve"><value>The driver does not report the jacks. Lotus Sound follows what you tell it, and everything shows as not verified.</value></data>
+  <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Your headphones and speakers are on the same sound device. Windows cannot choose between them; the sound driver decides.</value></data>
 </root>

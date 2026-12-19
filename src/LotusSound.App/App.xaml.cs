@@ -68,12 +68,14 @@ public partial class App : Application
             collection.AddSingleton<IAudioChangeSource, CoreAudioChangeSource>();
         }
         collection.AddSingleton<HomeViewModel>();
+        collection.AddSingleton<LotusSound.Core.Connections.IPortDeclarationStore, SqlitePortDeclarationStore>();
+        collection.AddSingleton<ConnectionsViewModel>();
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
 
         try
         {
-            window = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>());
+            window = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<ConnectionsViewModel>());
             window.Closed += (_, _) => { Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
             window.Activate();
         }

@@ -74,4 +74,39 @@
   <data name="Color_Red" xml:space="preserve"><value>Vermelho</value></data>
   <data name="Color_Brown" xml:space="preserve"><value>Marrom</value></data>
   <data name="Color_Unknown" xml:space="preserve"><value>Sem cor informada</value></data>
+  <data name="Role_None" xml:space="preserve"><value>Não informado</value></data>
+  <data name="Role_Speakers" xml:space="preserve"><value>Caixa</value></data>
+  <data name="Role_Speakers_Hint" xml:space="preserve"><value>Saída do alto-falante</value></data>
+  <data name="Role_Headphones" xml:space="preserve"><value>Fone</value></data>
+  <data name="Role_Headphones_Hint" xml:space="preserve"><value>Fone de ouvido</value></data>
+  <data name="Role_Headset" xml:space="preserve"><value>Headset</value></data>
+  <data name="Role_Headset_Hint" xml:space="preserve"><value>Fone + microfone</value></data>
+  <data name="Role_Nothing" xml:space="preserve"><value>Nada</value></data>
+  <data name="Role_Nothing_Hint" xml:space="preserve"><value>Sem saída</value></data>
+  <data name="Connections_DragHint" xml:space="preserve"><value>Arraste cada item para o conector onde ele está ligado. Também dá para escolher na lista de cada conector.</value></data>
+  <data name="Connections_Status" xml:space="preserve"><value>Status dos conectores</value></data>
+  <data name="Connections_Layout" xml:space="preserve"><value>Desenho do painel</value></data>
+  <data name="Action_Undo" xml:space="preserve"><value>Desfazer</value></data>
+  <data name="Layout_three" xml:space="preserve"><value>3 conectores</value></data>
+  <data name="Layout_six" xml:space="preserve"><value>6 conectores</value></data>
+  <data name="Layout_six-optical" xml:space="preserve"><value>6 conectores + óptico</value></data>
+  <data name="Check_NotDeclared" xml:space="preserve"><value>Diga o que está ligado aqui</value></data>
+  <data name="Check_not-declared" xml:space="preserve"><value>Diga o que está ligado aqui</value></data>
+  <data name="Check_no-presence-detection" xml:space="preserve"><value>Configurado · não verificado (o conector não detecta presença)</value></data>
+  <data name="Check_plugged" xml:space="preserve"><value>Configurado · detectado</value></data>
+  <data name="Check_empty" xml:space="preserve"><value>Configurado · vazio</value></data>
+  <data name="Check_declared-but-empty" xml:space="preserve"><value>O conector diz que está vazio. Confira o cabo.</value></data>
+  <data name="Check_declared-nothing-but-plugged" xml:space="preserve"><value>Você marcou Nada, mas o conector diz que há algo ligado.</value></data>
+  <data name="Case_Incomplete_Title" xml:space="preserve"><value>Falta pouco</value></data>
+  <data name="Case_Incomplete_Text" xml:space="preserve"><value>Arraste Caixa e Fone (ou Headset) para os conectores onde eles estão ligados.</value></data>
+  <data name="Case_SeparateDevices_Title" xml:space="preserve"><value>Dispositivos separados</value></data>
+  <data name="Case_SeparateDevices_Text" xml:space="preserve"><value>Seu fone e sua caixa são dispositivos separados no Windows. Para trocar, basta escolher qual é o padrão.</value></data>
+  <data name="Case_SeparateDevices_Next" xml:space="preserve"><value>O botão Fone ⇄ Caixa chega na etapa M5.</value></data>
+  <data name="Case_SameDevice_Title" xml:space="preserve"><value>Mesmo dispositivo de som</value></data>
+  <data name="Case_SameDevice_Text" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. O Windows não consegue escolher entre eles; quem decide é o driver da Realtek.</value></data>
+  <data name="Case_SameDevice_Next_Realtek" xml:space="preserve"><value>Próximo passo: ensinar o Lotus Sound a fazer a troca no driver da Realtek (Experimental, com sua autorização).</value></data>
+  <data name="Case_SameDevice_Next_Other" xml:space="preserve"><value>Esse driver não é da Realtek. As alternativas aparecem na próxima etapa.</value></data>
+  <data name="Case_NoDetection_Title" xml:space="preserve"><value>Sem detecção de conectores</value></data>
+  <data name="Case_NoDetection_Text" xml:space="preserve"><value>O driver não informa os conectores. O Lotus Sound segue o que você indicar, e tudo aparece como não verificado.</value></data>
+  <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. O Windows não consegue escolher entre eles; quem decide é o driver de som.</value></data>
 </root>
