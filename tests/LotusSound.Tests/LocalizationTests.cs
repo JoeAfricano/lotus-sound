@@ -46,7 +46,7 @@ public class LocalizationTests
         Assert.Equal(4, shell.Items.Count);
         Assert.Equal(home, shell.Items[0].Title);
         Assert.Equal(notVerified, shell.StateNotVerified);
-        Assert.Equal(["home", "sound", "help", "settings"], shell.Items.Select(i => i.Key));
+        Assert.Equal(["home", "connections", "sound", "help", "settings"], shell.Items.Select(i => i.Key));
         Assert.All(shell.Items, i => Assert.Equal("Nav_" + i.Key, i.AutomationId));
     }
 }

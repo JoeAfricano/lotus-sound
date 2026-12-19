@@ -39,6 +39,15 @@ public sealed class HomeViewModel(IAudioEndpointReader reader, IAudioChangeSourc
     public string FrontLabel => text["Panel_Front"];
     public string SwitchSoon => text["Home_SwitchSoon"];
     public string PanelLegend => text["Panel_Legend"];
+    public string SetupTitle => text["Setup_Title"];
+    public string SetupText => text["Setup_Text"];
+    public string SetupButton => text["Setup_Button"];
+    public string HotkeyHint => text["Summary_Hotkey"];
+    public string EditConnections => text["Summary_Edit"];
+    public string ReadyText => text["Summary_Ready"];
+    public string NotReadyText => text["Summary_NotReady"];
+    public string ConnectionsHeading => text["Section_connections_Title"];
+    public string ConnectionsTagline => text["Section_connections_Subtitle"];
 
     public string CurrentOutputName { get => currentOutputName; private set => SetProperty(ref currentOutputName, value); }
     public string CurrentOutputDetail { get => currentOutputDetail; private set => SetProperty(ref currentOutputDetail, value); }
@@ -59,8 +68,12 @@ public sealed class HomeViewModel(IAudioEndpointReader reader, IAudioChangeSourc
     public bool ShowRear => !showFront;
     public ObservableCollection<JackViewModel> VisibleJacks => showFront ? FrontJacks : RearJacks;
 
+    // Início and Conexões both show this view model: count them, so leaving one page does not stop the other.
+    private int users;
+
     public void Activate()
     {
+        users++;
         if (active is not null) return;
         active = new CancellationTokenSource();
         changes.Changed += OnChanged;
@@ -70,6 +83,7 @@ public sealed class HomeViewModel(IAudioEndpointReader reader, IAudioChangeSourc
 
     public void Deactivate()
     {
+        if (users > 0 && --users > 0) return;
         if (active is null) return;
         changes.Changed -= OnChanged;
         changes.Stop();

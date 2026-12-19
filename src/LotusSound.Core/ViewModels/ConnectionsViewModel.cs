@@ -168,6 +168,11 @@ public sealed class ConnectionsViewModel : ObservableObject
         .Where(j => j.Location == JackLocation.Rear && declarations.TryGetValue(j.Key, out var r) && (r == role || (role == DeviceRole.Headphones && r == DeviceRole.Headset)))
         .Select(j => j.ColorHex).FirstOrDefault();
 
+    /// <summary>Início summary: "Caixa no azul" / "Fone no verde", or "falta marcar" when that role is not declared yet.</summary>
+    public string Summary(DeviceRole role) => DeclaredColor(role) is { } hex
+        ? string.Format(text[role == DeviceRole.Speakers ? "Summary_Speakers" : "Summary_Phones"], text[JackColors.TextKey(hex, true)].ToLowerInvariant())
+        : text[role == DeviceRole.Speakers ? "Summary_NoSpeakers" : "Summary_NoPhones"];
+
     /// <summary>Set by the screen when the learned speaker/headphone switch exists, so the status says it is ready instead of asking to teach.</summary>
     public void SetSwitchReady(bool ready) { if (switchReady == ready) return; switchReady = ready; Rebuild(jacks); }
 

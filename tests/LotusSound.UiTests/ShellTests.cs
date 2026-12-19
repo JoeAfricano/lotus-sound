@@ -20,7 +20,7 @@ public class ShellTests
 {
     private static readonly (string Id, string Title)[] Sections =
     [
-        ("Nav_home", "Som no seu controle"), ("Nav_sound", "Som"), ("Nav_help", "Ajuda"), ("Nav_settings", "Configurações"),
+        ("Nav_home", "Som no seu controle"), ("Nav_connections", "Conexões"), ("Nav_sound", "Som"), ("Nav_help", "Ajuda"), ("Nav_settings", "Configurações"),
     ];
 
     private static string Root()
@@ -74,6 +74,10 @@ public class ShellTests
     {
         var current = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("CurrentOutput")) is { } e && e.Name.Contains("Realtek") ? e : null, "CurrentOutput");
         Assert.Equal("Alto-falantes (Realtek(R) Audio)", current.Name);
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("SetupOpenConnections")), "setup card"); // nothing declared yet: one card, one button
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "00-home-summary.png"));
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_connections")), "nav").Patterns.SelectionItem.Pattern.Select();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Jack_Rear_Verde_0")), "green jack");
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Jack_Rear_Azul_1")), "blue jack");
         Thread.Sleep(450);
@@ -83,7 +87,7 @@ public class ShellTests
     [UiFact]
     public void Connections_explains_case_B_after_choosing_speakers_and_headphones() => RunApp(window =>
     {
-        var nav = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_home")), "nav");
+        var nav = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_connections")), "nav");
         nav.Patterns.SelectionItem.Pattern.Select();
         Choose(window, "Slot_Rear_0000FF_0", "Caixa");
         Choose(window, "Slot_Rear_00FF00_0", "Fone");
@@ -92,6 +96,12 @@ public class ShellTests
         title.Patterns.ScrollItem.PatternOrDefault?.ScrollIntoView();
         Thread.Sleep(450);
         Capture.Element(window).ToFile(Path.Combine(Shots(), "02b-connections-case-b.png"));
+        // Back on Início, the summary says where each thing is.
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_home")), "nav").Patterns.SelectionItem.Pattern.Select();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("SummarySpeakers")) is { Name: "Caixa no azul" } e ? e : null, "summary");
+        Assert.Equal("Fone no verde", window.FindFirstDescendant(cf => cf.ByAutomationId("SummaryPhones"))?.Name);
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "02c-home-summary.png"));
     });
 
     private static void Choose(Window window, string slotId, string role)

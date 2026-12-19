@@ -180,5 +180,7 @@ public class ConnectionsViewModelTests
         Assert.Equal(ConnectionCase.SameDevice, vm.Case);
         Assert.Equal("#0000FF", vm.DeclaredColor(DeviceRole.Speakers));
         Assert.Equal("#00FF00", vm.DeclaredColor(DeviceRole.Headphones));
+        Assert.Equal("Caixa no azul", vm.Summary(DeviceRole.Speakers));
+        Assert.Equal("Fone no verde", vm.Summary(DeviceRole.Headphones));
     }
 }

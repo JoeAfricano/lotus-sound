@@ -125,6 +125,17 @@
   <data name="Retask_Step1" xml:space="preserve"><value>Passo 1: abra o Realtek em Configurações avançadas do dispositivo, deixe os conectores do jeito que você usa a caixa e toque em Gravar caixa.</value></data>
   <data name="Retask_Step2" xml:space="preserve"><value>Passo 2: no mesmo lugar do Realtek, mude o conector para o jeito que você usa o fone. Depois toque em Gravar fone.</value></data>
   <data name="Plug_MicLater" xml:space="preserve"><value>Microfone · fica para uma versão futura</value></data>
+  <data name="Summary_Speakers" xml:space="preserve"><value>Caixa no {0}</value></data>
+  <data name="Summary_Phones" xml:space="preserve"><value>Fone no {0}</value></data>
+  <data name="Summary_Ready" xml:space="preserve"><value>Troca pronta</value></data>
+  <data name="Summary_NotReady" xml:space="preserve"><value>Troca ainda não preparada</value></data>
+  <data name="Summary_NoSpeakers" xml:space="preserve"><value>Caixa: falta marcar</value></data>
+  <data name="Summary_NoPhones" xml:space="preserve"><value>Fone: falta marcar</value></data>
+  <data name="Summary_Hotkey" xml:space="preserve"><value>Troque sem abrir o app: Ctrl + Alt + F12 ou o ícone perto do relógio.</value></data>
+  <data name="Summary_Edit" xml:space="preserve"><value>Ver conexões</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Configure em 2 passos</value></data>
+  <data name="Setup_Text" xml:space="preserve"><value>1. Diga onde estão a caixa e o fone.  2. Toque em Preparar a troca automática. Depois, a troca fica aqui, em um clique.</value></data>
+  <data name="Setup_Button" xml:space="preserve"><value>Configurar conexões</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Agora como entrada</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>O Lotus Sound descobre sozinho como deixar só a caixa ou só o fone tocando. Leva uns 10 segundos: o som pisca, o Realtek pode aparecer na tela e no fim tudo volta como estava.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Preparar a troca automática</value></data>

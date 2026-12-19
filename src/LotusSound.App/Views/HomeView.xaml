@@ -8,20 +8,20 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto">
    <StackPanel Margin="32,22,32,32" Spacing="28" MaxWidth="1240" HorizontalAlignment="Left">
     <Grid ColumnSpacing="24">
-      <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="420"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="420"/><ColumnDefinition x:Name="CabinetColumn" Width="380"/></Grid.ColumnDefinitions>
 
       <StackPanel Spacing="20" app:Motion.Stagger="True">
         <StackPanel Spacing="4">
-          <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource PageTitleStyle}"
+          <TextBlock x:Name="HeadingText" Text="{x:Bind PageHeading}" Style="{StaticResource PageTitleStyle}"
                      AutomationProperties.AutomationId="SectionTitle"/>
-          <TextBlock Text="{x:Bind ViewModel.Tagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+          <TextBlock x:Name="TaglineText" Text="{x:Bind PageTagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
         </StackPanel>
 
         <InfoBar Severity="Warning" IsClosable="False" IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}"
                  Message="{x:Bind ViewModel.ProblemText, Mode=OneWay}" AutomationProperties.AutomationId="HomeProblem"/>
 
         <!-- Current output: the one card with the main action (Fone ⇄ Caixa arrives in M5). -->
-        <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="26" app:Motion.Lift="True">
+        <Border x:Name="HeroCard" Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="26" app:Motion.Lift="True">
           <StackPanel Spacing="10">
             <TextBlock Text="{x:Bind ViewModel.CurrentOutputLabel}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource RoseBrush}" CharacterSpacing="60"/>
             <StackPanel Orientation="Horizontal" Spacing="16">
@@ -42,16 +42,47 @@
               </StackPanel>
             </Button>
             <TextBlock x:Name="ToggleProblem" Visibility="Collapsed" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" MaxWidth="420" HorizontalAlignment="Left" AutomationProperties.AutomationId="HomeToggleProblem"/>
-            <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,6" HorizontalAlignment="Left" Margin="0,6,0,0" Visibility="{x:Bind Retask.IsNotLearned, Mode=OneWay}">
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <FontIcon Glyph="&#xE8AB;" FontSize="13" Foreground="{StaticResource RoseBrush}"/>
-                <TextBlock Text="{x:Bind ViewModel.SwitchSoon}" FontSize="12" Foreground="{StaticResource RoseBrush}"/>
-              </StackPanel>
-            </Border>
           </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource CardStyle}" app:Motion.Lift="True">
+        <!-- Início summary: where each thing is and whether the switch is ready. Details live in Conexões. -->
+        <Border x:Name="SummaryCard" Style="{StaticResource CardStyle}" Visibility="Collapsed" AutomationProperties.AutomationId="HomeSummary">
+          <StackPanel Spacing="14">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,7">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <FontIcon Glyph="&#xE7F5;" FontSize="14" Foreground="{StaticResource RoseBrush}"/>
+                  <TextBlock x:Name="SpeakersChip" FontSize="13" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummarySpeakers"/>
+                </StackPanel>
+              </Border>
+              <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,7">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <FontIcon Glyph="&#xE7F6;" FontSize="14" Foreground="{StaticResource RoseBrush}"/>
+                  <TextBlock x:Name="PhonesChip" FontSize="13" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummaryPhones"/>
+                </StackPanel>
+              </Border>
+              <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,7">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <FontIcon x:Name="ReadyIcon" Glyph="&#xE73E;" FontSize="14" Foreground="{StaticResource RoseBrush}"/>
+                  <TextBlock x:Name="ReadyChip" FontSize="13" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummaryReady"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+            <TextBlock Text="{x:Bind ViewModel.HotkeyHint}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+            <HyperlinkButton Content="{x:Bind ViewModel.EditConnections}" Click="OnOpenConnections" Padding="0" Foreground="{StaticResource RoseBrush}" AutomationProperties.AutomationId="SummaryEdit"/>
+          </StackPanel>
+        </Border>
+
+        <!-- First time: one card, one button to Conexões. -->
+        <Border x:Name="SetupCard" Style="{StaticResource GlassCardStyle}" Visibility="Collapsed" AutomationProperties.AutomationId="HomeSetup">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{x:Bind ViewModel.SetupTitle}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+            <TextBlock Text="{x:Bind ViewModel.SetupText}" FontSize="14" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+            <Button Content="{x:Bind ViewModel.SetupButton}" Click="OnOpenConnections" Style="{StaticResource AccentButtonStyle}" Padding="18,10" CornerRadius="12" Margin="0,4,0,0" AutomationProperties.AutomationId="SetupOpenConnections"/>
+          </StackPanel>
+        </Border>
+
+        <Border x:Name="OutputsCard" Style="{StaticResource CardStyle}" app:Motion.Lift="True">
           <StackPanel Spacing="12">
             <TextBlock Text="{x:Bind ViewModel.OutputsLabel}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
             <ItemsControl ItemsSource="{x:Bind ViewModel.Outputs}" AutomationProperties.AutomationId="OutputsList">
@@ -76,7 +107,7 @@
       </StackPanel>
 
       <!-- The case, seen from behind: jacks in the colors the driver reports. Static drawing, no animation. -->
-      <Border Grid.Column="1" CornerRadius="22" BorderThickness="1" BorderBrush="{StaticResource CardBorderBrush}" Padding="22" VerticalAlignment="Top">
+      <Border x:Name="CabinetCard" Grid.Column="1" CornerRadius="22" BorderThickness="1" BorderBrush="{StaticResource CardBorderBrush}" Padding="22" VerticalAlignment="Top">
         <Border.Background>
           <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#FF1D1A1E" Offset="0"/><GradientStop Color="#FF121013" Offset="0.6"/><GradientStop Color="#FF1A0F15" Offset="1"/>

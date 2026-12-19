@@ -125,6 +125,17 @@
   <data name="Retask_Step1" xml:space="preserve"><value>Step 1: open Realtek on Advanced device settings, set the jacks the way you use the speakers and press Record speakers.</value></data>
   <data name="Retask_Step2" xml:space="preserve"><value>Step 2: in the same Realtek page, change the jack to the way you use the headphones. Then press Record headphones.</value></data>
   <data name="Plug_MicLater" xml:space="preserve"><value>Microphone · comes in a future version</value></data>
+  <data name="Summary_Speakers" xml:space="preserve"><value>Speakers on {0}</value></data>
+  <data name="Summary_Phones" xml:space="preserve"><value>Headphones on {0}</value></data>
+  <data name="Summary_Ready" xml:space="preserve"><value>Switch ready</value></data>
+  <data name="Summary_NotReady" xml:space="preserve"><value>Switch not prepared yet</value></data>
+  <data name="Summary_NoSpeakers" xml:space="preserve"><value>Speakers: not marked yet</value></data>
+  <data name="Summary_NoPhones" xml:space="preserve"><value>Headphones: not marked yet</value></data>
+  <data name="Summary_Hotkey" xml:space="preserve"><value>Switch without opening the app: Ctrl + Alt + F12 or the icon by the clock.</value></data>
+  <data name="Summary_Edit" xml:space="preserve"><value>See connections</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Set up in 2 steps</value></data>
+  <data name="Setup_Text" xml:space="preserve"><value>1. Tell where the speakers and headphones are.  2. Tap Prepare the automatic switch. Then the switch lives here, one click away.</value></data>
+  <data name="Setup_Button" xml:space="preserve"><value>Set up connections</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Input right now</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>Lotus Sound works out by itself how to play only on the speakers or only on the headphones. It takes about 10 seconds: the sound blinks, Realtek may show up on screen and everything ends as it was.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Set up the automatic switch</value></data>

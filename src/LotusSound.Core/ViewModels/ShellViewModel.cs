@@ -11,10 +11,11 @@ namespace LotusSound.Core.ViewModels;
 /// </summary>
 public static class Sections
 {
-    public const string Home = "home", Sound = "sound", Help = "help", Settings = "settings";
+    public const string Home = "home", Connections = "connections", Sound = "sound", Help = "help", Settings = "settings";
     public static readonly IReadOnlyList<(string Key, string Glyph, string Milestone)> All =
     [
         (Home, "\uE80F", "M1"),
+        (Connections, "\uE703", "M2"),
         (Sound, "\uE8D6", "M6"),
         (Help, "\uE897", "M5"),
         (Settings, "\uE713", "M11"),
