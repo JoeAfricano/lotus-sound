@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><LangVersion>14</LangVersion><Deterministic>true</Deterministic></PropertyGroup>
+  <!-- Lotus Sound version: the only place it is set. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0-dev</InformationalVersion>
+    <!-- The name players see. Free text; the number above only has to keep growing for the updater. -->
+    <LotusSoundDisplayVersion>0.1 (em desenvolvimento)</LotusSoundDisplayVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>Lotus Sound</Product>
+    <Company>Joeafricano</Company>
+    <Copyright>Lotus Sound - codigo aberto - feito por Joeafricano com o Claude</Copyright>
+  </PropertyGroup>
+  <ItemGroup><AssemblyMetadata Include="LotusSoundDisplayVersion" Value="$(LotusSoundDisplayVersion)"/></ItemGroup>
+</Project>

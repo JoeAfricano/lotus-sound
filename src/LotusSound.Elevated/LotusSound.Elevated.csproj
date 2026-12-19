@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Minimal helper started with "runas" only after the user confirms one specific action (ADR-005). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>LotusSound.Elevated</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../LotusSound.Infrastructure/LotusSound.Infrastructure.csproj" /></ItemGroup>
+</Project>

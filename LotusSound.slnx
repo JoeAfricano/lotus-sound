@@ -1,0 +1,16 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/LotusSound.App/LotusSound.App.csproj" />
+    <Project Path="src/LotusSound.Core/LotusSound.Core.csproj" />
+    <Project Path="src/LotusSound.Infrastructure/LotusSound.Infrastructure.csproj" />
+    <Project Path="src/LotusSound.Elevated/LotusSound.Elevated.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LotusSound.Tests/LotusSound.Tests.csproj" />
+    <Project Path="tests/LotusSound.UiTests/LotusSound.UiTests.csproj" />
+    <Project Path="tests/LotusSound.HardwareTests/LotusSound.HardwareTests.csproj" />
+  </Folder>
+</Solution>

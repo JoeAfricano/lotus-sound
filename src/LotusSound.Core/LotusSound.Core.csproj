@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Business rules and ViewModels. No Windows references here (rule from the master prompt, section 6.2). -->
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Platforms>x64</Platforms><NeutralLanguage>pt-BR</NeutralLanguage></PropertyGroup>
+  <ItemGroup><PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" /></ItemGroup>
+</Project>

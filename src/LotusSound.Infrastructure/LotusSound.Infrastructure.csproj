@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything that touches the system (audio, registry, files, SQLite). Same SQLite and Serilog packages as Lotus. -->
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Platforms>x64</Platforms></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.13" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+    <PackageReference Include="Serilog" Version="4.3.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <ProjectReference Include="../LotusSound.Core/LotusSound.Core.csproj" />
+  </ItemGroup>
+</Project>

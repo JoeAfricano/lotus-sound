@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Name" xml:space="preserve"><value>Lotus Sound</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Versão {0}</value></data>
+  <data name="Status_InDevelopment" xml:space="preserve"><value>Em desenvolvimento</value></data>
+  <data name="Section_Milestone" xml:space="preserve"><value>Previsto para a etapa {0}</value></data>
+  <data name="Milestone_M1" xml:space="preserve"><value>M1 · Enxergar o áudio</value></data>
+  <data name="Milestone_M2" xml:space="preserve"><value>M2 · Assistente de Conexões</value></data>
+  <data name="Milestone_M6" xml:space="preserve"><value>M6 · Mixer</value></data>
+  <data name="Milestone_M8" xml:space="preserve"><value>M8 · Equalizador</value></data>
+  <data name="Milestone_M9" xml:space="preserve"><value>M9 · Automação</value></data>
+  <data name="Milestone_M10" xml:space="preserve"><value>M10 · Saúde e conquistas</value></data>
+  <data name="Milestone_M11" xml:space="preserve"><value>M11 · Polimento e distribuição</value></data>
+  <data name="Section_home_Title" xml:space="preserve"><value>Início</value></data>
+  <data name="Section_home_Subtitle" xml:space="preserve"><value>Som no seu controle.</value></data>
+  <data name="Section_home_Body" xml:space="preserve"><value>Aqui vai aparecer o painel ao vivo: o gabinete com os conectores nas cores reais, a saída atual com o botão Fone ⇄ Caixa e a Saúde do Áudio.</value></data>
+  <data name="Section_connections_Title" xml:space="preserve"><value>Conexões</value></data>
+  <data name="Section_connections_Subtitle" xml:space="preserve"><value>Configure e verifique seus conectores de áudio.</value></data>
+  <data name="Section_connections_Body" xml:space="preserve"><value>O assistente vai mostrar o que está ligado em cada conector e explicar por que o Windows às vezes não consegue escolher entre fone e caixa.</value></data>
+  <data name="Section_mixer_Title" xml:space="preserve"><value>Mixer</value></data>
+  <data name="Section_mixer_Subtitle" xml:space="preserve"><value>Ajuste o som do seu jeito.</value></data>
+  <data name="Section_mixer_Body" xml:space="preserve"><value>Volume por aplicativo em grupos (Jogo, Chat, Mídia, Sistema) e o ChatMix, que equilibra jogo e conversa sem driver extra.</value></data>
+  <data name="Section_equalizer_Title" xml:space="preserve"><value>Equalizador</value></data>
+  <data name="Section_equalizer_Subtitle" xml:space="preserve"><value>Ajuste os graves, a voz e os passos.</value></data>
+  <data name="Section_equalizer_Body" xml:space="preserve"><value>Equalizador paramétrico usando o Equalizer APO, com presets em português, preset por jogo e comparação A/B com volume igualado.</value></data>
+  <data name="Section_automation_Title" xml:space="preserve"><value>Automação</value></data>
+  <data name="Section_automation_Subtitle" xml:space="preserve"><value>Regras e perfis que trabalham por você.</value></data>
+  <data name="Section_automation_Body" xml:space="preserve"><value>Regras como "quando o jogo abrir, use o fone" e perfis prontos para Jogar, Trabalhar e Filme. Tudo desligado até você ativar.</value></data>
+  <data name="Section_health_Title" xml:space="preserve"><value>Saúde</value></data>
+  <data name="Section_health_Subtitle" xml:space="preserve"><value>Diagnóstico, missões e conquistas.</value></data>
+  <data name="Section_health_Body" xml:space="preserve"><value>Checagens do áudio com explicação simples, a nota de Saúde do Áudio e um laudo que você pode exportar.</value></data>
+  <data name="Section_settings_Title" xml:space="preserve"><value>Configurações</value></data>
+  <data name="Section_settings_Subtitle" xml:space="preserve"><value>Idioma, bandeja, atalhos e histórico.</value></data>
+  <data name="Section_settings_Body" xml:space="preserve"><value>Idioma, Modo bandeja, atalhos, histórico de alterações e o botão Restaurar tudo.</value></data>
+  <data name="State_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="State_Warning" xml:space="preserve"><value>AVISO</value></data>
+  <data name="State_Failure" xml:space="preserve"><value>FALHA</value></data>
+  <data name="State_NotVerified" xml:space="preserve"><value>NÃO VERIFICADO</value></data>
+  <data name="States_Legend" xml:space="preserve"><value>Como o Lotus Sound mostra cada verificação</value></data>
+  <data name="Journal_Interrupted" xml:space="preserve"><value>{0} alteração(ões) ficou(ficaram) pela metade na última vez. Nada foi mudado agora; o histórico mostra o que aconteceu.</value></data>
+</root>

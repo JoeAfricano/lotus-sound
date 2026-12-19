@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Name" xml:space="preserve"><value>Lotus Sound</value></data>
+  <data name="App_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Status_InDevelopment" xml:space="preserve"><value>In development</value></data>
+  <data name="Section_Milestone" xml:space="preserve"><value>Planned for stage {0}</value></data>
+  <data name="Milestone_M1" xml:space="preserve"><value>M1 · Seeing the audio</value></data>
+  <data name="Milestone_M2" xml:space="preserve"><value>M2 · Connections assistant</value></data>
+  <data name="Milestone_M6" xml:space="preserve"><value>M6 · Mixer</value></data>
+  <data name="Milestone_M8" xml:space="preserve"><value>M8 · Equalizer</value></data>
+  <data name="Milestone_M9" xml:space="preserve"><value>M9 · Automation</value></data>
+  <data name="Milestone_M10" xml:space="preserve"><value>M10 · Health and achievements</value></data>
+  <data name="Milestone_M11" xml:space="preserve"><value>M11 · Polish and distribution</value></data>
+  <data name="Section_home_Title" xml:space="preserve"><value>Home</value></data>
+  <data name="Section_home_Subtitle" xml:space="preserve"><value>Sound under your control.</value></data>
+  <data name="Section_home_Body" xml:space="preserve"><value>The live panel will be here: the case with its jacks in their real colors, the current output with the Headphones ⇄ Speakers button and the Audio Health score.</value></data>
+  <data name="Section_connections_Title" xml:space="preserve"><value>Connections</value></data>
+  <data name="Section_connections_Subtitle" xml:space="preserve"><value>Set up and check your audio jacks.</value></data>
+  <data name="Section_connections_Body" xml:space="preserve"><value>The assistant will show what is plugged into each jack and explain why Windows sometimes cannot choose between headphones and speakers.</value></data>
+  <data name="Section_mixer_Title" xml:space="preserve"><value>Mixer</value></data>
+  <data name="Section_mixer_Subtitle" xml:space="preserve"><value>Make the sound your own.</value></data>
+  <data name="Section_mixer_Body" xml:space="preserve"><value>Per-app volume in groups (Game, Chat, Media, System) and ChatMix, which balances game and chat without an extra driver.</value></data>
+  <data name="Section_equalizer_Title" xml:space="preserve"><value>Equalizer</value></data>
+  <data name="Section_equalizer_Subtitle" xml:space="preserve"><value>Tune the bass, the voices and the footsteps.</value></data>
+  <data name="Section_equalizer_Body" xml:space="preserve"><value>Parametric equalizer through Equalizer APO, with ready presets, a preset per game and a level-matched A/B comparison.</value></data>
+  <data name="Section_automation_Title" xml:space="preserve"><value>Automation</value></data>
+  <data name="Section_automation_Subtitle" xml:space="preserve"><value>Rules and profiles that work for you.</value></data>
+  <data name="Section_automation_Body" xml:space="preserve"><value>Rules such as "when the game opens, use the headphones" and ready profiles for Gaming, Work and Movies. All off until you turn them on.</value></data>
+  <data name="Section_health_Title" xml:space="preserve"><value>Health</value></data>
+  <data name="Section_health_Subtitle" xml:space="preserve"><value>Diagnostics, missions and achievements.</value></data>
+  <data name="Section_health_Body" xml:space="preserve"><value>Audio checks with plain explanations, the Audio Health score and a report you can export.</value></data>
+  <data name="Section_settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Section_settings_Subtitle" xml:space="preserve"><value>Language, tray, shortcuts and history.</value></data>
+  <data name="Section_settings_Body" xml:space="preserve"><value>Language, Tray mode, shortcuts, change history and the Restore everything button.</value></data>
+  <data name="State_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="State_Warning" xml:space="preserve"><value>WARNING</value></data>
+  <data name="State_Failure" xml:space="preserve"><value>FAILURE</value></data>
+  <data name="State_NotVerified" xml:space="preserve"><value>NOT VERIFIED</value></data>
+  <data name="States_Legend" xml:space="preserve"><value>How Lotus Sound shows every check</value></data>
+  <data name="Journal_Interrupted" xml:space="preserve"><value>{0} change(s) stopped halfway last time. Nothing was changed now; the history shows what happened.</value></data>
+</root>
