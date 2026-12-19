@@ -33,7 +33,7 @@ Projeto em `C:\Projetos\Lotus Sound`. O Lotus (`C:\Projetos\Lotus`) é **somente
 - Prova: 47 de 47 unitários; 3 de 3 de tela (inclui Caixa=azul, Fone=verde → "Mesmo dispositivo de som").
 - Não verificado: arrastar com o mouse de verdade (teste automático usa a lista).
 ## Pendências
-- Definir o repositório GitHub (o prompt deixa "[link do GitHub]").
+- Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável).
 - Logo final e ícone (`docs/brand/logo`).
 - Não verificados no M0: textos em inglês na tela (só teste automático), troca de seção com animações do Windows desligadas.
 
