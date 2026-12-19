@@ -15,6 +15,7 @@ public sealed class UiFactAttribute : FactAttribute
 /// Drives a development instance with throwaway data and fake audio (the reference PC snapshot).
 /// Never presses an action button and never touches the real audio devices.
 /// </summary>
+[Collection("OneAppAtATime")] // a single dev instance can run at a time (mutex): never run screen tests in parallel
 public class ShellTests
 {
     private static readonly (string Id, string Title)[] Sections =
@@ -35,14 +36,16 @@ public class ShellTests
         : Directory.GetFiles(Path.Combine(Root(), "src", "LotusSound.App", "bin"), "LotusSound.App.exe", SearchOption.AllDirectories)
             .Where(p => p.Contains("Debug")).OrderByDescending(File.GetLastWriteTimeUtc).First();
 
-    private static string Shots()
+    internal static string Shots()
     {
         var shots = Environment.GetEnvironmentVariable("LOTUSSOUND_UI_SHOTS") ?? Path.Combine(Path.GetTempPath(), "lotussound-ui");
         Directory.CreateDirectory(shots);
         return shots;
     }
 
-    private static void RunApp(Action<Window> test)
+    private static void RunApp(Action<Window> test) => RunApp((window, _, _) => test(window));
+
+    internal static void RunApp(Action<Window, Application, ProcessStartInfo> test)
     {
         var exe = AppPath();
         var start = new ProcessStartInfo(exe, "--dev-instance --lang=pt-BR") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe)! };
@@ -55,9 +58,16 @@ public class ShellTests
             var window = FlaUI.Core.Tools.Retry.WhileNull(() => app.GetMainWindow(automation, TimeSpan.FromSeconds(2)),
                 TimeSpan.FromSeconds(60), TimeSpan.FromMilliseconds(500), ignoreException: true).Result;
             Assert.NotNull(window);
-            test(window);
+            test(window, app, start);
         }
-        finally { try { app.Close(); } catch (Exception) { } Thread.Sleep(500); if (!app.HasExited) app.Kill(); }
+        finally
+        {
+            // Wait for the process to be gone: with tray mode on, closing only hides it, and the next test must start a fresh app.
+            var id = app.ProcessId;
+            try { app.Close(); } catch (Exception) { }
+            try { using var p = Process.GetProcessById(id); if (!p.WaitForExit(1500)) { p.Kill(); p.WaitForExit(10000); } }
+            catch (ArgumentException) { /* already gone */ }
+        }
     }
 
     [UiFact]
@@ -110,5 +120,62 @@ public class ShellTests
     {
         for (var i = 0; i < 40; i++) { if (find() is { } found) return found; Thread.Sleep(150); }
         throw new TimeoutException($"Not found: {what}");
+    }
+}
+
+[Collection("OneAppAtATime")]
+public class TrayTests
+{
+    [UiFact]
+    public void Tray_mode_keeps_the_app_hidden_and_idle_and_a_second_launch_shows_it() => ShellTestsAccess.Run((window, app, start) =>
+    {
+        var nav = ShellTestsAccess.Find(window, "Nav_settings");
+        nav.Patterns.SelectionItem.Pattern.Select();
+        var toggle = ShellTestsAccess.Find(window, "TrayToggle").AsToggleButton();
+        Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, toggle.ToggleState); // off by default (master prompt 7.3)
+        toggle.Toggle();
+        var hotkey = ShellTestsAccess.Find(window, "HotkeyState");
+        for (var i = 0; i < 20 && hotkey.Name != "pronto para usar"; i++) Thread.Sleep(150);
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(ShellTestsAccess.Shots(), "09-settings-tray-on.png"));
+        Assert.Equal("pronto para usar", hotkey.Name);
+
+        // The X hides the window; the process stays, quietly.
+        window.Close();
+        Thread.Sleep(3000);
+        var process = Process.GetProcessById(app.ProcessId);
+        Assert.False(process.HasExited);
+        Assert.True(window.Properties.IsOffscreen.ValueOrDefault || !window.IsAvailable || process.MainWindowHandle == IntPtr.Zero || !IsVisible(window));
+        GC.KeepAlive(process);
+        process.Refresh();
+        var cpuBefore = process.TotalProcessorTime;
+        const int seconds = 30;
+        Thread.Sleep(TimeSpan.FromSeconds(seconds));
+        process.Refresh();
+        var cpu = (process.TotalProcessorTime - cpuBefore).TotalMilliseconds;
+        var report = $"Hidden in tray for {seconds} s: CPU {cpu:0} ms ({cpu / (seconds * 10.0 * Environment.ProcessorCount):0.000}% of the machine), " +
+                     $"working set {process.WorkingSet64 / 1048576.0:0.0} MB, private {process.PrivateMemorySize64 / 1048576.0:0.0} MB, threads {process.Threads.Count}";
+        File.WriteAllText(Path.Combine(ShellTestsAccess.Shots(), "tray-idle-measure.txt"), report);
+        Console.WriteLine(report);
+
+        // A second launch hands over to the running one, which shows its window again.
+        using (var second = Process.Start(start)!) { Assert.True(second.WaitForExit(15000)); }
+        var shown = false;
+        for (var i = 0; i < 40 && !shown; i++) { Thread.Sleep(200); shown = IsVisible(window); }
+        Assert.True(shown);
+    });
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr h);
+    private static bool IsVisible(Window window) => IsWindowVisible(window.Properties.NativeWindowHandle.ValueOrDefault);
+}
+
+internal static class ShellTestsAccess
+{
+    public static void Run(Action<Window, Application, ProcessStartInfo> test) => ShellTests.RunApp(test);
+    public static string Shots() => ShellTests.Shots();
+    public static AutomationElement Find(Window window, string id)
+    {
+        for (var i = 0; i < 40; i++) { if (window.FindFirstDescendant(cf => cf.ByAutomationId(id)) is { } e) return e; Thread.Sleep(150); }
+        throw new TimeoutException($"Not found: {id}");
     }
 }

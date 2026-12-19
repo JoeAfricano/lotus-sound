@@ -45,6 +45,13 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Nova seção **Drivers** (ADR-007), 2ª aba: lê placa-mãe/CPU/Windows/drivers de vídeo e som pelo registro (sem admin), 5 passos com estado (OK/AVISO/NÃO VERIFICADO), links só oficiais (conferidos à mão em 19/12), dicas de segurança e onde pedir ajuda. **Nunca instala driver.**
 - Prova: build sem avisos; 60 de 60 unitários; 3 de 3 de tela (prints em `artifacts\ui-tests\2026-12-19_160638`); 4 de 4 de hardware (`HARDWARE=1`, leitura).
 - Branch de trabalho `feature/m4-docs-abas-topo-drivers`; backup `backup/pos-formatacao-2026-12-19`.
+## Estado em 19/12/2026 (noite) — M5 parte 1: troca rápida e Modo bandeja
+
+- `QuickSwitchService` (Core): alvos = caixa/fone ensinados + saídas ativas do Windows; troca de padrão por `PolicyConfigDefaultSetter` (única classe com `IPolicyConfig`, ADR-002), OK só com leitura de volta; falha → volta ao anterior; tudo no diário. Atalho alterna caixa ⇄ fone se ensinados, senão a próxima saída.
+- Modo bandeja (ADR-006): `TrayIcon` (copiado do padrão do Lotus), menu com saídas, `Ctrl+Alt+F12`, balão só em falha, som de confirmação (`MessageBeep`, desligável). Desligado por padrão, em **Configurações** (primeira parte real da seção). Segunda abertura do app mostra a janela escondida.
+- Medido: escondido 30 s → CPU ≈ 0 (0–31 ms), ~161 MB working set / ~106 MB privada.
+- Prova: 67 de 67 unitários, 4 de 4 de tela, 5 de 5 de hardware.
+- Testes de tela agora na coleção `OneAppAtATime` (uma instância de dev por vez).
 ## Pendências
 - Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável).
 - Ver ao vivo as animações e o arrastar do mouse (só testes automáticos e prints até agora).
@@ -53,7 +60,7 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 
 ## Próximo marco
 - **Ensinar de novo** a troca caixa/fone com o driver 6.0.9971.1 (precisa do José no PC) e conferir se o console novo mantém a mesma página e listas.
-- **M5 — troca rápida pela bandeja** (ADR-006): opcional, por eventos, medir RAM/CPU.
+- **M5 parte 2**: travar saída padrão (desligado por padrão), trocar o atalho, iniciar com o Windows; atalho rápido Fone ⇄ Caixa no Início. Depois M6 Mixer.
 - Avisar o José na conversa antes de qualquer aviso de administrador/permissão (ele costuma estar longe do PC).
 - Gravar registro / reiniciar dispositivo continua exigindo autorização explícita do dono.
 

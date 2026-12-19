@@ -22,6 +22,7 @@ public partial class App : Application
     private ServiceProvider? services;
     private Window? window;
     private Mutex? single;
+    private EventWaitHandle? show;
 
     public App()
     {
@@ -35,7 +36,9 @@ public partial class App : Application
         var dev = cmd.Contains("--dev-instance");
         // One Lotus Sound at a time; the development build has its own name so it can run next to an installed one.
         single = new Mutex(true, dev ? @"Local\LotusSound.App.Dev" : @"Local\LotusSound.App", out var first);
-        if (!first) { Environment.Exit(0); return; }
+        // A second launch asks the running one to show its window (it may be hidden in the tray), then leaves.
+        show = new EventWaitHandle(false, EventResetMode.AutoReset, dev ? @"Local\LotusSound.App.Dev.Show" : @"Local\LotusSound.App.Show");
+        if (!first) { show.Set(); Environment.Exit(0); return; }
 
         var paths = AppPaths.Resolve(dev);
         LogSetup.Configure(paths.LogsFolder);
@@ -81,13 +84,27 @@ public partial class App : Application
         else
             collection.AddSingleton<LotusSound.Core.Drivers.IPcInventoryReader, LotusSound.Infrastructure.Drivers.RegistryPcInventoryReader>();
         collection.AddSingleton<DriversViewModel>();
+        collection.AddSingleton<ISettingsStore, SqliteSettingsStore>();
+        if (Environment.GetEnvironmentVariable(FileAudioReader.Variable) is { Length: > 0 } && dev)
+            collection.AddSingleton<LotusSound.Core.QuickSwitch.IDefaultOutputSetter, NoDefaultOutputSetter>(); // screen tests never change the real default
+        else
+            collection.AddSingleton<LotusSound.Core.QuickSwitch.IDefaultOutputSetter, PolicyConfigDefaultSetter>();
+        collection.AddSingleton<LotusSound.Core.QuickSwitch.IConfirmationSound, ConfirmationBeep>();
+        collection.AddSingleton(sp => new LotusSound.Core.QuickSwitch.QuickSwitchService(sp.GetRequiredService<IAudioEndpointReader>(), sp.GetRequiredService<LotusSound.Core.QuickSwitch.IDefaultOutputSetter>(),
+            sp.GetRequiredService<LotusSound.Core.Realtek.RetaskService>(), sp.GetRequiredService<LotusSound.Core.QuickSwitch.IConfirmationSound>(), sp.GetRequiredService<OperationJournal>(), TimeProvider.System));
+        collection.AddSingleton<SettingsViewModel>();
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
 
         try
         {
-            window = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>());
-            window.Closed += (_, _) => { Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
+            var main = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>(),
+                services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>());
+            window = main;
+            var queue = DispatcherQueue.GetForCurrentThread();
+            // Waits on a kernel event (no polling) for "show yourself" from a second launch.
+            var wait = ThreadPool.RegisterWaitForSingleObject(show!, (_, _) => queue.TryEnqueue(main.ShowFromTray), null, Timeout.Infinite, false);
+            window.Closed += (_, _) => { wait.Unregister(null); Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
             window.Activate();
         }
         catch (Exception ex)

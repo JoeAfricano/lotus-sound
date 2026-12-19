@@ -1,0 +1,69 @@
+<UserControl x:Class="LotusSound.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:LotusSound.App">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,22,32,36" Spacing="20" MaxWidth="980" HorizontalAlignment="Left" app:Motion.Stagger="True">
+      <StackPanel Spacing="4">
+        <TextBlock Text="{x:Bind ViewModel.Heading}" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SectionTitle"/>
+        <TextBlock Text="{x:Bind ViewModel.Tagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}"/>
+      </StackPanel>
+
+      <!-- Modo bandeja: the only resident mode, off until the user turns it on (master prompt 7.3). -->
+      <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="28" app:Motion.Lift="True">
+        <Grid ColumnSpacing="28">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Border Width="40" Height="40" CornerRadius="12" Background="{StaticResource PillBrush}">
+                <FontIcon Glyph="&#xE7E7;" FontSize="18" Foreground="{StaticResource PinkBrush}"/>
+              </Border>
+              <TextBlock Text="{x:Bind ViewModel.TrayTitle}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock Text="{x:Bind ViewModel.TrayEffect}" FontSize="14" Foreground="{StaticResource TextBrush}" TextWrapping="WrapWholeWords" LineHeight="21"/>
+            <TextBlock Text="{x:Bind ViewModel.TrayHow}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" LineHeight="20"/>
+            <Border Background="#99100D10" BorderBrush="#FF2A2227" BorderThickness="1" CornerRadius="12" Padding="14,10" Margin="0,4,0,0">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <FontIcon Glyph="&#xE946;" FontSize="14" Foreground="{StaticResource RoseBrush}" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                <TextBlock Text="{x:Bind ViewModel.TrayRuns}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" MaxWidth="600"/>
+              </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+              <TextBlock Text="{x:Bind ViewModel.HotkeyLabel}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+              <Border CornerRadius="8" Padding="8,3" Background="#FF1D1A1E" BorderBrush="#FF3A3036" BorderThickness="1">
+                <TextBlock Text="Ctrl + Alt + F12" FontSize="12" FontFamily="Consolas" Foreground="{StaticResource TextBrush}"/>
+              </Border>
+              <Ellipse Width="8" Height="8" Fill="{x:Bind app:StateBrush.For(ViewModel.HotkeyState), Mode=OneWay}" VerticalAlignment="Center"/>
+              <TextBlock Text="{x:Bind ViewModel.HotkeyText, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center"
+                         AutomationProperties.AutomationId="HotkeyState"/>
+            </StackPanel>
+          </StackPanel>
+          <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.TrayEnabled, Mode=TwoWay}" OnContent="{x:Bind ViewModel.OnLabel}" OffContent="{x:Bind ViewModel.OffLabel}"
+                        VerticalAlignment="Top" AutomationProperties.AutomationId="TrayToggle" AutomationProperties.Name="{x:Bind ViewModel.TrayTitle}"/>
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource GlassCardStyle}" app:Motion.Lift="True">
+        <Grid ColumnSpacing="28">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <FontIcon Glyph="&#xE995;" FontSize="16" Foreground="{StaticResource PinkBrush}"/>
+              <TextBlock Text="{x:Bind ViewModel.SoundTitle}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+            </StackPanel>
+            <TextBlock Text="{x:Bind ViewModel.SoundEffect}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+          </StackPanel>
+          <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.SoundEnabled, Mode=TwoWay}" OnContent="{x:Bind ViewModel.OnLabel}" OffContent="{x:Bind ViewModel.OffLabel}"
+                        VerticalAlignment="Center" AutomationProperties.AutomationId="SoundToggle" AutomationProperties.Name="{x:Bind ViewModel.SoundTitle}"/>
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource CardStyle}" Opacity="0.85">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <FontIcon Glyph="&#xE9F5;" FontSize="13" Foreground="{StaticResource RoseBrush}"/>
+          <TextBlock Text="{x:Bind ViewModel.MoreSoon}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

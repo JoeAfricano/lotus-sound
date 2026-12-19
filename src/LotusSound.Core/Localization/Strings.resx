@@ -199,4 +199,32 @@
   <data name="Drivers_Help_ClubeDoHardware" xml:space="preserve"><value>Clube do Hardware</value></data>
   <data name="Drivers_Help_Adrenaline" xml:space="preserve"><value>Fórum Adrenaline</value></data>
   <data name="Drivers_Help_MicrosoftQA" xml:space="preserve"><value>Microsoft Q&amp;A</value></data>
+  <data name="Settings_Heading" xml:space="preserve"><value>Configurações</value></data>
+  <data name="Settings_Tagline" xml:space="preserve"><value>Bandeja, atalho e o som de confirmação.</value></data>
+  <data name="Settings_Tray_Title" xml:space="preserve"><value>Modo bandeja</value></data>
+  <data name="Settings_Tray_Effect" xml:space="preserve"><value>Troque fone e caixa sem abrir o app: pelo ícone perto do relógio ou com Ctrl + Alt + F12, até dentro do jogo.</value></data>
+  <data name="Settings_Tray_How" xml:space="preserve"><value>Com ele ligado, fechar a janela deixa o Lotus Sound na bandeja. Para fechar de vez, use Sair no menu do ícone.</value></data>
+  <data name="Settings_Tray_Runs" xml:space="preserve"><value>O que fica rodando: só o ícone e o atalho, esperando um clique ou a tecla. Nenhum medidor, nenhuma animação e nenhuma varredura enquanto a janela está escondida.</value></data>
+  <data name="Settings_Sound_Title" xml:space="preserve"><value>Som de confirmação</value></data>
+  <data name="Settings_Sound_Effect" xml:space="preserve"><value>Toca um som curto na saída nova depois de cada troca conferida.</value></data>
+  <data name="Settings_Hotkey_Label" xml:space="preserve"><value>Atalho:</value></data>
+  <data name="Settings_Hotkey_Ok" xml:space="preserve"><value>pronto para usar</value></data>
+  <data name="Settings_Hotkey_Taken" xml:space="preserve"><value>outro programa já usa este atalho; use o menu do ícone</value></data>
+  <data name="Settings_Hotkey_Off" xml:space="preserve"><value>funciona com o Modo bandeja ligado</value></data>
+  <data name="Settings_On" xml:space="preserve"><value>Ligado</value></data>
+  <data name="Settings_Off" xml:space="preserve"><value>Desligado</value></data>
+  <data name="Settings_MoreSoon" xml:space="preserve"><value>Em desenvolvimento: idioma, trocar o atalho, histórico de alterações e Restaurar tudo (etapa M11).</value></data>
+  <data name="Tray_Status" xml:space="preserve"><value>Saindo em: {0}</value></data>
+  <data name="Tray_StatusUnknown" xml:space="preserve"><value>Saída atual: não verificada</value></data>
+  <data name="Tray_RealtekTarget" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Tray_NoTargets" xml:space="preserve"><value>Nenhuma saída de som ativa</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Abrir o Lotus Sound</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Sair</value></data>
+  <data name="Tray_HiddenTitle" xml:space="preserve"><value>O Lotus Sound continua na bandeja</value></data>
+  <data name="Tray_HiddenBody" xml:space="preserve"><value>Ctrl + Alt + F12 troca a saída. Clique no ícone para abrir; para fechar de vez, use Sair.</value></data>
+  <data name="Tray_SwitchFailedTitle" xml:space="preserve"><value>Troca não confirmada</value></data>
+  <data name="QuickSwitch_NoTargets" xml:space="preserve"><value>Precisa de pelo menos duas saídas, ou de ensinar caixa e fone em Conexões.</value></data>
+  <data name="QuickSwitch_Unavailable" xml:space="preserve"><value>Este Windows não deixa o Lotus Sound trocar o dispositivo padrão. Nada foi mudado.</value></data>
+  <data name="QuickSwitch_Failed" xml:space="preserve"><value>O Windows não confirmou a troca para {0}. Confira o som e tente de novo.</value></data>
+  <data name="QuickSwitch_Reverted" xml:space="preserve"><value>O Windows não confirmou a troca para {0}, então voltei para a saída anterior.</value></data>
 </root>

@@ -15,15 +15,20 @@ public sealed partial class MainWindow : Window
     private readonly DriversViewModel drivers;
     private readonly ConnectionsViewModel connections;
     private readonly RetaskViewModel retask;
+    private readonly SettingsViewModel settings;
+    private readonly LotusSound.Core.QuickSwitch.QuickSwitchService quick;
     private int currentIndex = -1;
 
-    public MainWindow(ShellViewModel viewModel, HomeViewModel home, DriversViewModel drivers, ConnectionsViewModel connections, RetaskViewModel retask)
+    public MainWindow(ShellViewModel viewModel, HomeViewModel home, DriversViewModel drivers, ConnectionsViewModel connections, RetaskViewModel retask,
+        SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick)
     {
         ViewModel = viewModel;
         this.home = home;
         this.drivers = drivers;
         this.connections = connections;
         this.retask = retask;
+        this.settings = settings;
+        this.quick = quick;
         InitializeComponent();
         Title = viewModel.AppName;
         ExtendsContentIntoTitleBar = true;
@@ -39,6 +44,7 @@ public sealed partial class MainWindow : Window
             Nav.MenuItems.Add(item);
         }
         Nav.SelectedItem = Nav.MenuItems[0];
+        SetUpTray();
     }
 
     public ShellViewModel ViewModel { get; }
@@ -54,6 +60,7 @@ public sealed partial class MainWindow : Window
                 Sections.Home => new HomeView(home),
                 Sections.Drivers => new DriversView(drivers),
                 Sections.Connections => new ConnectionsView(connections, retask),
+                Sections.Settings => new SettingsView(settings),
                 _ => new SectionView(section, ViewModel),
             };
         // The new page comes in from the side of the tab that was clicked.
