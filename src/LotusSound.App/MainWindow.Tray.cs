@@ -105,24 +105,27 @@ public sealed partial class MainWindow
     };
 
     /// <summary>A chosen target, or the next one (hotkey). Failures show a balloon; a success is confirmed by the sound only.</summary>
-    private async Task SwitchAsync(SwitchTarget? target)
+    private async Task<string?> SwitchAsync(SwitchTarget? target)
     {
-        if (switching) return;
+        if (switching) return null;
         switching = true;
+        string? problem = null;
         try
         {
             var r = target is null ? await quick.ToggleAsync(CancellationToken.None) : await quick.SwitchAsync(target, CancellationToken.None);
             Log.Information("Quick switch {Target} -> {Status} ({State} {Reason})", r.Target?.Key, r.Status, r.Check.State, r.Check.Reason);
-            if (r.Status is not (QuickSwitchStatus.Done or QuickSwitchStatus.AlreadyThere)) tray?.Notify(T("Tray_SwitchFailedTitle"), Problem(r));
+            if (r.Status is not (QuickSwitchStatus.Done or QuickSwitchStatus.AlreadyThere)) { problem = Problem(r); tray?.Notify(T("Tray_SwitchFailedTitle"), problem); }
         }
         catch (Exception ex)
         {
             Log.Warning(ex, "Quick switch failed");
-            tray?.Notify(T("Tray_SwitchFailedTitle"), T("Retask_Problem_Unexpected"));
+            problem = T("Retask_Problem_Unexpected");
+            tray?.Notify(T("Tray_SwitchFailedTitle"), problem);
         }
         finally { switching = false; }
-        _ = retask.RefreshAsync();
+        await retask.RefreshAsync();
         await RefreshTooltipAsync();
+        return problem;
     }
 
     private string Problem(QuickSwitchResult r) => r.Status switch

@@ -25,6 +25,9 @@ public class SettingsTests
         public Task<bool> SetDefaultAsync(string id, CancellationToken c) => Task.FromResult(false);
         public void Play() { }
         public bool TryOpen() => false;
+        public bool IsOpen => false;
+        public void Close() { }
+        public Task<(ConsolePage? Page, ConsoleProblem Problem)> ReadJackPageAsync(CancellationToken c) => Task.FromResult<(ConsolePage?, ConsoleProblem)>((null, ConsoleProblem.NotInstalled));
         public Task<ConsoleRead> ReadOpenPageAsync(CancellationToken c) => Task.FromResult(new ConsoleRead(null, ConsoleProblem.NotInstalled));
         public Task<ConsoleProblem> ApplyAsync(string p, IReadOnlyList<ConsoleChoice> ch, CancellationToken c) => Task.FromResult(ConsoleProblem.NotInstalled);
         public RealtekDevice? Find(string? a) => null;

@@ -159,6 +159,11 @@ public sealed class ConnectionsViewModel : ObservableObject
         OnPropertyChanged(nameof(CanUndo));
     }
 
+    /// <summary>Color of the rear jack the user said has this role (a headset counts as headphones), or null.</summary>
+    public string? DeclaredColor(DeviceRole role) => jacks
+        .Where(j => j.Location == JackLocation.Rear && declarations.TryGetValue(j.Key, out var r) && (r == role || (role == DeviceRole.Headphones && r == DeviceRole.Headset)))
+        .Select(j => j.ColorHex).FirstOrDefault();
+
     /// <summary>Set by the screen when the learned speaker/headphone switch exists, so the status says it is ready instead of asking to teach.</summary>
     public void SetSwitchReady(bool ready) { if (switchReady == ready) return; switchReady = ready; Rebuild(jacks); }
 

@@ -58,6 +58,13 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Títulos em Segoe UI Variable Display (`PageTitleStyle`), botões principais em degradê rosé, campos e botões escuros com borda rosé no hover, cartões de vidro (`GlassCardStyle`, `SlotBrush`, `IconTileBrush`).
 - Prova: 4 de 4 de tela (prints em `artifacts\ui-tests\2026-12-19_163251`).
 
+## Estado em 19/12/2026 (noite) — troca caixa ⇄ fone automática
+
+- `RetaskService.AutoLearnAsync` (Core): com os conectores declarados (caixa e fone traseiros), descobre no Realtek Audio Console qual lista é cada conector e grava dois estados: só a caixa toca / só o fone toca (o outro vira entrada de linha). Sem ensino manual; o ensino manual continua como plano B.
+- Provado no PC real (`HARDWARE_RETASK=1`): aprendeu em 7,6 s, trocas de 0,6 s e 1,2 s conferidas pelos conectores; console volta como estava.
+- Início ganhou o botão de um clique (mesmo caminho da bandeja e do atalho). Cartão de status sem citar marca de driver; vira "Troca pronta" quando aprendido.
+- Prova: 70 de 70 unitários; 4 de 4 de tela.
+
 ## Pendências
 - Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável).
 - Ver ao vivo as animações e o arrastar do mouse (só testes automáticos e prints até agora).

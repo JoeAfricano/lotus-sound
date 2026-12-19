@@ -25,6 +25,9 @@ public class QuickSwitchTests
         // No Realtek lesson here: the Realtek half is covered by RealtekTests.
         public bool IsInstalled => false;
         public bool TryOpen() => false;
+        public bool IsOpen => false;
+        public void Close() { }
+        public Task<(ConsolePage? Page, ConsoleProblem Problem)> ReadJackPageAsync(CancellationToken c) => Task.FromResult<(ConsolePage?, ConsoleProblem)>((null, ConsoleProblem.NotInstalled));
         public Task<ConsoleRead> ReadOpenPageAsync(CancellationToken c) => Task.FromResult(new ConsoleRead(null, ConsoleProblem.NotInstalled));
         public Task<ConsoleProblem> ApplyAsync(string p, IReadOnlyList<ConsoleChoice> ch, CancellationToken c) => Task.FromResult(ConsoleProblem.NotInstalled);
         public RealtekDevice? Find(string? a) => null;

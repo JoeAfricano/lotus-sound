@@ -41,6 +41,60 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
       catch (Exception ex) { Log.Warning(ex, "Reading the Realtek console failed"); return new ConsoleRead(null, ConsoleProblem.Unresponsive); }
     }, cancellation);
 
+    public bool IsOpen
+    {
+        get { try { using var automation = new UIA3Automation(); return FindWindow(automation) is not null; } catch (Exception) { return false; } }
+    }
+
+    public void Close()
+    {
+        try { using var automation = new UIA3Automation(); FindWindow(automation)?.Patterns.Window.PatternOrDefault?.Close(); }
+        catch (Exception ex) { Log.Warning(ex, "Closing the Realtek console failed"); }
+    }
+
+    /// <summary>Opens the console if needed (it stays open; the caller closes it) and reads the jack page with every option of every list.</summary>
+    public Task<(ConsolePage? Page, ConsoleProblem Problem)> ReadJackPageAsync(CancellationToken cancellation) => Task.Run<(ConsolePage?, ConsoleProblem)>(async () =>
+    {
+        try
+        {
+            using var automation = new UIA3Automation();
+            var window = await OpenAsync(automation, cancellation);
+            if (window is null) return (null, IsInstalled ? ConsoleProblem.Unresponsive : ConsoleProblem.NotInstalled);
+            // The jack page is the one whose lists offer a known input option; "item1" on the consoles seen so far.
+            foreach (var pageId in new[] { "item1", "item2", "item3", "item0", "item4" })
+            {
+                if (!await GoToPageAsync(window, pageId, cancellation)) continue;
+                var lists = new List<ConsoleList>();
+                var all = Lists(window);
+                for (var i = 0; i < all.Count; i++)
+                {
+                    var list = all[i];
+                    var options = new List<string>();
+                    if (list.IsEnabled)
+                    {
+                        list.Expand();
+                        await Task.Delay(300, cancellation);
+                        options.AddRange(list.FindAllDescendants(cf => cf.ByControlType(ControlType.ListItem)).Select(o => o.Properties.Name.ValueOrDefault ?? "").Where(n => n.Length > 0));
+                        try { list.Collapse(); } catch (Exception) { /* closed already */ }
+                    }
+                    lists.Add(new ConsoleList(i, Selected(list), list.IsEnabled, options));
+                }
+                if (lists.Any(l => ConsoleOptions.Find(l.Options, ConsoleOptions.Input) is not null)) return (new ConsolePage(pageId, lists), ConsoleProblem.None);
+            }
+            return (null, ConsoleProblem.PageNotFound);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException) { Log.Warning(ex, "Reading the Realtek jack page failed"); return (null, ConsoleProblem.Unresponsive); }
+    }, cancellation);
+
+    private async Task<AutomationElement?> OpenAsync(UIA3Automation automation, CancellationToken cancellation)
+    {
+        var window = FindWindow(automation);
+        if (window is not null || !TryOpen()) return window;
+        var until = DateTime.UtcNow + OpenTimeout;
+        while (window is null && DateTime.UtcNow < until) { await Task.Delay(300, cancellation); window = FindWindow(automation); }
+        return window;
+    }
+
     public Task<ConsoleProblem> ApplyAsync(string pageId, IReadOnlyList<ConsoleChoice> choices, CancellationToken cancellation) => Task.Run(async () =>
     {
         using var automation = new UIA3Automation();
@@ -59,21 +113,16 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
             if (!await GoToPageAsync(window, pageId, cancellation)) return ConsoleProblem.PageNotFound;
             foreach (var choice in choices)
             {
-                var lists = Lists(window);
-                if (choice.Index >= lists.Count) return ConsoleProblem.PageNotFound;
-                var list = lists[choice.Index];
-                if (Selected(list) == choice.Option) continue;
-                if (!list.IsEnabled) return ConsoleProblem.OptionNotFound;
-                list.Expand();
-                await Task.Delay(300, cancellation);
-                var item = list.FindFirstDescendant(cf => cf.ByName(choice.Option));
-                if (item is null) { list.Collapse(); return ConsoleProblem.OptionNotFound; }
-                item.Patterns.SelectionItem.Pattern.Select();
-                try { list.Collapse(); } catch (Exception) { /* already closed by the selection */ }
-                // The console applies through its service; give it time and read the list again.
-                var until = DateTime.UtcNow + TimeSpan.FromSeconds(4);
-                while (Selected(Lists(window)[choice.Index]) != choice.Option && DateTime.UtcNow < until) await Task.Delay(200, cancellation);
-                if (Selected(Lists(window)[choice.Index]) != choice.Option) return ConsoleProblem.Unresponsive;
+                // The page redraws itself when a jack changes (its lists vanish for a moment): try again a few times.
+                var result = ConsoleProblem.Unresponsive;
+                for (var attempt = 0; attempt < 3; attempt++)
+                {
+                    try { result = await ChooseAsync(window, choice, cancellation); }
+                    catch (Exception ex) when (ex is not OperationCanceledException) { Log.Debug(ex, "Realtek console redrew; trying again"); result = ConsoleProblem.Unresponsive; }
+                    if (result != ConsoleProblem.Unresponsive) break;
+                    await Task.Delay(700, cancellation);
+                }
+                if (result != ConsoleProblem.None) return result;
             }
             return ConsoleProblem.None;
         }
@@ -87,6 +136,31 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
             if (opened) try { window.Patterns.Window.PatternOrDefault?.Close(); } catch (Exception) { /* closing is a courtesy */ }
         }
     }, cancellation);
+
+    private static async Task<ConsoleProblem> ChooseAsync(AutomationElement window, ConsoleChoice choice, CancellationToken cancellation)
+    {
+        var lists = Lists(window);
+        if (choice.Index >= lists.Count) return ConsoleProblem.Unresponsive; // redrawing
+        var list = lists[choice.Index];
+        if (Selected(list) == choice.Option) return ConsoleProblem.None;
+        if (!list.IsEnabled) return ConsoleProblem.OptionNotFound;
+        list.Expand();
+        await Task.Delay(300, cancellation);
+        var item = list.FindFirstDescendant(cf => cf.ByName(choice.Option));
+        if (item is null) { try { list.Collapse(); } catch (Exception) { /* closed */ } return ConsoleProblem.OptionNotFound; }
+        item.Patterns.SelectionItem.Pattern.Select();
+        try { list.Collapse(); } catch (Exception) { /* already closed by the selection */ }
+        // The console applies through its service; give it time and read the list again.
+        var until = DateTime.UtcNow + TimeSpan.FromSeconds(4);
+        while (SelectedAt(window, choice.Index) != choice.Option && DateTime.UtcNow < until) await Task.Delay(200, cancellation);
+        return SelectedAt(window, choice.Index) == choice.Option ? ConsoleProblem.None : ConsoleProblem.Unresponsive;
+    }
+
+    private static string? SelectedAt(AutomationElement window, int index)
+    {
+        try { var lists = Lists(window); return index < lists.Count ? Selected(lists[index]) : null; }
+        catch (Exception) { return null; }
+    }
 
     private static AutomationElement? FindWindow(UIA3Automation automation) =>
         automation.GetDesktop().FindFirstChild(cf => cf.ByName(WindowTitle).And(cf.ByControlType(ControlType.Window)));

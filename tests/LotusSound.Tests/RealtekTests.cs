@@ -48,6 +48,9 @@ public class RealtekTests
         public bool TryOpen() => true;
         public RealtekDevice? Find(string? adapter) => Present;
         public Task<RawSnapshot> ReadAsync(CancellationToken c) => Task.FromResult(Lists[0] == Speaker ? Caixa : Fone);
+        public bool IsOpen => Open;
+        public void Close() { }
+        public Task<(ConsolePage? Page, ConsoleProblem Problem)> ReadJackPageAsync(CancellationToken c) => Task.FromResult<(ConsolePage?, ConsoleProblem)>((null, ConsoleProblem.PageNotFound));
         public Task<ConsoleRead> ReadOpenPageAsync(CancellationToken c) =>
             Task.FromResult(Open ? new ConsoleRead(new ConsoleState("item1", Lists.ToList()), ConsoleProblem.None) : new ConsoleRead(null, ConsoleProblem.NotOpen));
         public Task<ConsoleProblem> ApplyAsync(string page, IReadOnlyList<ConsoleChoice> choices, CancellationToken c)

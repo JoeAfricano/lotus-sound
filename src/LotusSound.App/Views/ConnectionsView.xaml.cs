@@ -23,6 +23,8 @@ public sealed partial class ConnectionsView : UserControl
 
     private void OnLoaded(object sender, RoutedEventArgs e) { ViewModel.Activate(); _ = Retask.RefreshAsync(); }
 
+    private async void OnAutoLearn(object sender, RoutedEventArgs e) =>
+        await Retask.AutoLearnAsync(ViewModel.DeclaredColor(DeviceRole.Speakers), ViewModel.DeclaredColor(DeviceRole.Headphones));
     private async void OnTeachStart(object sender, RoutedEventArgs e) => await Retask.StartTeachingAsync();
     private async void OnTeachFinish(object sender, RoutedEventArgs e) => await Retask.FinishTeachingAsync();
     private void OnOpenConsole(object sender, RoutedEventArgs e) => Retask.OpenConsole();

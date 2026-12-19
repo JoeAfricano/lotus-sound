@@ -112,11 +112,23 @@
   <data name="Case_NoDetection_Text" xml:space="preserve"><value>The driver does not report the jacks. Lotus Sound follows what you tell it, and everything shows as not verified.</value></data>
   <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Your headphones and speakers are on the same sound device. For now, switch between them in your PC's sound app.</value></data>
   <data name="Action_Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Retask_Title" xml:space="preserve"><value>Switch headphones and speakers without the Realtek app</value></data>
+  <data name="Retask_Title" xml:space="preserve"><value>Speakers ⇄ headphones in one click</value></data>
   <data name="Retask_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>
-  <data name="Retask_Intro" xml:space="preserve"><value>Teach it once: Lotus Sound watches the switch you make in the Realtek Audio Console and then makes the same choice in it by itself. No administrator needed and the audio is not restarted. Realtek may show up on screen for a few seconds.</value></data>
+  <data name="Retask_Intro" xml:space="preserve"><value>Your speakers and headphones are on the same sound device. Lotus Sound keeps only one of them playing at a time, through the Realtek Audio Console, without admin and without restarting audio.</value></data>
   <data name="Retask_Step1" xml:space="preserve"><value>Step 1: open Realtek on Advanced device settings, set the jacks the way you use the speakers and press Record speakers.</value></data>
   <data name="Retask_Step2" xml:space="preserve"><value>Step 2: in the same Realtek page, change the jack to the way you use the headphones. Then press Record headphones.</value></data>
+  <data name="Retask_AutoIntro" xml:space="preserve"><value>Lotus Sound works out by itself how to play only on the speakers or only on the headphones. It takes about 10 seconds: the sound blinks, Realtek may show up on screen and everything ends as it was.</value></data>
+  <data name="Retask_Auto" xml:space="preserve"><value>Set up the automatic switch</value></data>
+  <data name="Retask_Manual" xml:space="preserve"><value>If it does not work, teach it yourself:</value></data>
+  <data name="Retask_Auto_Working" xml:space="preserve"><value>Setting up… the sound may blink for a few seconds.</value></data>
+  <data name="Retask_Auto_Done" xml:space="preserve"><value>Done: Lotus Sound knows how to play only on the speakers or only on the headphones. Checked by the jacks Windows reports.</value></data>
+  <data name="Retask_Auto_NeedJacks" xml:space="preserve"><value>First say, in the list above, which rear jack has the speakers and which has the headphones.</value></data>
+  <data name="Retask_Problem_AutoSameJack" xml:space="preserve"><value>Speakers and headphones are marked on the same jack. Pick different jacks above.</value></data>
+  <data name="Retask_Problem_AutoUnsupported" xml:space="preserve"><value>This Realtek did not show the options Lotus Sound knows. Use the manual teaching below. Nothing was changed.</value></data>
+  <data name="Retask_Problem_AutoNoMatch" xml:space="preserve"><value>Lotus Sound did not find the jacks you marked in Realtek. Everything is back as it was. Check the colors above or use the manual teaching.</value></data>
+  <data name="Home_ToHeadphones" xml:space="preserve"><value>Switch to headphones</value></data>
+  <data name="Home_ToSpeakers" xml:space="preserve"><value>Switch to speakers</value></data>
+  <data name="Home_Toggle" xml:space="preserve"><value>Speakers ⇄ Headphones</value></data>
   <data name="Retask_Start" xml:space="preserve"><value>Record speakers</value></data>
   <data name="Retask_Finish" xml:space="preserve"><value>Record headphones</value></data>
   <data name="Retask_OpenConsole" xml:space="preserve"><value>Open Realtek</value></data>

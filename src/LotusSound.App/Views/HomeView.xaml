@@ -33,7 +33,15 @@
                 <TextBlock Text="{x:Bind ViewModel.CurrentOutputDetail, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"/>
               </StackPanel>
             </StackPanel>
-            <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,6" HorizontalAlignment="Left" Margin="0,6,0,0">
+            <Button Click="OnToggle" Style="{StaticResource AccentButtonStyle}" Margin="0,6,0,0" Padding="18,10" CornerRadius="12"
+                    Visibility="{x:Bind Retask.IsLearned, Mode=OneWay}" IsEnabled="{x:Bind Retask.CanSwitch, Mode=OneWay}" AutomationProperties.AutomationId="HomeToggle">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <FontIcon Glyph="{x:Bind Retask.ToggleGlyph, Mode=OneWay}" FontSize="18"/>
+                <TextBlock Text="{x:Bind Retask.ToggleLabel, Mode=OneWay}" FontSize="15" FontWeight="SemiBold"/>
+              </StackPanel>
+            </Button>
+            <TextBlock x:Name="ToggleProblem" Visibility="Collapsed" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" MaxWidth="420" HorizontalAlignment="Left" AutomationProperties.AutomationId="HomeToggleProblem"/>
+            <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,6" HorizontalAlignment="Left" Margin="0,6,0,0" Visibility="{x:Bind Retask.IsNotLearned, Mode=OneWay}">
               <StackPanel Orientation="Horizontal" Spacing="8">
                 <FontIcon Glyph="&#xE8AB;" FontSize="13" Foreground="{StaticResource RoseBrush}"/>
                 <TextBlock Text="{x:Bind ViewModel.SwitchSoon}" FontSize="12" Foreground="{StaticResource RoseBrush}"/>

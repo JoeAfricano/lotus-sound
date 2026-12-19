@@ -112,11 +112,23 @@
   <data name="Case_NoDetection_Text" xml:space="preserve"><value>O driver não informa os conectores. O Lotus Sound segue o que você indicar, e tudo aparece como não verificado.</value></data>
   <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. Por enquanto, a troca entre eles é feita no programa de som do seu PC.</value></data>
   <data name="Action_Cancel" xml:space="preserve"><value>Cancelar</value></data>
-  <data name="Retask_Title" xml:space="preserve"><value>Trocar fone e caixa sem abrir o Realtek</value></data>
+  <data name="Retask_Title" xml:space="preserve"><value>Caixa ⇄ fone em um clique</value></data>
   <data name="Retask_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>
-  <data name="Retask_Intro" xml:space="preserve"><value>Ensine uma vez: o Lotus Sound observa a troca que você faz no Realtek Audio Console e depois faz a mesma escolha nele sozinho. Não precisa de administrador e o som não é reiniciado. O Realtek pode aparecer na tela por alguns segundos.</value></data>
+  <data name="Retask_Intro" xml:space="preserve"><value>Sua caixa e seu fone estão no mesmo dispositivo de som. O Lotus Sound deixa tocando só um deles por vez, pelo Realtek Audio Console, sem administrador e sem reiniciar o som.</value></data>
   <data name="Retask_Step1" xml:space="preserve"><value>Passo 1: abra o Realtek em Configurações avançadas do dispositivo, deixe os conectores do jeito que você usa a caixa e toque em Gravar caixa.</value></data>
   <data name="Retask_Step2" xml:space="preserve"><value>Passo 2: no mesmo lugar do Realtek, mude o conector para o jeito que você usa o fone. Depois toque em Gravar fone.</value></data>
+  <data name="Retask_AutoIntro" xml:space="preserve"><value>O Lotus Sound descobre sozinho como deixar só a caixa ou só o fone tocando. Leva uns 10 segundos: o som pisca, o Realtek pode aparecer na tela e no fim tudo volta como estava.</value></data>
+  <data name="Retask_Auto" xml:space="preserve"><value>Preparar a troca automática</value></data>
+  <data name="Retask_Manual" xml:space="preserve"><value>Se não der certo, ensine você mesmo:</value></data>
+  <data name="Retask_Auto_Working" xml:space="preserve"><value>Preparando… o som pode piscar por alguns segundos.</value></data>
+  <data name="Retask_Auto_Done" xml:space="preserve"><value>Pronto: o Lotus Sound já sabe deixar só a caixa ou só o fone tocando. Conferido pelos conectores do Windows.</value></data>
+  <data name="Retask_Auto_NeedJacks" xml:space="preserve"><value>Primeiro diga, na lista acima, em qual conector traseiro está a caixa e em qual está o fone.</value></data>
+  <data name="Retask_Problem_AutoSameJack" xml:space="preserve"><value>Caixa e fone estão marcados no mesmo conector. Escolha conectores diferentes acima.</value></data>
+  <data name="Retask_Problem_AutoUnsupported" xml:space="preserve"><value>Este Realtek não mostrou as opções que o Lotus Sound conhece. Use o ensino manual abaixo. Nada foi mudado.</value></data>
+  <data name="Retask_Problem_AutoNoMatch" xml:space="preserve"><value>O Lotus Sound não achou no Realtek os conectores que você indicou. Tudo voltou como estava. Confira as cores acima ou use o ensino manual.</value></data>
+  <data name="Home_ToHeadphones" xml:space="preserve"><value>Trocar para o fone</value></data>
+  <data name="Home_ToSpeakers" xml:space="preserve"><value>Trocar para a caixa</value></data>
+  <data name="Home_Toggle" xml:space="preserve"><value>Caixa ⇄ Fone</value></data>
   <data name="Retask_Start" xml:space="preserve"><value>Gravar caixa</value></data>
   <data name="Retask_Finish" xml:space="preserve"><value>Gravar fone</value></data>
   <data name="Retask_OpenConsole" xml:space="preserve"><value>Abrir o Realtek</value></data>

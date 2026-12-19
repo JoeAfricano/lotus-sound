@@ -23,7 +23,7 @@ public sealed record LearnResult(bool Saved, string? ProblemKey, int ChangedList
 /// afterwards Lotus Sound makes the same choice in the console by UI Automation and checks the jacks Windows reports.
 /// A failed check is put back automatically. One switch every 5 s at most. Nothing is written to the registry.
 /// </summary>
-public sealed class RetaskService(IRealtekDeviceReader devices, IRealtekConsole console, ILearnedRetaskStore store,
+public sealed partial class RetaskService(IRealtekDeviceReader devices, IRealtekConsole console, ILearnedRetaskStore store,
     IAudioEndpointReader audio, OperationJournal journal, TimeProvider clock, RetaskTiming? timing = null)
 {
     public const string Module = "connections";

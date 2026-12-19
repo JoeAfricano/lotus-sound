@@ -63,6 +63,12 @@ public interface IRealtekConsole
     bool TryOpen();
     /// <summary>Reads the jack page that is open now (teaching).</summary>
     Task<ConsoleRead> ReadOpenPageAsync(CancellationToken cancellation);
+    /// <summary>True when the console window is open now (automatic learning closes it again only if it opened it).</summary>
+    bool IsOpen { get; }
+    /// <summary>Opens the console if needed and reads its jack page: every list, what it shows and the options it offers. Changes nothing.</summary>
+    Task<(ConsolePage? Page, ConsoleProblem Problem)> ReadJackPageAsync(CancellationToken cancellation);
+    /// <summary>Closes the console window.</summary>
+    void Close();
     /// <summary>Opens the console if needed, goes to the learned page, selects the options, reads them back, closes what it opened.</summary>
     Task<ConsoleProblem> ApplyAsync(string pageId, IReadOnlyList<ConsoleChoice> choices, CancellationToken cancellation);
 }
@@ -100,4 +106,26 @@ public sealed class SwitchRateLimit(TimeProvider clock)
         if (last is { } l && now - l < Interval) return false;
         last = now; return true;
     }
+}
+
+/// <summary>One list of the console's jack page, with every option it offers.</summary>
+public sealed record ConsoleList(int Index, string? Selected, bool Enabled, IReadOnlyList<string> Options);
+
+public sealed record ConsolePage(string PageId, IReadOnlyList<ConsoleList> Lists);
+
+/// <summary>
+/// The two jack functions automatic learning needs, by the text the console shows (it follows the Windows language).
+/// Unknown text means the console is not one we know: automatic learning stops and the manual teaching stays available.
+/// </summary>
+public static class ConsoleOptions
+{
+    public static readonly string[] Input = ["Entrada de linha", "Line In", "Line-In"];
+    public static readonly string[] Output = ["Saída do alto-falante frontal", "Front Speaker Out", "Front Speaker Output"];
+    /// <summary>Inputs other than line in (left alone while learning).</summary>
+    public static readonly string[] OtherInputs = ["Entrada de microfone", "Mic In", "Microphone In", "Microphone"];
+
+    public static bool IsInput(string? option) => option is not null && (Find([option], Input) ?? Find([option], OtherInputs)) is not null;
+
+    public static string? Find(IEnumerable<string> options, IReadOnlyList<string> names) =>
+        options.FirstOrDefault(o => names.Any(n => string.Equals(n, o.Trim(), StringComparison.OrdinalIgnoreCase)));
 }

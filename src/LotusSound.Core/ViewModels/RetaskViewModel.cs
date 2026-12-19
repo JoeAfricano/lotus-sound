@@ -15,11 +15,15 @@ public sealed class RetaskViewModel(RetaskService service, IUiDispatcher ui, ITe
     /// <summary>Raised after a switch or a lesson, so the jack list re-reads Windows (a device restart is not always notified).</summary>
     public event EventHandler? Changed;
     private bool available, learned, teaching, busy;
+    private OutputTarget? now;
     private string current = "", result = "", resultState = nameof(CheckState.NotVerified), step = "";
 
     public string Title => text["Retask_Title"];
     public string Badge => text["Retask_Experimental"];
     public string Intro => text["Retask_Intro"];
+    public string AutoIntro => text["Retask_AutoIntro"];
+    public string AutoLabel => text["Retask_Auto"];
+    public string ManualLabel => text["Retask_Manual"];
     public string StartLabel => text["Retask_Start"];
     public string FinishLabel => text["Retask_Finish"];
     public string OpenConsoleLabel => text["Retask_OpenConsole"];
@@ -38,6 +42,11 @@ public sealed class RetaskViewModel(RetaskService service, IUiDispatcher ui, ITe
     public bool ShowTeach => !learned && !busy;
     public bool ShowStart => !learned && !teaching && !busy;
     public bool ShowFinish => !learned && teaching && !busy;
+    public bool CanTeach => !learned && !busy;
+    public bool IsNotLearned => !learned;
+    /// <summary>Início: the one-click button, named after where the sound goes next.</summary>
+    public string ToggleLabel => text[now == OutputTarget.Speakers ? "Home_ToHeadphones" : now == OutputTarget.Headphones ? "Home_ToSpeakers" : "Home_Toggle"];
+    public string ToggleGlyph => now == OutputTarget.Speakers ? "\uE7F6" : "\uE7F5";
     public bool ShowSwitch => learned;
     public bool CanSwitch => learned && !busy;
     public string StepText { get => step; private set => SetProperty(ref step, value); }
@@ -48,7 +57,7 @@ public sealed class RetaskViewModel(RetaskService service, IUiDispatcher ui, ITe
 
     private void Raise()
     {
-        foreach (var p in new[] { nameof(ShowTeach), nameof(ShowStart), nameof(ShowFinish), nameof(ShowSwitch), nameof(CanSwitch) }) OnPropertyChanged(p);
+        foreach (var p in new[] { nameof(ShowTeach), nameof(ShowStart), nameof(ShowFinish), nameof(ShowSwitch), nameof(CanSwitch), nameof(CanTeach), nameof(IsNotLearned) }) OnPropertyChanged(p);
     }
 
     public async Task RefreshAsync()
@@ -64,6 +73,7 @@ public sealed class RetaskViewModel(RetaskService service, IUiDispatcher ui, ITe
                 IsLearned = known is not null;
                 if (!IsTeaching) StepText = text["Retask_Step1"];
                 CurrentText = known is null ? "" : string.Format(System.Globalization.CultureInfo.GetCultureInfo(text.Language), text["Retask_Now"], NowName(now));
+                SetNow(now);
             });
         }
         catch (Exception ex) { log.Warning("Retask: refresh failed", ex); ui.Post(() => IsAvailable = false); }
@@ -97,6 +107,23 @@ public sealed class RetaskViewModel(RetaskService service, IUiDispatcher ui, ITe
         });
     }
 
+    private void SetNow(OutputTarget? value) { now = value; OnPropertyChanged(nameof(ToggleLabel)); OnPropertyChanged(nameof(ToggleGlyph)); }
+
+    /// <summary>Automatic learning: needs the caixa and fone jacks the user declared above. Experimental; the console ends as it was.</summary>
+    public Task AutoLearnAsync(string? speakersColor, string? headphonesColor)
+    {
+        if (speakersColor is null || headphonesColor is null) { Show("Retask_Auto_NeedJacks", CheckState.Warning); return Task.CompletedTask; }
+        return Run(async () =>
+        {
+            ui.Post(() => { ResultText = text["Retask_Auto_Working"]; ResultState = nameof(CheckState.NotVerified); });
+            var r = await service.AutoLearnAsync(speakersColor, headphonesColor, CancellationToken.None).ConfigureAwait(false);
+            log.Info($"Retask: automatic learning -> {(r.Saved ? "saved" : r.ProblemKey)}");
+            ui.Post(() => { if (r.Saved) Show("Retask_Auto_Done", CheckState.Ok); else Show(r.ProblemKey ?? "Retask_Problem_Unexpected", CheckState.Failure); });
+            await RefreshAsync().ConfigureAwait(false);
+            Changed?.Invoke(this, EventArgs.Empty);
+        });
+    }
+
     public void OpenConsole()
     {
         if (!service.OpenConsole()) Show("Retask_Problem_Console_NotInstalled", CheckState.Warning);
@@ -125,6 +152,7 @@ public sealed class RetaskViewModel(RetaskService service, IUiDispatcher ui, ITe
             if (r.Status == SwitchStatus.ConsoleProblem) Show($"Retask_Problem_Console_{r.Console}", state);
             else Show($"Retask_Result_{r.Status}", state, NowName(r.Now));
             CurrentText = string.Format(System.Globalization.CultureInfo.GetCultureInfo(text.Language), text["Retask_Now"], NowName(r.Now));
+            SetNow(r.Now);
         });
         Changed?.Invoke(this, EventArgs.Empty);
     });
