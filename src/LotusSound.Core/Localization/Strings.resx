@@ -103,12 +103,14 @@
   <data name="Case_SeparateDevices_Text" xml:space="preserve"><value>Seu fone e sua caixa são dispositivos separados no Windows. Para trocar, basta escolher qual é o padrão.</value></data>
   <data name="Case_SeparateDevices_Next" xml:space="preserve"><value>O botão Fone ⇄ Caixa chega na etapa M5.</value></data>
   <data name="Case_SameDevice_Title" xml:space="preserve"><value>Mesmo dispositivo de som</value></data>
-  <data name="Case_SameDevice_Text" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. O Windows não consegue escolher entre eles; quem decide é o driver da Realtek.</value></data>
-  <data name="Case_SameDevice_Next_Realtek" xml:space="preserve"><value>Próximo passo: ensinar o Lotus Sound a fazer a troca no driver da Realtek (Experimental, com sua autorização).</value></data>
-  <data name="Case_SameDevice_Next_Other" xml:space="preserve"><value>Esse driver não é da Realtek. As alternativas aparecem na próxima etapa.</value></data>
+  <data name="Case_SameDevice_Text" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. Quem faz a troca entre eles é o Lotus Sound.</value></data>
+  <data name="Case_SameDevice_Next_Realtek" xml:space="preserve"><value>Falta um passo: mostre a troca uma vez no cartão abaixo e depois é só tocar em Caixa ou Fone (Experimental).</value></data>
+  <data name="Case_SameDevice_Next_Other" xml:space="preserve"><value>A troca automática para este modelo de som chega numa próxima etapa.</value></data>
+  <data name="Case_SameDevice_Ready_Title" xml:space="preserve"><value>Troca pronta</value></data>
+  <data name="Case_SameDevice_Ready_Text" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som, e o Lotus Sound já sabe trocar entre eles: use os botões abaixo, o ícone da bandeja ou Ctrl + Alt + F12.</value></data>
   <data name="Case_NoDetection_Title" xml:space="preserve"><value>Sem detecção de conectores</value></data>
   <data name="Case_NoDetection_Text" xml:space="preserve"><value>O driver não informa os conectores. O Lotus Sound segue o que você indicar, e tudo aparece como não verificado.</value></data>
-  <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. O Windows não consegue escolher entre eles; quem decide é o driver de som.</value></data>
+  <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. Por enquanto, a troca entre eles é feita no programa de som do seu PC.</value></data>
   <data name="Action_Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Retask_Title" xml:space="preserve"><value>Trocar fone e caixa sem abrir o Realtek</value></data>
   <data name="Retask_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>

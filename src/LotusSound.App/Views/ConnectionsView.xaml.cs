@@ -13,7 +13,7 @@ public sealed partial class ConnectionsView : UserControl
     {
         ViewModel = viewModel;
         Retask = retask;
-        retask.Changed += (_, _) => _ = viewModel.RefreshAsync();
+        retask.Changed += (_, _) => { viewModel.SetSwitchReady(retask.IsLearned); _ = viewModel.RefreshAsync(); };
         InitializeComponent();
         Root.DataContext = viewModel;
     }

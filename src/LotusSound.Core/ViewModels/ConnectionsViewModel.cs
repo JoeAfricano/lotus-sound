@@ -52,7 +52,7 @@ public sealed class ConnectionsViewModel : ObservableObject
     private Dictionary<string, DeviceRole> declarations;
     private (string Key, DeviceRole? Previous)? lastChange;
     private IReadOnlyList<PhysicalJack> jacks = [];
-    private bool driverReportsJacks = true, active, readFailed;
+    private bool driverReportsJacks = true, active, readFailed, switchReady;
     private string? layout;
     private string caseTitle = "", caseExplanation = "", nextStep = "", caseState = "NotVerified";
 
@@ -159,6 +159,9 @@ public sealed class ConnectionsViewModel : ObservableObject
         OnPropertyChanged(nameof(CanUndo));
     }
 
+    /// <summary>Set by the screen when the learned speaker/headphone switch exists, so the status says it is ready instead of asking to teach.</summary>
+    public void SetSwitchReady(bool ready) { if (switchReady == ready) return; switchReady = ready; Rebuild(jacks); }
+
     private void Apply(string key, DeviceRole? role)
     {
         if (role is { } r) declarations[key] = r; else declarations.Remove(key);
@@ -192,10 +195,12 @@ public sealed class ConnectionsViewModel : ObservableObject
             CaseTitle = text["State_NotVerified"]; CaseExplanation = text["Home_ReadFailed"]; NextStep = ""; CaseState = nameof(Domain.CheckState.NotVerified);
             return;
         }
-        CaseTitle = text[$"Case_{plan.Case}_Title"];
-        CaseExplanation = plan.Case == ConnectionCase.SameDevice && !plan.IsRealtekSameDevice ? text["Case_SameDevice_TextOther"] : text[$"Case_{plan.Case}_Text"];
+        var ready = plan.Case == ConnectionCase.SameDevice && plan.IsRealtekSameDevice && switchReady;
+        CaseTitle = ready ? text["Case_SameDevice_Ready_Title"] : text[$"Case_{plan.Case}_Title"];
+        CaseExplanation = ready ? text["Case_SameDevice_Ready_Text"] : plan.Case == ConnectionCase.SameDevice && !plan.IsRealtekSameDevice ? text["Case_SameDevice_TextOther"] : text[$"Case_{plan.Case}_Text"];
         NextStep = plan.Case switch
         {
+            ConnectionCase.SameDevice when ready => "",
             ConnectionCase.SameDevice => text[plan.IsRealtekSameDevice ? "Case_SameDevice_Next_Realtek" : "Case_SameDevice_Next_Other"],
             ConnectionCase.SeparateDevices => text["Case_SeparateDevices_Next"],
             _ => "",
@@ -203,6 +208,7 @@ public sealed class ConnectionsViewModel : ObservableObject
         CaseState = plan.Case switch
         {
             ConnectionCase.SeparateDevices => nameof(Domain.CheckState.Ok),
+            ConnectionCase.SameDevice when ready => nameof(Domain.CheckState.Ok),
             ConnectionCase.SameDevice => nameof(Domain.CheckState.Warning),
             _ => nameof(Domain.CheckState.NotVerified),
         };

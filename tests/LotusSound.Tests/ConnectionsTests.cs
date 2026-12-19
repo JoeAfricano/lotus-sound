@@ -102,7 +102,14 @@ public class ConnectionsViewModelTests
         blue.RoleIndex = 1;  // Caixa
         green.RoleIndex = 2; // Fone
         Assert.Equal(ConnectionCase.SameDevice, vm.Case);
-        Assert.Contains("quem decide é o driver da Realtek", vm.CaseExplanation);
+        Assert.Contains("Lotus Sound", vm.CaseExplanation);
+        Assert.DoesNotContain("Realtek", vm.CaseExplanation + vm.NextStep);
+        Assert.Equal("Warning", vm.CaseState);
+        vm.SetSwitchReady(true);
+        Assert.Equal("Troca pronta", vm.CaseTitle);
+        Assert.Equal("Ok", vm.CaseState);
+        Assert.Equal("", vm.NextStep);
+        vm.SetSwitchReady(false);
         Assert.Equal("Configurado · detectado", green.CheckText);
 
         var reopened = Create(store); await reopened.RefreshAsync();
