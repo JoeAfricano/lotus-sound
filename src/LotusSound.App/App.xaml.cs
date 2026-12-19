@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Reflection;
 using LotusSound.Core.Abstractions;
+using LotusSound.Core.Audio;
+using LotusSound.Infrastructure.Audio;
 using LotusSound.Core.Journal;
 using LotusSound.Core.Localization;
 using LotusSound.Core.ViewModels;
@@ -53,12 +55,25 @@ public partial class App : Application
         collection.AddSingleton(new SqliteDatabase(paths.DatabasePath));
         collection.AddSingleton<IOperationStore, SqliteOperationStore>();
         collection.AddSingleton<OperationJournal>();
+        collection.AddSingleton<IAppLog, SerilogAppLog>();
+        if (Environment.GetEnvironmentVariable(FileAudioReader.Variable) is { Length: > 0 } fake && dev)
+        {
+            var file = new FileAudioReader(fake);
+            collection.AddSingleton<IAudioEndpointReader>(file);
+            collection.AddSingleton<IAudioChangeSource>(file);
+        }
+        else
+        {
+            collection.AddSingleton<IAudioEndpointReader, CoreAudioReader>();
+            collection.AddSingleton<IAudioChangeSource, CoreAudioChangeSource>();
+        }
+        collection.AddSingleton<HomeViewModel>();
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
 
         try
         {
-            window = new MainWindow(services.GetRequiredService<ShellViewModel>());
+            window = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>());
             window.Closed += (_, _) => { Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
             window.Activate();
         }

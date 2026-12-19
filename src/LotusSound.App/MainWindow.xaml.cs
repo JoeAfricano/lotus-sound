@@ -12,9 +12,12 @@ public sealed partial class MainWindow : Window
     // One view per section, created on first visit and kept (master prompt: "uma página por seção, em cache").
     private readonly Dictionary<string, UIElement> views = [];
 
-    public MainWindow(ShellViewModel viewModel)
+    private readonly HomeViewModel home;
+
+    public MainWindow(ShellViewModel viewModel, HomeViewModel home)
     {
         ViewModel = viewModel;
+        this.home = home;
         InitializeComponent();
         Title = viewModel.AppName;
         ExtendsContentIntoTitleBar = true;
@@ -40,7 +43,8 @@ public sealed partial class MainWindow : Window
         if (args.SelectedItem is not NavigationViewItem { Tag: string key }) return;
         var section = ViewModel.Find(key);
         ViewModel.Selected = section;
-        if (!views.TryGetValue(key, out var view)) views[key] = view = new SectionView(section, ViewModel);
+        if (!views.TryGetValue(key, out var view))
+            views[key] = view = key == Sections.Home ? new HomeView(home) : new SectionView(section, ViewModel);
         SectionHost.Content = view;
     }
 }

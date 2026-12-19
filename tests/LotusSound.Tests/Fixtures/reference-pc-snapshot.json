@@ -1,0 +1,288 @@
+{
+  "Endpoints": [
+    {
+      "Id": "{0.0.0.00000000}.{07ad2fa3-ad88-43b6-b532-d75012c67705}",
+      "Name": "NVIDIA Output (NVIDIA High Definition Audio)",
+      "AdapterName": "NVIDIA High Definition Audio",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_10de\u0026dev_00ad\u0026subsys_10de0000\u0026rev_1001#5\u00261b4c8d33\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\topo00",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 3,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 0,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{21197cf4-d20b-4482-9886-391fbc42b95f}",
+      "Name": "Alto-falantes (Realtek(R) Audio)",
+      "AdapterName": "Realtek(R) Audio",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_10ec\u0026dev_0897\u0026subsys_1458a194\u0026rev_1005#5\u00262d73551f\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\singlelineouttopo",
+      "State": 1,
+      "FormFactor": 1,
+      "Jacks": [
+        {
+          "ChannelMapping": 3,
+          "Color": 65280,
+          "ConnectionType": 1,
+          "GeoLocation": 1,
+          "GenLocation": 0,
+          "PortConnection": 0,
+          "IsConnected": true,
+          "Capabilities": 1
+        },
+        {
+          "ChannelMapping": 3,
+          "Color": 255,
+          "ConnectionType": 1,
+          "GeoLocation": 1,
+          "GenLocation": 0,
+          "PortConnection": 0,
+          "IsConnected": true,
+          "Capabilities": 1
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{2124f940-9528-425d-a9b5-8c05a1aec8cb}",
+      "Name": "Sa\u00EDda Digital (AMD High Definition Audio Device)",
+      "AdapterName": "AMD High Definition Audio Device",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_1002\u0026dev_aa01\u0026subsys_00aa0100\u0026rev_1007#5\u002679adabd\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\e5hdmiouttopo",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 0,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 2,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{22efd240-627f-4b31-b6e7-531aa4695117}",
+      "Name": "Sa\u00EDda Digital (AMD High Definition Audio Device)",
+      "AdapterName": "AMD High Definition Audio Device",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_1002\u0026dev_aa01\u0026subsys_00aa0100\u0026rev_1007#5\u002679adabd\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\e4hdmiouttopo",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 0,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 2,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{2bfdaf1d-a462-439c-8a19-5095b9c9eb88}",
+      "Name": "Sa\u00EDda Digital (AMD High Definition Audio Device)",
+      "AdapterName": "AMD High Definition Audio Device",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_1002\u0026dev_aa01\u0026subsys_00aa0100\u0026rev_1007#5\u002679adabd\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\e3hdmiouttopo",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 0,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 2,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{315154b7-8b17-4a0b-80ca-0111e2136931}",
+      "Name": "Alto-falantes (Steam Streaming Speakers)",
+      "AdapterName": "Steam Streaming Speakers",
+      "AdapterDeviceId": null,
+      "State": 2,
+      "FormFactor": 1,
+      "Jacks": null,
+      "JacksError": "0x80004002"
+    },
+    {
+      "Id": "{0.0.0.00000000}.{33ce6ada-b0d3-41a4-9417-49e7bfd76b70}",
+      "Name": "Realtek HD Audio 2nd output (Realtek(R) Audio)",
+      "AdapterName": "Realtek(R) Audio",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_10ec\u0026dev_0897\u0026subsys_1458a194\u0026rev_1005#5\u00262d73551f\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\secondarylineouttopo",
+      "State": 8,
+      "FormFactor": 3,
+      "Jacks": [
+        {
+          "ChannelMapping": 3,
+          "Color": 65280,
+          "ConnectionType": 1,
+          "GeoLocation": 2,
+          "GenLocation": 0,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 1
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{3623bc11-ab60-41d4-9c3e-f32aab996a31}",
+      "Name": "NVIDIA Output (NVIDIA High Definition Audio)",
+      "AdapterName": "NVIDIA High Definition Audio",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_10de\u0026dev_00ad\u0026subsys_10de0000\u0026rev_1001#5\u00261b4c8d33\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\topo03",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 3,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 0,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{62e321a3-4f5e-4b33-a281-1fea6acc0acf}",
+      "Name": "Sa\u00EDda Digital (AMD High Definition Audio Device)",
+      "AdapterName": "AMD High Definition Audio Device",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_1002\u0026dev_aa01\u0026subsys_00aa0100\u0026rev_1007#5\u002679adabd\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\e0hdmiouttopo",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 0,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 2,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{6548f187-72b6-47fd-8944-bd8fa18a606a}",
+      "Name": "Alto-falantes (Steam Streaming Microphone)",
+      "AdapterName": "Steam Streaming Microphone",
+      "AdapterDeviceId": null,
+      "State": 2,
+      "FormFactor": 1,
+      "Jacks": null,
+      "JacksError": "0x80004002"
+    },
+    {
+      "Id": "{0.0.0.00000000}.{7179b400-c211-43c2-9d44-7c2f3aa46b54}",
+      "Name": "Sa\u00EDda Digital (AMD High Definition Audio Device)",
+      "AdapterName": "AMD High Definition Audio Device",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_1002\u0026dev_aa01\u0026subsys_00aa0100\u0026rev_1007#5\u002679adabd\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\e2hdmiouttopo",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 0,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 2,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{7d17e185-51c5-4f4b-9b4a-d0ba9c5db868}",
+      "Name": "NVIDIA Output (NVIDIA High Definition Audio)",
+      "AdapterName": "NVIDIA High Definition Audio",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_10de\u0026dev_00ad\u0026subsys_10de0000\u0026rev_1001#5\u00261b4c8d33\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\topo02",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 3,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 0,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{7d2e5219-3f07-4757-8996-8ecb7cb990e5}",
+      "Name": "NVIDIA Output (NVIDIA High Definition Audio)",
+      "AdapterName": "NVIDIA High Definition Audio",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_10de\u0026dev_00ad\u0026subsys_10de0000\u0026rev_1001#5\u00261b4c8d33\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\topo01",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 3,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 0,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    },
+    {
+      "Id": "{0.0.0.00000000}.{d91dbb9e-85f1-48ed-bce9-0aceeb960b4d}",
+      "Name": "Sa\u00EDda Digital (AMD High Definition Audio Device)",
+      "AdapterName": "AMD High Definition Audio Device",
+      "AdapterDeviceId": "{2}.\\\\?\\hdaudio#func_01\u0026ven_1002\u0026dev_aa01\u0026subsys_00aa0100\u0026rev_1007#5\u002679adabd\u00260\u00260001#{6994ad04-93ef-11d0-a3cc-00a0c9223196}\\e1hdmiouttopo",
+      "State": 8,
+      "FormFactor": 9,
+      "Jacks": [
+        {
+          "ChannelMapping": 0,
+          "Color": 0,
+          "ConnectionType": 6,
+          "GeoLocation": 11,
+          "GenLocation": 2,
+          "PortConnection": 0,
+          "IsConnected": false,
+          "Capabilities": 3
+        }
+      ],
+      "JacksError": null
+    }
+  ],
+  "DefaultId": "{0.0.0.00000000}.{21197cf4-d20b-4482-9886-391fbc42b95f}",
+  "DefaultCommunicationsId": "{0.0.0.00000000}.{21197cf4-d20b-4482-9886-391fbc42b95f}"
+}

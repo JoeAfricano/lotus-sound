@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Everything that touches the system (audio, registry, files, SQLite). Same SQLite and Serilog packages as Lotus. -->
-  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Platforms>x64</Platforms></PropertyGroup>
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Platforms>x64</Platforms><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.13" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />

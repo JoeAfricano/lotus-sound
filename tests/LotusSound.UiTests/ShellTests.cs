@@ -11,57 +11,81 @@ public sealed class UiFactAttribute : FactAttribute
     public UiFactAttribute() { if (Environment.GetEnvironmentVariable("LOTUSSOUND_UI_TESTS") != "1") Skip = "Screen tests run only through tools\\Run-UiTests.ps1."; }
 }
 
-/// <summary>Walks the 7 sections and saves a print of each. Never presses an action button.</summary>
+/// <summary>
+/// Drives a development instance with throwaway data and fake audio (the reference PC snapshot).
+/// Never presses an action button and never touches the real audio devices.
+/// </summary>
 public class ShellTests
 {
     private static readonly (string Id, string Title)[] Sections =
     [
-        ("Nav_home", "Início"), ("Nav_connections", "Conexões"), ("Nav_mixer", "Mixer"), ("Nav_equalizer", "Equalizador"),
+        ("Nav_home", "Som no seu controle"), ("Nav_connections", "Conexões"), ("Nav_mixer", "Mixer"), ("Nav_equalizer", "Equalizador"),
         ("Nav_automation", "Automação"), ("Nav_health", "Saúde"), ("Nav_settings", "Configurações"),
     ];
 
-    private static string AppPath()
+    private static string Root()
     {
-        if (Environment.GetEnvironmentVariable("LOTUSSOUND_UI_APP") is { Length: > 0 } given) return given;
         var root = AppContext.BaseDirectory;
         while (!File.Exists(Path.Combine(root, "LotusSound.slnx"))) root = Path.GetDirectoryName(root)!;
-        return Directory.GetFiles(Path.Combine(root, "src", "LotusSound.App", "bin"), "LotusSound.App.exe", SearchOption.AllDirectories)
-            .Where(p => p.Contains("Debug")).OrderByDescending(File.GetLastWriteTimeUtc).First();
+        return root;
     }
 
-    [UiFact]
-    public void Every_section_opens_and_shows_its_title()
+    private static string AppPath() =>
+        Environment.GetEnvironmentVariable("LOTUSSOUND_UI_APP") is { Length: > 0 } given ? given
+        : Directory.GetFiles(Path.Combine(Root(), "src", "LotusSound.App", "bin"), "LotusSound.App.exe", SearchOption.AllDirectories)
+            .Where(p => p.Contains("Debug")).OrderByDescending(File.GetLastWriteTimeUtc).First();
+
+    private static string Shots()
     {
         var shots = Environment.GetEnvironmentVariable("LOTUSSOUND_UI_SHOTS") ?? Path.Combine(Path.GetTempPath(), "lotussound-ui");
         Directory.CreateDirectory(shots);
-        var data = Path.Combine(Path.GetTempPath(), "lotussound-ui-data", Guid.NewGuid().ToString("N"));
+        return shots;
+    }
+
+    private static void RunApp(Action<Window> test)
+    {
         var exe = AppPath();
         var start = new ProcessStartInfo(exe, "--dev-instance --lang=pt-BR") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe)! };
-        start.Environment["LOTUSSOUND_DATA_DIR"] = data;
+        start.Environment["LOTUSSOUND_DATA_DIR"] = Path.Combine(Path.GetTempPath(), "lotussound-ui-data", Guid.NewGuid().ToString("N"));
+        start.Environment["LOTUSSOUND_FAKE_AUDIO"] = Path.Combine(Root(), "tests", "LotusSound.Tests", "Fixtures", "reference-pc-snapshot.json");
         using var app = Application.Launch(start);
         using var automation = new UIA3Automation();
         try
         {
-            var window = FlaUI.Core.Tools.Retry.WhileNull(() => app.GetMainWindow(automation, TimeSpan.FromSeconds(2)), TimeSpan.FromSeconds(60), TimeSpan.FromMilliseconds(500), ignoreException: true).Result;
+            var window = FlaUI.Core.Tools.Retry.WhileNull(() => app.GetMainWindow(automation, TimeSpan.FromSeconds(2)),
+                TimeSpan.FromSeconds(60), TimeSpan.FromMilliseconds(500), ignoreException: true).Result;
             Assert.NotNull(window);
-            var index = 1;
-            foreach (var (id, title) in Sections)
-            {
-                var item = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId(id)), id);
-                if (item.Patterns.SelectionItem.IsSupported) item.Patterns.SelectionItem.Pattern.Select();
-                else item.Patterns.Invoke.Pattern.Invoke();
-                var shown = Retry(() =>
-                {
-                    var t = window.FindAllDescendants(cf => cf.ByAutomationId("SectionTitle")).FirstOrDefault(e => e.IsOffscreen == false && e.Name == title);
-                    return t;
-                }, title);
-                Assert.Equal(title, shown.Name);
-                Thread.Sleep(450); // let the entrance transition finish before the print
-                Capture.Element(window).ToFile(Path.Combine(shots, $"{index++:00}-{id[4..]}.png"));
-            }
+            test(window);
         }
         finally { try { app.Close(); } catch (Exception) { } Thread.Sleep(500); if (!app.HasExited) app.Kill(); }
     }
+
+    [UiFact]
+    public void Home_shows_the_current_output_and_the_rear_jacks_of_the_reference_PC() => RunApp(window =>
+    {
+        var current = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("CurrentOutput")) is { } e && e.Name.Contains("Realtek") ? e : null, "CurrentOutput");
+        Assert.Equal("Alto-falantes (Realtek(R) Audio)", current.Name);
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Jack_Rear_Verde_0")), "green jack");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Jack_Rear_Azul_1")), "blue jack");
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "00-home-panel.png"));
+    });
+
+    [UiFact]
+    public void Every_section_opens_and_shows_its_title() => RunApp(window =>
+    {
+        var index = 1;
+        foreach (var (id, title) in Sections)
+        {
+            var item = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId(id)), id);
+            if (item.Patterns.SelectionItem.IsSupported) item.Patterns.SelectionItem.Pattern.Select();
+            else item.Patterns.Invoke.Pattern.Invoke();
+            var shown = Retry(() => window.FindAllDescendants(cf => cf.ByAutomationId("SectionTitle")).FirstOrDefault(e => !e.IsOffscreen && e.Name == title), title);
+            Assert.Equal(title, shown.Name);
+            Thread.Sleep(450); // let the entrance transition finish before the print
+            Capture.Element(window).ToFile(Path.Combine(Shots(), $"{index++:00}-{id[4..]}.png"));
+        }
+    });
 
     private static AutomationElement Retry(Func<AutomationElement?> find, string what)
     {

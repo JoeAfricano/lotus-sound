@@ -15,13 +15,22 @@ Projeto em `C:\Projetos\Lotus Sound`. O Lotus (`C:\Projetos\Lotus`) é **somente
 - Prova: build Debug x64 sem avisos; 24 de 24 unitários; 1 de 1 teste de tela (7 prints em `artifacts\ui-tests\`).
 - Git local (branch `main`). Ainda **sem repositório no GitHub** e nada publicado.
 
+## Estado em 19/12/2026 — M1 Enxergar o áudio concluído
+
+- Interop COM próprio (`[GeneratedComInterface]`) em `Infrastructure/Audio/Interop`: IMMDeviceEnumerator, IMMDevice, IPropertyStore, IDeviceTopology, IConnector, IPart, IKsJackDescription(2), IMMNotificationClient. Só APIs documentadas, só leitura.
+- `CoreAudioReader` (thread MTA, timeout 5 s) → `RawSnapshot`; `AudioInterpreter` (Core) → cores, traseiro/frontal, tipo, canais, plugado só com detecção de presença (senão `Unknown` = não verificado), leituras impossíveis viram anomalias no log.
+- `CoreAudioChangeSource` (eventos do Windows, junta rajadas em 300 ms), ligado só enquanto o Início está visível.
+- Início: saída atual, lista de saídas (esconde HDMI ausentes), gabinete com conectores traseiros/frontais nas cores do driver.
+- PC de referência (lido em 19/12): Realtek ALC897 (`VEN_10EC&DEV_0897`), endpoint "Alto-falantes" com **verde e azul traseiros no mesmo endpoint**, ambos plugados e com detecção de presença (Caso B confirmado pela leitura). Frontal verde em "Realtek HD Audio 2nd output". Fixture: `tests/LotusSound.Tests/Fixtures/reference-pc-snapshot.json`.
+- Testes de tela usam áudio falso (`LOTUSSOUND_FAKE_AUDIO` + `--dev-instance`). Prova: 36 de 36 unitários, 2 de 2 de tela, 3 de 3 de hardware (`HARDWARE=1`, leitura), app real conferido por UI Automation.
+- Não verificado: atualização ao vivo ao plugar/desplugar (precisa de alguém mexer no cabo); medidores por grupo ficam para o M6 (precisam das sessões).
 ## Pendências
 - Definir o repositório GitHub (o prompt deixa "[link do GitHub]").
 - Logo final e ícone (`docs/brand/logo`).
 - Não verificados no M0: textos em inglês na tela (só teste automático), troca de seção com animações do Windows desligadas.
 
 ## Próximo marco
-- **M1 — Enxergar o áudio**: endpoints, eventos, conectores (DeviceTopology), painel ao vivo. Somente leitura.
+- **M2 — Conexões (parte 1)**: declaração interativa (arrastar Caixa/Fone/Headset/Nada), classificação A/B/C, explicação.
 - M3 (spike Realtek) e qualquer gravação de registro/reinício de dispositivo exigem autorização explícita do dono.
 
 ## Comandos

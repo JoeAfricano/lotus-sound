@@ -42,4 +42,36 @@
   <data name="State_NotVerified" xml:space="preserve"><value>NOT VERIFIED</value></data>
   <data name="States_Legend" xml:space="preserve"><value>How Lotus Sound shows every check</value></data>
   <data name="Journal_Interrupted" xml:space="preserve"><value>{0} change(s) stopped halfway last time. Nothing was changed now; the history shows what happened.</value></data>
+  <data name="Home_Heading" xml:space="preserve"><value>Sound under your control</value></data>
+  <data name="Home_Tagline" xml:space="preserve"><value>See what is plugged into your PC and where the sound is going.</value></data>
+  <data name="Home_CurrentOutput" xml:space="preserve"><value>Current output</value></data>
+  <data name="Home_Outputs" xml:space="preserve"><value>Sound outputs</value></data>
+  <data name="Home_NoOutput" xml:space="preserve"><value>No active sound output</value></data>
+  <data name="Home_SwitchSoon" xml:space="preserve"><value>The Headphones ⇄ Speakers button arrives in stage M5.</value></data>
+  <data name="Home_ReadFailed" xml:space="preserve"><value>The sound devices could not be read right now. Nothing was changed; Lotus Sound tries again when something changes.</value></data>
+  <data name="Home_UpdatedAt" xml:space="preserve"><value>Updated at {0} · follows Windows changes</value></data>
+  <data name="Panel_Rear" xml:space="preserve"><value>Rear</value></data>
+  <data name="Panel_Front" xml:space="preserve"><value>Front</value></data>
+  <data name="Panel_Legend" xml:space="preserve"><value>Colors reported by the driver. Rose ring = something plugged in. "?" = the jack does not report whether something is plugged in.</value></data>
+  <data name="Panel_NoJacks" xml:space="preserve"><value>The sound driver does not report the jacks of this PC. In stage M2 you will be able to tell what is plugged into each one.</value></data>
+  <data name="Plug_Plugged" xml:space="preserve"><value>Something plugged in</value></data>
+  <data name="Plug_Empty" xml:space="preserve"><value>Empty</value></data>
+  <data name="Plug_Unknown" xml:space="preserve"><value>Not verified</value></data>
+  <data name="Jack_Tooltip" xml:space="preserve"><value>{0} · {1} · {2}</value></data>
+  <data name="Endpoint_Active" xml:space="preserve"><value>Working</value></data>
+  <data name="Endpoint_Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Endpoint_NotPresent" xml:space="preserve"><value>Missing</value></data>
+  <data name="Endpoint_Unplugged" xml:space="preserve"><value>Nothing plugged in</value></data>
+  <data name="Endpoint_Unknown" xml:space="preserve"><value>Not verified</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>Green</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="Color_Pink" xml:space="preserve"><value>Pink</value></data>
+  <data name="Color_Orange" xml:space="preserve"><value>Orange</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>Black</value></data>
+  <data name="Color_Gray" xml:space="preserve"><value>Gray</value></data>
+  <data name="Color_White" xml:space="preserve"><value>White</value></data>
+  <data name="Color_Yellow" xml:space="preserve"><value>Yellow</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>Red</value></data>
+  <data name="Color_Brown" xml:space="preserve"><value>Brown</value></data>
+  <data name="Color_Unknown" xml:space="preserve"><value>No color reported</value></data>
 </root>
