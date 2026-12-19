@@ -47,7 +47,7 @@
   <data name="Home_CurrentOutput" xml:space="preserve"><value>Current output</value></data>
   <data name="Home_Outputs" xml:space="preserve"><value>Sound outputs</value></data>
   <data name="Home_NoOutput" xml:space="preserve"><value>No active sound output</value></data>
-  <data name="Home_SwitchSoon" xml:space="preserve"><value>The Headphones ⇄ Speakers button arrives in stage M5.</value></data>
+  <data name="Home_SwitchSoon" xml:space="preserve"><value>Switch Headphones ⇄ Speakers in the Connections tab.</value></data>
   <data name="Home_ReadFailed" xml:space="preserve"><value>The sound devices could not be read right now. Nothing was changed; Lotus Sound tries again when something changes.</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Updated at {0} · follows Windows changes</value></data>
   <data name="Panel_Rear" xml:space="preserve"><value>Rear</value></data>
@@ -101,7 +101,7 @@
   <data name="Case_Incomplete_Text" xml:space="preserve"><value>Drag Speakers and Headphones (or Headset) onto the jacks they are plugged into.</value></data>
   <data name="Case_SeparateDevices_Title" xml:space="preserve"><value>Separate devices</value></data>
   <data name="Case_SeparateDevices_Text" xml:space="preserve"><value>Your headphones and speakers are separate devices in Windows. To switch, you only pick which one is the default.</value></data>
-  <data name="Case_SeparateDevices_Next" xml:space="preserve"><value>The Headphones ⇄ Speakers button arrives in stage M5.</value></data>
+  <data name="Case_SeparateDevices_Next" xml:space="preserve"><value>Switch Headphones ⇄ Speakers in the Connections tab.</value></data>
   <data name="Case_SameDevice_Title" xml:space="preserve"><value>Same sound device</value></data>
   <data name="Case_SameDevice_Text" xml:space="preserve"><value>Your headphones and speakers are on the same sound device. Windows cannot choose between them; the Realtek driver decides.</value></data>
   <data name="Case_SameDevice_Next_Realtek" xml:space="preserve"><value>Next step: teach Lotus Sound to switch inside the Realtek driver (Experimental, with your permission).</value></data>
@@ -147,4 +147,56 @@
   <data name="Retask_Problem_Console_PageNotFound" xml:space="preserve"><value>Could not find the jack page in Realtek. Open Advanced device settings and try again.</value></data>
   <data name="Retask_Problem_Console_OptionNotFound" xml:space="preserve"><value>Realtek did not show the option you taught. It may have changed; teach again. Nothing changed.</value></data>
   <data name="Retask_Problem_Console_Unresponsive" xml:space="preserve"><value>Realtek did not respond in time. Check in Realtek how it ended up and try again.</value></data>
+  <data name="Section_drivers_Title" xml:space="preserve"><value>Drivers</value></data>
+  <data name="Section_drivers_Subtitle" xml:space="preserve"><value>Just built or reinstalled your PC? Start here.</value></data>
+  <data name="Section_drivers_Body" xml:space="preserve"><value>Step by step to the right drivers, official sites only.</value></data>
+  <data name="Milestone_M5" xml:space="preserve"><value>M5 · Drivers and quick switch</value></data>
+  <data name="Drivers_Heading" xml:space="preserve"><value>Drivers up to date</value></data>
+  <data name="Drivers_Tagline" xml:space="preserve"><value>Just built or reinstalled your PC? Start here.</value></data>
+  <data name="Drivers_HeroKicker" xml:space="preserve"><value>FIRST STEPS</value></data>
+  <data name="Drivers_HeroTitle" xml:space="preserve"><value>Right drivers, no sound surprises</value></data>
+  <data name="Drivers_HeroBody" xml:space="preserve"><value>Windows installs generic drivers that work but hide motherboard features. Follow the steps in order and download only from official sites.</value></data>
+  <data name="Drivers_NeverInstalls" xml:space="preserve"><value>Lotus Sound only reads what is installed and opens official sites. It never downloads or installs a driver.</value></data>
+  <data name="Drivers_StepsTitle" xml:space="preserve"><value>Step by step</value></data>
+  <data name="Drivers_Unknown" xml:space="preserve"><value>not reported</value></data>
+  <data name="Drivers_Fact_Board" xml:space="preserve"><value>Motherboard</value></data>
+  <data name="Drivers_Fact_Cpu" xml:space="preserve"><value>Processor</value></data>
+  <data name="Drivers_Fact_Gpu" xml:space="preserve"><value>Graphics card</value></data>
+  <data name="Drivers_Fact_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Drivers_Found" xml:space="preserve"><value>Installed: {0} · {1} · version {2}</value></data>
+  <data name="Drivers_ReadFailed" xml:space="preserve"><value>Could not read the PC information right now. The steps and links still apply.</value></data>
+  <data name="Drivers_WindowsUpdate_Title" xml:space="preserve"><value>Update Windows</value></data>
+  <data name="Drivers_WindowsUpdate_Effect" xml:space="preserve"><value>Install every update, optional driver updates included, and restart.</value></data>
+  <data name="Drivers_WindowsUpdate_windows-update-not-read" xml:space="preserve"><value>Lotus Sound does not query Windows Update. Open it and check there.</value></data>
+  <data name="Drivers_Chipset_Title" xml:space="preserve"><value>Chipset driver</value></data>
+  <data name="Drivers_Chipset_Effect" xml:space="preserve"><value>Keeps USB, power and the processor working the way the maker designed.</value></data>
+  <data name="Drivers_Chipset_chipset-not-read" xml:space="preserve"><value>Cannot be checked from here. Download it from the motherboard or processor maker page.</value></data>
+  <data name="Drivers_Audio_Title" xml:space="preserve"><value>Motherboard audio driver</value></data>
+  <data name="Drivers_Audio_Effect" xml:space="preserve"><value>Unlocks the jacks, headphone detection and the maker's audio panel.</value></data>
+  <data name="Drivers_Audio_generic-windows-driver" xml:space="preserve"><value>Using the generic Windows driver. Download the audio driver from your motherboard page.</value></data>
+  <data name="Drivers_Audio_no-onboard-audio" xml:space="preserve"><value>Motherboard audio not found. Check on the maker's site whether it has one and whether it is enabled in the BIOS.</value></data>
+  <data name="Drivers_Video_Title" xml:space="preserve"><value>Graphics card driver</value></data>
+  <data name="Drivers_Video_Effect" xml:space="preserve"><value>Game performance and sound through the monitor's HDMI or DisplayPort.</value></data>
+  <data name="Drivers_Video_generic-windows-driver" xml:space="preserve"><value>Using the basic Windows driver. Download the driver from the graphics card maker's site.</value></data>
+  <data name="Drivers_Video_no-video-read" xml:space="preserve"><value>Could not read the graphics card.</value></data>
+  <data name="Drivers_RealtekConsole_Title" xml:space="preserve"><value>Realtek Audio Console</value></data>
+  <data name="Drivers_RealtekConsole_Effect" xml:space="preserve"><value>Realtek's panel. Lotus Sound uses it to switch between headphones and speakers.</value></data>
+  <data name="Drivers_RealtekConsole_console-missing" xml:space="preserve"><value>Not installed. It comes with the audio driver on the motherboard page.</value></data>
+  <data name="Drivers_RealtekConsole_no-realtek" xml:space="preserve"><value>Your PC does not use Realtek audio. This step is not needed.</value></data>
+  <data name="Drivers_Link_Board" xml:space="preserve"><value>{0} support</value></data>
+  <data name="Drivers_Link_Amd" xml:space="preserve"><value>AMD drivers</value></data>
+  <data name="Drivers_Link_Intel" xml:space="preserve"><value>Intel assistant</value></data>
+  <data name="Drivers_Link_Nvidia" xml:space="preserve"><value>NVIDIA drivers</value></data>
+  <data name="Drivers_Link_WindowsUpdate" xml:space="preserve"><value>Open Windows Update</value></data>
+  <data name="Drivers_Link_MicrosoftArticle" xml:space="preserve"><value>Microsoft guide</value></data>
+  <data name="Drivers_SafetyTitle" xml:space="preserve"><value>Avoid the traps</value></data>
+  <data name="Drivers_Safety_1" xml:space="preserve"><value>Download only from the maker's site: motherboard, AMD, Intel or NVIDIA.</value></data>
+  <data name="Drivers_Safety_2" xml:space="preserve"><value>Avoid "update all drivers" programs and generic download sites.</value></data>
+  <data name="Drivers_Safety_3" xml:space="preserve"><value>Use the exact motherboard model, shown above.</value></data>
+  <data name="Drivers_Safety_4" xml:space="preserve"><value>Install one driver at a time and restart when the installer asks.</value></data>
+  <data name="Drivers_HelpTitle" xml:space="preserve"><value>Where to ask for help</value></data>
+  <data name="Drivers_HelpBody" xml:space="preserve"><value>Bring the motherboard model and the Windows version. Places with many people who know hardware:</value></data>
+  <data name="Drivers_Help_ClubeDoHardware" xml:space="preserve"><value>Clube do Hardware (pt-BR)</value></data>
+  <data name="Drivers_Help_Adrenaline" xml:space="preserve"><value>Fórum Adrenaline (pt-BR)</value></data>
+  <data name="Drivers_Help_MicrosoftQA" xml:space="preserve"><value>Microsoft Q&amp;A</value></data>
 </root>

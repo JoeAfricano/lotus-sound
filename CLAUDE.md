@@ -1,7 +1,7 @@
 # Lotus Sound — instruções do projeto
 
 Fonte de verdade: `docs/PROMPT_MESTRE.md`. As seções 1 a 4 estão copiadas abaixo. Responda em português do Brasil.
-Projeto em `C:\Projetos\Lotus Sound`. O Lotus (`C:\Projetos\Lotus`) é **somente leitura**: só para copiar convenções.
+Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\JUNIOR\Documents\Projetos\Lotus`) é **somente leitura**: só para copiar convenções.
 
 ## Estado em 19/12/2026 — M0 Fundação concluído
 
@@ -32,14 +32,30 @@ Projeto em `C:\Projetos\Lotus Sound`. O Lotus (`C:\Projetos\Lotus`) é **somente
 - Logo final (conceito B) no menu e ícone do app/janela (`Assets/LotusSoundMark.png`, `Assets/LotusSound.ico`, copiados de `docs/brand/logo/final`).
 - Prova: 47 de 47 unitários; 3 de 3 de tela (inclui Caixa=azul, Fone=verde → "Mesmo dispositivo de som").
 - Não verificado: arrastar com o mouse de verdade (teste automático usa a lista).
+## Estado em 19/12/2026 — M4 Troca caixa/fone (Realtek traseiro) concluído
+
+- ADR-003 revisado: regravar `Pin1a`/`PCOSS` não persiste (o driver refaz `PCOSS` a cada início). A troca é feita **pelo próprio Realtek Audio Console por UI Automation** (`RealtekConsoleAutomation`), ensinada uma vez pelo usuário (passo 1 caixa, passo 2 fone), conferida pela assinatura de conectores do Windows, com reversão automática. Sem admin, sem registro, sem cortar o som; 1 troca a cada 5 s.
+- Provado no driver 6.0.9235.1: 5 trocas seguidas conferidas. Checklist em `docs/checklists/M4-troca-realtek.md`.
+
+## Estado em 19/12/2026 (tarde) — PC formatado; abas no topo e aba Drivers
+
+- O PC foi formatado. Projeto agora em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`; Lotus (só leitura) em `C:\Users\JUNIOR\Documents\Projetos\Lotus`. Código, git e docs sobreviveram. **Perdido**: dados do app em `%LOCALAPPDATA%\LotusSound` (o aprendizado do Realtek precisa ser ensinado de novo).
+- PC agora: driver Realtek **6.0.9971.1**, Realtek Audio Console 1.53.393.0, NVIDIA RTX 5060, Gigabyte A520M K V2, AMD, Windows 11 26H2.
+- Interface: **abas no topo** (NavigationView Top), marca + versão na barra de título, brilhos estáticos, animações curtas só com "efeitos de animação" do Windows ligados (`Motion.Stagger`, `Motion.Lift`, troca de página deslizando do lado da aba). Nada fica em loop.
+- Nova seção **Drivers** (ADR-007), 2ª aba: lê placa-mãe/CPU/Windows/drivers de vídeo e som pelo registro (sem admin), 5 passos com estado (OK/AVISO/NÃO VERIFICADO), links só oficiais (conferidos à mão em 19/12), dicas de segurança e onde pedir ajuda. **Nunca instala driver.**
+- Prova: build sem avisos; 60 de 60 unitários; 3 de 3 de tela (prints em `artifacts\ui-tests\2026-12-19_160638`); 4 de 4 de hardware (`HARDWARE=1`, leitura).
+- Branch de trabalho `feature/m4-docs-abas-topo-drivers`; backup `backup/pos-formatacao-2026-12-19`.
 ## Pendências
 - Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável).
+- Ver ao vivo as animações e o arrastar do mouse (só testes automáticos e prints até agora).
 - Logo final e ícone (`docs/brand/logo`).
 - Não verificados no M0: textos em inglês na tela (só teste automático), troca de seção com animações do Windows desligadas.
 
 ## Próximo marco
-- **M3 — Spike Realtek**: só com autorização explícita do dono, no PC dele. Sem código de produção até concluir com evidências.
-- M3 (spike Realtek) e qualquer gravação de registro/reinício de dispositivo exigem autorização explícita do dono.
+- **Ensinar de novo** a troca caixa/fone com o driver 6.0.9971.1 (precisa do José no PC) e conferir se o console novo mantém a mesma página e listas.
+- **M5 — troca rápida pela bandeja** (ADR-006): opcional, por eventos, medir RAM/CPU.
+- Avisar o José na conversa antes de qualquer aviso de administrador/permissão (ele costuma estar longe do PC).
+- Gravar registro / reiniciar dispositivo continua exigindo autorização explícita do dono.
 
 ## Comandos
 Ver `docs/build.md`. Resumo: `dotnet build LotusSound.slnx -c Debug -p:Platform=x64`; `dotnet test LotusSound.slnx -c Debug -p:Platform=x64`; `tools\Run-UiTests.ps1`.

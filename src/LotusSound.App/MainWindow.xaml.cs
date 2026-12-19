@@ -3,7 +3,6 @@ using LotusSound.Core.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media.Animation;
 
 namespace LotusSound.App;
 
@@ -13,23 +12,24 @@ public sealed partial class MainWindow : Window
     private readonly Dictionary<string, UIElement> views = [];
 
     private readonly HomeViewModel home;
+    private readonly DriversViewModel drivers;
     private readonly ConnectionsViewModel connections;
     private readonly RetaskViewModel retask;
+    private int currentIndex = -1;
 
-    public MainWindow(ShellViewModel viewModel, HomeViewModel home, ConnectionsViewModel connections, RetaskViewModel retask)
+    public MainWindow(ShellViewModel viewModel, HomeViewModel home, DriversViewModel drivers, ConnectionsViewModel connections, RetaskViewModel retask)
     {
         ViewModel = viewModel;
         this.home = home;
+        this.drivers = drivers;
         this.connections = connections;
         this.retask = retask;
         InitializeComponent();
         Title = viewModel.AppName;
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBar);
-        AppWindow.Resize(new Windows.Graphics.SizeInt32(1240, 800));
+        AppWindow.Resize(new Windows.Graphics.SizeInt32(1280, 820));
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "LotusSound.ico"));
-        if (Motion.Enabled)
-            SectionHost.ContentTransitions = [new EntranceThemeTransition { FromVerticalOffset = 14, IsStaggeringEnabled = false }];
 
         foreach (var section in viewModel.Items)
         {
@@ -45,16 +45,21 @@ public sealed partial class MainWindow : Window
 
     private void OnSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        if (args.SelectedItem is not NavigationViewItem { Tag: string key }) return;
+        if (args.SelectedItem is not NavigationViewItem { Tag: string key } item) return;
         var section = ViewModel.Find(key);
         ViewModel.Selected = section;
         if (!views.TryGetValue(key, out var view))
             views[key] = view = key switch
             {
                 Sections.Home => new HomeView(home),
+                Sections.Drivers => new DriversView(drivers),
                 Sections.Connections => new ConnectionsView(connections, retask),
                 _ => new SectionView(section, ViewModel),
             };
+        // The new page comes in from the side of the tab that was clicked.
+        var index = Nav.MenuItems.IndexOf(item);
+        SectionHost.ContentTransitions = Motion.PageEntrance(currentIndex < 0 ? 0 : index - currentIndex);
+        currentIndex = index;
         SectionHost.Content = view;
     }
 }

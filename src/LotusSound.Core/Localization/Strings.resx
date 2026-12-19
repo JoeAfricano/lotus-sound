@@ -47,7 +47,7 @@
   <data name="Home_CurrentOutput" xml:space="preserve"><value>Saída atual</value></data>
   <data name="Home_Outputs" xml:space="preserve"><value>Saídas de som</value></data>
   <data name="Home_NoOutput" xml:space="preserve"><value>Nenhuma saída de som ativa</value></data>
-  <data name="Home_SwitchSoon" xml:space="preserve"><value>O botão Fone ⇄ Caixa chega na etapa M5.</value></data>
+  <data name="Home_SwitchSoon" xml:space="preserve"><value>A troca Fone ⇄ Caixa fica na aba Conexões.</value></data>
   <data name="Home_ReadFailed" xml:space="preserve"><value>Não foi possível ler os dispositivos de som agora. Nada foi alterado; o Lotus Sound tenta de novo quando algo mudar.</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Atualizado às {0} · acompanha as mudanças do Windows</value></data>
   <data name="Panel_Rear" xml:space="preserve"><value>Traseiro</value></data>
@@ -147,4 +147,56 @@
   <data name="Retask_Problem_Console_PageNotFound" xml:space="preserve"><value>Não achei a página dos conectores no Realtek. Abra Configurações avançadas do dispositivo e tente de novo.</value></data>
   <data name="Retask_Problem_Console_OptionNotFound" xml:space="preserve"><value>O Realtek não mostrou a opção que você ensinou. Ele pode ter mudado; ensine de novo. Nada foi mudado.</value></data>
   <data name="Retask_Problem_Console_Unresponsive" xml:space="preserve"><value>O Realtek não respondeu a tempo. Veja no Realtek como ficou e tente de novo.</value></data>
+  <data name="Section_drivers_Title" xml:space="preserve"><value>Drivers</value></data>
+  <data name="Section_drivers_Subtitle" xml:space="preserve"><value>Acabou de montar ou formatar o PC? Comece por aqui.</value></data>
+  <data name="Section_drivers_Body" xml:space="preserve"><value>Passo a passo dos drivers certos, só com sites oficiais.</value></data>
+  <data name="Milestone_M5" xml:space="preserve"><value>M5 · Drivers e troca rápida</value></data>
+  <data name="Drivers_Heading" xml:space="preserve"><value>Drivers em dia</value></data>
+  <data name="Drivers_Tagline" xml:space="preserve"><value>Acabou de montar ou formatar o PC? Comece por aqui.</value></data>
+  <data name="Drivers_HeroKicker" xml:space="preserve"><value>PRIMEIROS PASSOS</value></data>
+  <data name="Drivers_HeroTitle" xml:space="preserve"><value>Drivers certos, som sem surpresa</value></data>
+  <data name="Drivers_HeroBody" xml:space="preserve"><value>O Windows instala drivers genéricos que funcionam, mas escondem recursos da placa-mãe. Siga os passos na ordem e baixe só dos sites oficiais.</value></data>
+  <data name="Drivers_NeverInstalls" xml:space="preserve"><value>O Lotus Sound só lê o que está instalado e abre os sites oficiais. Ele nunca baixa nem instala driver.</value></data>
+  <data name="Drivers_StepsTitle" xml:space="preserve"><value>Passo a passo</value></data>
+  <data name="Drivers_Unknown" xml:space="preserve"><value>não informado</value></data>
+  <data name="Drivers_Fact_Board" xml:space="preserve"><value>Placa-mãe</value></data>
+  <data name="Drivers_Fact_Cpu" xml:space="preserve"><value>Processador</value></data>
+  <data name="Drivers_Fact_Gpu" xml:space="preserve"><value>Placa de vídeo</value></data>
+  <data name="Drivers_Fact_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Drivers_Found" xml:space="preserve"><value>Instalado: {0} · {1} · versão {2}</value></data>
+  <data name="Drivers_ReadFailed" xml:space="preserve"><value>Não consegui ler as informações do PC agora. Os passos e os links continuam valendo.</value></data>
+  <data name="Drivers_WindowsUpdate_Title" xml:space="preserve"><value>Atualize o Windows</value></data>
+  <data name="Drivers_WindowsUpdate_Effect" xml:space="preserve"><value>Instale todas as atualizações, inclusive as opcionais de driver, e reinicie.</value></data>
+  <data name="Drivers_WindowsUpdate_windows-update-not-read" xml:space="preserve"><value>O Lotus Sound não consulta o Windows Update. Abra e confira por lá.</value></data>
+  <data name="Drivers_Chipset_Title" xml:space="preserve"><value>Driver do chipset</value></data>
+  <data name="Drivers_Chipset_Effect" xml:space="preserve"><value>Deixa USB, energia e processador funcionando como o fabricante projetou.</value></data>
+  <data name="Drivers_Chipset_chipset-not-read" xml:space="preserve"><value>Não dá para conferir daqui. Baixe na página da placa-mãe ou do fabricante do processador.</value></data>
+  <data name="Drivers_Audio_Title" xml:space="preserve"><value>Driver de áudio da placa-mãe</value></data>
+  <data name="Drivers_Audio_Effect" xml:space="preserve"><value>Libera os conectores, a detecção do fone e o painel de áudio do fabricante.</value></data>
+  <data name="Drivers_Audio_generic-windows-driver" xml:space="preserve"><value>Está com o driver genérico do Windows. Baixe o driver de áudio na página da sua placa-mãe.</value></data>
+  <data name="Drivers_Audio_no-onboard-audio" xml:space="preserve"><value>Não achei o áudio da placa-mãe. Confira no site do fabricante se ela tem e se está ligado na BIOS.</value></data>
+  <data name="Drivers_Video_Title" xml:space="preserve"><value>Driver da placa de vídeo</value></data>
+  <data name="Drivers_Video_Effect" xml:space="preserve"><value>Desempenho nos jogos e o som pelo HDMI ou DisplayPort do monitor.</value></data>
+  <data name="Drivers_Video_generic-windows-driver" xml:space="preserve"><value>Está com o driver básico do Windows. Baixe o driver no site do fabricante da placa de vídeo.</value></data>
+  <data name="Drivers_Video_no-video-read" xml:space="preserve"><value>Não consegui ler a placa de vídeo.</value></data>
+  <data name="Drivers_RealtekConsole_Title" xml:space="preserve"><value>Realtek Audio Console</value></data>
+  <data name="Drivers_RealtekConsole_Effect" xml:space="preserve"><value>O painel da Realtek. O Lotus Sound usa ele para trocar entre fone e caixa.</value></data>
+  <data name="Drivers_RealtekConsole_console-missing" xml:space="preserve"><value>Não está instalado. Ele vem junto com o driver de áudio da página da placa-mãe.</value></data>
+  <data name="Drivers_RealtekConsole_no-realtek" xml:space="preserve"><value>Seu PC não usa áudio Realtek. Este passo não é necessário.</value></data>
+  <data name="Drivers_Link_Board" xml:space="preserve"><value>Suporte {0}</value></data>
+  <data name="Drivers_Link_Amd" xml:space="preserve"><value>Drivers AMD</value></data>
+  <data name="Drivers_Link_Intel" xml:space="preserve"><value>Assistente Intel</value></data>
+  <data name="Drivers_Link_Nvidia" xml:space="preserve"><value>Drivers NVIDIA</value></data>
+  <data name="Drivers_Link_WindowsUpdate" xml:space="preserve"><value>Abrir o Windows Update</value></data>
+  <data name="Drivers_Link_MicrosoftArticle" xml:space="preserve"><value>Guia da Microsoft</value></data>
+  <data name="Drivers_SafetyTitle" xml:space="preserve"><value>Para não cair em armadilha</value></data>
+  <data name="Drivers_Safety_1" xml:space="preserve"><value>Baixe só do site do fabricante: placa-mãe, AMD, Intel ou NVIDIA.</value></data>
+  <data name="Drivers_Safety_2" xml:space="preserve"><value>Evite programas de "atualizar todos os drivers" e sites de download genéricos.</value></data>
+  <data name="Drivers_Safety_3" xml:space="preserve"><value>Use o modelo exato da placa-mãe, que aparece aqui em cima.</value></data>
+  <data name="Drivers_Safety_4" xml:space="preserve"><value>Instale um driver por vez e reinicie quando o instalador pedir.</value></data>
+  <data name="Drivers_HelpTitle" xml:space="preserve"><value>Onde pedir ajuda</value></data>
+  <data name="Drivers_HelpBody" xml:space="preserve"><value>Leve o modelo da placa-mãe e a versão do Windows. Lugares com muita gente que entende de hardware:</value></data>
+  <data name="Drivers_Help_ClubeDoHardware" xml:space="preserve"><value>Clube do Hardware</value></data>
+  <data name="Drivers_Help_Adrenaline" xml:space="preserve"><value>Fórum Adrenaline</value></data>
+  <data name="Drivers_Help_MicrosoftQA" xml:space="preserve"><value>Microsoft Q&amp;A</value></data>
 </root>

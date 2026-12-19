@@ -5,14 +5,15 @@ using LotusSound.Core.Localization;
 
 namespace LotusSound.Core.ViewModels;
 
-/// <summary>The 7 sections of the master prompt (section 10). Adding one needs an ADR.</summary>
+/// <summary>The 7 sections of the master prompt (section 10) plus Drivers (ADR-007). Adding one needs an ADR.</summary>
 public static class Sections
 {
-    public const string Home = "home", Connections = "connections", Mixer = "mixer", Equalizer = "equalizer",
+    public const string Home = "home", Drivers = "drivers", Connections = "connections", Mixer = "mixer", Equalizer = "equalizer",
         Automation = "automation", Health = "health", Settings = "settings";
     public static readonly IReadOnlyList<(string Key, string Glyph, string Milestone)> All =
     [
         (Home, "", "M1"),
+        (Drivers, "\uE90F", "M5"),
         (Connections, "", "M2"),
         (Mixer, "", "M6"),
         (Equalizer, "", "M8"),

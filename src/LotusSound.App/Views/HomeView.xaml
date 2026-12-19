@@ -5,10 +5,10 @@
              xmlns:vm="using:LotusSound.Core.ViewModels"
              Loaded="OnLoaded" Unloaded="OnUnloaded">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Grid Margin="32,18,32,32" ColumnSpacing="24" MaxWidth="1180" HorizontalAlignment="Left">
+    <Grid Margin="32,22,32,32" ColumnSpacing="24" MaxWidth="1180" HorizontalAlignment="Left">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="420"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
 
-      <StackPanel Spacing="20">
+      <StackPanel Spacing="20" app:Motion.Stagger="True">
         <StackPanel Spacing="4">
           <TextBlock Text="{x:Bind ViewModel.Heading}" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
                      AutomationProperties.AutomationId="SectionTitle"/>
@@ -19,7 +19,7 @@
                  Message="{x:Bind ViewModel.ProblemText, Mode=OneWay}" AutomationProperties.AutomationId="HomeProblem"/>
 
         <!-- Current output: the one card with the main action (Fone ⇄ Caixa arrives in M5). -->
-        <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="26">
+        <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="26" app:Motion.Lift="True">
           <StackPanel Spacing="10">
             <TextBlock Text="{x:Bind ViewModel.CurrentOutputLabel}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource RoseBrush}" CharacterSpacing="60"/>
             <StackPanel Orientation="Horizontal" Spacing="12">
@@ -39,7 +39,7 @@
           </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource CardStyle}">
+        <Border Style="{StaticResource CardStyle}" app:Motion.Lift="True">
           <StackPanel Spacing="12">
             <TextBlock Text="{x:Bind ViewModel.OutputsLabel}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
             <ItemsControl ItemsSource="{x:Bind ViewModel.Outputs}" AutomationProperties.AutomationId="OutputsList">

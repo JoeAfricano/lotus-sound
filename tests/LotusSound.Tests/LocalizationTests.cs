@@ -43,10 +43,10 @@ public class LocalizationTests
     {
         // Lesson from Lotus: a missing text key closes the app. Building the shell resolves every key it uses.
         var shell = new ShellViewModel(new TextCatalog(language), new OperationJournal(new MemoryStore(), TimeProvider.System), DateTimeOffset.UtcNow, "0.1");
-        Assert.Equal(7, shell.Items.Count);
+        Assert.Equal(8, shell.Items.Count);
         Assert.Equal(home, shell.Items[0].Title);
         Assert.Equal(notVerified, shell.StateNotVerified);
-        Assert.Equal(["home", "connections", "mixer", "equalizer", "automation", "health", "settings"], shell.Items.Select(i => i.Key));
+        Assert.Equal(["home", "drivers", "connections", "mixer", "equalizer", "automation", "health", "settings"], shell.Items.Select(i => i.Key));
         Assert.All(shell.Items, i => Assert.Equal("Nav_" + i.Key, i.AutomationId));
     }
 }

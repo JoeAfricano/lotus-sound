@@ -36,6 +36,45 @@
       <RadialGradientBrush x:Key="AmbientGlowBrush" Center="0.92,0.05" GradientOrigin="0.92,0.05" RadiusX="0.65" RadiusY="0.8">
         <GradientStop Color="#38E0408A" Offset="0"/><GradientStop Color="#10E86A9E" Offset="0.45"/><GradientStop Color="#000B0A0C" Offset="1"/>
       </RadialGradientBrush>
+      <RadialGradientBrush x:Key="AmbientGlowLowBrush" Center="0.05,1.05" GradientOrigin="0.05,1.05" RadiusX="0.55" RadiusY="0.6">
+        <GradientStop Color="#22E86A9E" Offset="0"/><GradientStop Color="#08E0408A" Offset="0.5"/><GradientStop Color="#000B0A0C" Offset="1"/>
+      </RadialGradientBrush>
+      <LinearGradientBrush x:Key="TabLineBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#00E0408A" Offset="0"/><GradientStop Color="#66E86A9E" Offset="0.3"/><GradientStop Color="#33F2A7BE" Offset="0.7"/><GradientStop Color="#00E0408A" Offset="1"/>
+      </LinearGradientBrush>
+      <!-- Glass card: a little lighter at the top-left, like light hitting the edge. -->
+      <LinearGradientBrush x:Key="GlassBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF1A171B" Offset="0"/><GradientStop Color="#FF141215" Offset="0.6"/><GradientStop Color="#FF160F13" Offset="1"/>
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4DF2A7BE" Offset="0"/><GradientStop Color="#FF2E262B" Offset="0.35"/><GradientStop Color="#FF2A2227" Offset="1"/>
+      </LinearGradientBrush>
+      <!-- Top tabs -->
+      <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="Transparent"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemForeground" Color="#FFB8AAB2"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemForegroundPointerOver" Color="#FFF2ECEF"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemForegroundPressed" Color="#FFF2A7BE"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelected" Color="#FFFFFFFF"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPointerOver" Color="#14F2A7BE"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#1FE0408A"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#2EE0408A"/>
+      <Thickness x:Key="TopNavigationViewItemContentPresenterMargin">10,0,14,0</Thickness>
+      <Style x:Key="GlassCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource GlassBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="18"/>
+        <Setter Property="Padding" Value="22"/>
+      </Style>
+      <Style x:Key="LinkPillStyle" TargetType="Button">
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="14,7"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Background" Value="#24E0408A"/>
+        <Setter Property="BorderBrush" Value="#66E86A9E"/>
+        <Setter Property="Foreground" Value="#FFF7C9D7"/>
+      </Style>
       <!-- Windows accent → Lotus magenta (selection indicator, focus, toggles). -->
       <Color x:Key="SystemAccentColor">#FFE0408A</Color>
       <Color x:Key="SystemAccentColorLight1">#FFE86A9E</Color>

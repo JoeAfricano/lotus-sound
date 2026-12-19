@@ -19,7 +19,7 @@ public class ShellTests
 {
     private static readonly (string Id, string Title)[] Sections =
     [
-        ("Nav_home", "Som no seu controle"), ("Nav_connections", "Conexões"), ("Nav_mixer", "Mixer"), ("Nav_equalizer", "Equalizador"),
+        ("Nav_home", "Som no seu controle"), ("Nav_drivers", "Drivers em dia"), ("Nav_connections", "Conexões"), ("Nav_mixer", "Mixer"), ("Nav_equalizer", "Equalizador"),
         ("Nav_automation", "Automação"), ("Nav_health", "Saúde"), ("Nav_settings", "Configurações"),
     ];
 

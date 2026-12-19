@@ -47,3 +47,13 @@ Depois do reinício o próprio driver **regravou** `PCOSS` com outro valor e cri
 - Precisa de administrador (chave da classe em HKLM e reinício do dispositivo) → auxiliar elevado com `apply-registry-diff` + `restart-audio-device`.
 - Não testado: gravar só `Pin1a` sem `PCOSS`; reiniciar o serviço `RtkAudioUniversalService` em vez do dispositivo; outras versões do driver.
 - Estado final do PC: **igual ao inicial** (azul = alto-falante, verde = fone), conferido pelo Windows e pelo console.
+
+## Adendo M4 (19/12/2026) — regravar não persiste
+- Ao repetir o caminho do spike (gravar `Pin1a` + `PCOSS` guardados e reiniciar), o driver descartou os valores e voltou ao padrão. `PCOSS` é refeito pelo driver a cada início; um valor guardado de outro momento deixa de valer.
+- Por isso o M4 troca a função dos conectores **pelo próprio Realtek Audio Console**, automatizado por UI Automation, sem administrador (ADR-003 revisado).
+- Resultado no PC de referência: 5 trocas seguidas caixa ↔ fone, todas conferidas pela lista de conectores do Windows; PC terminou na caixa.
+
+## Depois da formatação do PC (19/12/2026, tarde)
+- O PC foi formatado. Agora: driver Realtek **6.0.9971.1** (antes 6.0.9235.1) e Realtek Audio Console **1.53.393.0**.
+- O aprendizado (guardado em `%LOCALAPPDATA%\LotusSound`) foi perdido com a formatação: é preciso **ensinar de novo**.
+- Ainda **não verificado** com o driver e o console novos: se a página e as listas do console continuam iguais.
