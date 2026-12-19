@@ -14,7 +14,8 @@ public sealed record RawJack(uint ChannelMapping, uint Color, int ConnectionType
 public sealed record RawEndpoint(string Id, string Name, string? AdapterName, string? AdapterDeviceId, uint State, uint? FormFactor,
     IReadOnlyList<RawJack>? Jacks, string? JacksError);
 
-public sealed record RawSnapshot(IReadOnlyList<RawEndpoint> Endpoints, string? DefaultId, string? DefaultCommunicationsId);
+/// <summary>Inputs: recording endpoints, read only for their jacks (a rear jack set as line in shows up there, not among the outputs).</summary>
+public sealed record RawSnapshot(IReadOnlyList<RawEndpoint> Endpoints, string? DefaultId, string? DefaultCommunicationsId, IReadOnlyList<RawEndpoint>? Inputs = null);
 
 public sealed record JackInfo(string ColorHex, bool HasColor, JackLocation Location, JackConnector Connector, int Channels,
     PlugState Plug, bool HasPresenceDetection);
@@ -27,6 +28,9 @@ public sealed record AudioEndpoint(string Id, string Name, string? AdapterName, 
 
 public sealed record AudioSnapshot(DateTimeOffset TakenAt, IReadOnlyList<AudioEndpoint> Endpoints, IReadOnlyList<string> Anomalies)
 {
+    /// <summary>Recording endpoints, for their jacks only (never a target of any switch).</summary>
+    public IReadOnlyList<AudioEndpoint> Inputs { get; init; } = [];
+
     public AudioEndpoint? Default => Endpoints.FirstOrDefault(e => e.IsDefault);
 }
 

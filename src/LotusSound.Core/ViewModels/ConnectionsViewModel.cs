@@ -189,7 +189,7 @@ public sealed class ConnectionsViewModel : ObservableObject
             var status = plan.Jacks.First(s => s.Key == slot.Key);
             var jack = next.First(j => j.Key == slot.Key);
             slot.ShowRole(status.Role);
-            slot.PlugText = text[$"Plug_{jack.Plug}"];
+            slot.PlugText = jack.IsInputNow ? $"{text["Plug_InputNow"]} · {text[$"Plug_{jack.Plug}"]}" : text[$"Plug_{jack.Plug}"];
             slot.CheckState = status.Check.State.ToString();
             slot.CheckText = status.Role is null ? text["Check_NotDeclared"] : text[$"Check_{status.Check.Reason}"];
         }

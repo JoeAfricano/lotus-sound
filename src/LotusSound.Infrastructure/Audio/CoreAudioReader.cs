@@ -12,7 +12,7 @@ namespace LotusSound.Infrastructure.Audio;
 public sealed class CoreAudioReader : IAudioEndpointReader
 {
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> Reported = new();
-    private const int Render = 0, RoleConsole = 0, RoleCommunications = 2;
+    private const int Render = 0, Capture = 1, RoleConsole = 0, RoleCommunications = 2;
     private const uint StateActiveDisabledUnplugged = 0x1 | 0x2 | 0x8;
     private static readonly PropertyKey FriendlyName = new(new("A45C254E-DF1C-4EFD-8020-67D146A850E0"), 14);
     private static readonly PropertyKey InterfaceFriendlyName = new(new("026E516E-B814-414B-83CD-856D6FEF4822"), 2);
@@ -27,20 +27,29 @@ public sealed class CoreAudioReader : IAudioEndpointReader
         var enumerator = Com.Create<IMMDeviceEnumerator>(Com.MMDeviceEnumeratorClsid);
         try
         {
-            enumerator.EnumAudioEndpoints(Render, StateActiveDisabledUnplugged, out var collection);
-            collection.GetCount(out var count);
-            var endpoints = new List<RawEndpoint>((int)count);
-            for (uint i = 0; i < count; i++)
-            {
-                collection.Item(i, out var device);
-                try { endpoints.Add(ReadEndpoint(device)); }
-                catch (Exception ex) { Log.Warning(ex, "Audio endpoint {Index} could not be read", i); }
-                finally { Com.Release(device); }
-            }
-            Com.Release(collection);
-            return new RawSnapshot(endpoints, DefaultId(enumerator, RoleConsole), DefaultId(enumerator, RoleCommunications));
+            var endpoints = ReadAll(enumerator, Render);
+            List<RawEndpoint> inputs;
+            try { inputs = ReadAll(enumerator, Capture); }
+            catch (COMException ex) { Log.Warning(ex, "Recording endpoints could not be read"); inputs = []; }
+            return new RawSnapshot(endpoints, DefaultId(enumerator, RoleConsole), DefaultId(enumerator, RoleCommunications), inputs);
         }
         finally { Com.Release(enumerator); }
+    }
+
+    private static List<RawEndpoint> ReadAll(IMMDeviceEnumerator enumerator, int flow)
+    {
+        enumerator.EnumAudioEndpoints(flow, StateActiveDisabledUnplugged, out var collection);
+        collection.GetCount(out var count);
+        var endpoints = new List<RawEndpoint>((int)count);
+        for (uint i = 0; i < count; i++)
+        {
+            collection.Item(i, out var device);
+            try { endpoints.Add(ReadEndpoint(device)); }
+            catch (Exception ex) { Log.Warning(ex, "Audio endpoint {Index} (flow {Flow}) could not be read", i, flow); }
+            finally { Com.Release(device); }
+        }
+        Com.Release(collection);
+        return endpoints;
     }
 
     private static string? DefaultId(IMMDeviceEnumerator enumerator, int role)

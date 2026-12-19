@@ -59,6 +59,10 @@ public class AutoLearnHardwareTests(ITestOutputHelper output)
     public async Task Prints_the_jacks_of_the_realtek_outputs()
     {
         var s = LotusSound.Core.Audio.AudioInterpreter.Interpret(await new CoreAudioReader().ReadAsync(CancellationToken.None), DateTimeOffset.Now);
+        foreach (var e in s.Inputs.Where(e => e.IsRealtek))
+            output.WriteLine($"INPUT {e.Name} [{e.State}]: {string.Join(", ", e.Jacks.Select(j => $"{j.Location}{j.ColorHex} {j.Plug}"))}");
+        foreach (var j in LotusSound.Core.Connections.ConnectionClassifier.PhysicalJacks(s))
+            output.WriteLine($"JACK {j.Location}{j.ColorHex} {j.Plug} input-now={j.IsInputNow} on {j.EndpointName}");
         foreach (var e in s.Endpoints.Where(e => e.IsRealtek))
             output.WriteLine($"{e.Name} [{e.State}] default={e.IsDefault}: {string.Join(", ", e.Jacks.Select(j => $"{j.Location}{j.ColorHex} {j.Plug}"))}");
     }

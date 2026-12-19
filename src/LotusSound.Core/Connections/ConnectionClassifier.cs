@@ -20,6 +20,21 @@ public static class ConnectionClassifier
                 list.Add(new PhysicalJack($"{stem}|{ordinal}", jack.ColorHex, jack.HasColor, jack.Location, jack.Plug, jack.HasPresenceDetection,
                     endpoint.Id, endpoint.Name, endpoint.AdapterDeviceId, IsVirtual: false));
             }
+        // A rear jack the driver uses as an input right now (e.g. blue as line in) is still a jack the user can plug speakers into,
+        // and the switch can turn it into an output. It shows up on a recording endpoint, so it is listed from there.
+        var outputs = list.Select(j => j.Key[..j.Key.LastIndexOf('|')]).ToHashSet();
+        var inputSeen = new Dictionary<string, int>();
+        foreach (var endpoint in snapshot.Inputs.OrderBy(e => e.Id, StringComparer.Ordinal))
+            foreach (var jack in endpoint.Jacks)
+            {
+                if (jack.Location != JackLocation.Rear || !jack.HasColor) continue;
+                if (jack.Connector is JackConnector.OtherDigital or JackConnector.Internal) continue;
+                var stem = $"{AdapterKey(endpoint.AdapterDeviceId)}|{jack.Location}|{jack.ColorHex}";
+                if (outputs.Contains(stem)) continue;
+                var ordinal = inputSeen[stem] = inputSeen.GetValueOrDefault(stem, -1) + 1;
+                list.Add(new PhysicalJack($"{stem}|{ordinal}", jack.ColorHex, jack.HasColor, jack.Location, jack.Plug, jack.HasPresenceDetection,
+                    endpoint.Id, endpoint.Name, endpoint.AdapterDeviceId, IsVirtual: false, IsInputNow: true));
+            }
         return list.OrderBy(j => j.Location).ToList(); // rear first
     }
 
@@ -42,7 +57,11 @@ public static class ConnectionClassifier
         ConnectionCase result;
         if (jacks.Count > 0 && jacks.All(j => j.IsVirtual)) result = ConnectionCase.NoDetection;
         else if (speakers is null || phones is null) result = ConnectionCase.Incomplete;
-        else result = speakers.EndpointId == phones.EndpointId ? ConnectionCase.SameDevice : ConnectionCase.SeparateDevices;
+        // One of them set as an input now, on the same sound card: the driver switches between them, like case B.
+        else if (speakers.EndpointId == phones.EndpointId
+                 || ((speakers.IsInputNow || phones.IsInputNow) && AdapterKey(speakers.AdapterDeviceId) == AdapterKey(phones.AdapterDeviceId)))
+            result = ConnectionCase.SameDevice;
+        else result = ConnectionCase.SeparateDevices;
         return new ConnectionPlan(result, statuses, speakers, phones);
     }
 

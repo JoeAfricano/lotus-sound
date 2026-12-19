@@ -5,21 +5,19 @@ using LotusSound.Core.Localization;
 
 namespace LotusSound.Core.ViewModels;
 
-/// <summary>The 7 sections of the master prompt (section 10) plus Drivers (ADR-007). Adding one needs an ADR.</summary>
+/// <summary>
+/// Four tabs (ADR-008): Início holds the connections (the heart of the app), Som holds Mixer and Equalizador, Ajuda holds
+/// Drivers and Saúde, Configurações holds Automação. The seven areas of the master prompt are all still there, inside these tabs.
+/// </summary>
 public static class Sections
 {
-    public const string Home = "home", Drivers = "drivers", Connections = "connections", Mixer = "mixer", Equalizer = "equalizer",
-        Automation = "automation", Health = "health", Settings = "settings";
+    public const string Home = "home", Sound = "sound", Help = "help", Settings = "settings";
     public static readonly IReadOnlyList<(string Key, string Glyph, string Milestone)> All =
     [
-        (Home, "", "M1"),
-        (Drivers, "\uE90F", "M5"),
-        (Connections, "", "M2"),
-        (Mixer, "", "M6"),
-        (Equalizer, "", "M8"),
-        (Automation, "", "M9"),
-        (Health, "", "M10"),
-        (Settings, "", "M11"),
+        (Home, "\uE80F", "M1"),
+        (Sound, "\uE8D6", "M6"),
+        (Help, "\uE897", "M5"),
+        (Settings, "\uE713", "M11"),
     ];
 }
 

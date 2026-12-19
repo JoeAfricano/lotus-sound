@@ -9,12 +9,13 @@ public sealed partial class HomeView : UserControl
 {
     private readonly Func<Task<string?>> toggle;
 
-    public HomeView(HomeViewModel viewModel, RetaskViewModel retask, Func<Task<string?>> toggle)
+    public HomeView(HomeViewModel viewModel, RetaskViewModel retask, Func<Task<string?>> toggle, UIElement connections)
     {
         ViewModel = viewModel;
         Retask = retask;
         this.toggle = toggle;
         InitializeComponent();
+        ConnectionsHost.Content = connections;
     }
 
     public HomeViewModel ViewModel { get; }

@@ -20,7 +20,7 @@ public enum ConnectionCase
 
 /// <summary>A jack of the case, identified by its content (adapter, place, color, order), never by a registry index.</summary>
 public sealed record PhysicalJack(string Key, string ColorHex, bool HasColor, JackLocation Location, PlugState Plug, bool HasPresenceDetection,
-    string? EndpointId, string? EndpointName, string? AdapterDeviceId, bool IsVirtual)
+    string? EndpointId, string? EndpointName, string? AdapterDeviceId, bool IsVirtual, bool IsInputNow = false)
 {
     public bool IsRealtek => AdapterDeviceId?.Contains("ven_10ec", StringComparison.OrdinalIgnoreCase) == true;
 }

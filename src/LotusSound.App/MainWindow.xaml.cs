@@ -58,9 +58,8 @@ public sealed partial class MainWindow : Window
         if (!views.TryGetValue(key, out var view))
             views[key] = view = key switch
             {
-                Sections.Home => new HomeView(home, retask, () => SwitchAsync(null)),
-                Sections.Drivers => new DriversView(drivers),
-                Sections.Connections => new ConnectionsView(connections, retask),
+                Sections.Home => new HomeView(home, retask, () => SwitchAsync(null), new ConnectionsView(connections, retask, embedded: true)),
+                Sections.Help => new DriversView(drivers),
                 Sections.Settings => new SettingsView(settings),
                 _ => new SectionView(section, ViewModel),
             };

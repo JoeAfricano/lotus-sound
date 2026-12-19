@@ -43,6 +43,7 @@ public sealed class DriversViewModel(IPcInventoryReader reader, IUiDispatcher ui
     public string SafetyTitle => text["Drivers_SafetyTitle"];
     public IReadOnlyList<string> SafetyTips { get; } = Enumerable.Range(1, 4).Select(i => text[$"Drivers_Safety_{i}"]).ToList();
     public string HelpTitle => text["Drivers_HelpTitle"];
+    public string HealthSoon => text["Help_HealthSoon"];
     public string HelpBody => text["Drivers_HelpBody"];
 
     public bool IsLoading { get => isLoading; private set => SetProperty(ref isLoading, value); }

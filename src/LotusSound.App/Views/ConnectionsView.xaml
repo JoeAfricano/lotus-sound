@@ -6,8 +6,8 @@
              xmlns:vm="using:LotusSound.Core.ViewModels"
              Loaded="OnLoaded" Unloaded="OnUnloaded">
   <ScrollViewer x:Name="Root" VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="32,22,32,32" Spacing="20" MaxWidth="1240" HorizontalAlignment="Left" app:Motion.Stagger="True">
-      <StackPanel Spacing="4">
+    <StackPanel x:Name="Body" Margin="32,22,32,32" Spacing="20" MaxWidth="1240" HorizontalAlignment="Left" app:Motion.Stagger="True">
+      <StackPanel x:Name="Header" Spacing="4">
         <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
         <TextBlock Text="{x:Bind ViewModel.Tagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}"/>
       </StackPanel>

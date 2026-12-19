@@ -20,8 +20,7 @@ public class ShellTests
 {
     private static readonly (string Id, string Title)[] Sections =
     [
-        ("Nav_home", "Som no seu controle"), ("Nav_drivers", "Drivers em dia"), ("Nav_connections", "Conexões"), ("Nav_mixer", "Mixer"), ("Nav_equalizer", "Equalizador"),
-        ("Nav_automation", "Automação"), ("Nav_health", "Saúde"), ("Nav_settings", "Configurações"),
+        ("Nav_home", "Som no seu controle"), ("Nav_sound", "Som"), ("Nav_help", "Ajuda"), ("Nav_settings", "Configurações"),
     ];
 
     private static string Root()
@@ -84,12 +83,13 @@ public class ShellTests
     [UiFact]
     public void Connections_explains_case_B_after_choosing_speakers_and_headphones() => RunApp(window =>
     {
-        var nav = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_connections")), "nav");
+        var nav = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_home")), "nav");
         nav.Patterns.SelectionItem.Pattern.Select();
         Choose(window, "Slot_Rear_0000FF_0", "Caixa");
         Choose(window, "Slot_Rear_00FF00_0", "Fone");
         var title = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("CaseTitle")) is { Name: "Mesmo dispositivo de som" } e ? e : null, "case B");
         Assert.Equal("Mesmo dispositivo de som", title.Name);
+        title.Patterns.ScrollItem.PatternOrDefault?.ScrollIntoView();
         Thread.Sleep(450);
         Capture.Element(window).ToFile(Path.Combine(Shots(), "02b-connections-case-b.png"));
     });

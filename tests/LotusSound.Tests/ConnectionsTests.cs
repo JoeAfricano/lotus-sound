@@ -150,4 +150,34 @@ public class ConnectionsViewModelTests
         Assert.Equal(6, vm.Slots.Count);
         Assert.Equal(ConnectionCase.NoDetection, vm.Case);
     }
+
+    /// <summary>After the format: blue is line in (a recording device), green is the only output. Blue must still be listed.</summary>
+    private static RawSnapshot BlueAsInput()
+    {
+        var reference = AudioInterpreterTests.ReferencePc();
+        var realtek = reference.Endpoints.Single(e => e.Id.Contains("21197cf4"));
+        var green = realtek.Jacks!.Single(j => j.Color == 0x00FF00);
+        var input = realtek with { Id = "{0.0.1.00000000}.{line-in}", Name = "Entrada", State = 1,
+            Jacks = [green with { Color = 0x0000FF }, green with { Color = 0xFF00FF }] };
+        return reference with
+        {
+            Endpoints = reference.Endpoints.Select(e => e == realtek ? e with { Jacks = [green] } : e).ToList(),
+            Inputs = [input],
+        };
+    }
+
+    [Fact]
+    public async Task A_rear_jack_used_as_input_now_is_listed_and_counts_as_the_same_device()
+    {
+        var vm = Create(NewStore(), BlueAsInput);
+        await vm.RefreshAsync();
+        var blue = vm.Slots.Single(s => s.ColorName == "Azul");
+        Assert.Contains("Agora como entrada", blue.PlugText);
+        Assert.Contains(vm.Slots, s => s.ColorName == "Rosa");
+        blue.RoleIndex = 1;                                                        // Caixa
+        vm.Slots.Single(s => s.ColorName == "Verde" && s.SideText == "Traseiro").RoleIndex = 2; // Fone
+        Assert.Equal(ConnectionCase.SameDevice, vm.Case);
+        Assert.Equal("#0000FF", vm.DeclaredColor(DeviceRole.Speakers));
+        Assert.Equal("#00FF00", vm.DeclaredColor(DeviceRole.Headphones));
+    }
 }

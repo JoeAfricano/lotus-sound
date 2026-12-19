@@ -15,12 +15,13 @@ public static class AudioInterpreter
     public static AudioSnapshot Interpret(RawSnapshot raw, DateTimeOffset takenAt)
     {
         var anomalies = new List<string>();
-        var endpoints = raw.Endpoints.Select(e => new AudioEndpoint(
+        AudioEndpoint Map(RawEndpoint e) => new(
             e.Id, string.IsNullOrWhiteSpace(e.Name) ? e.Id : e.Name, e.AdapterName, e.AdapterDeviceId, State(e.State, e.Id, anomalies),
             e.Id == raw.DefaultId, e.Id == raw.DefaultCommunicationsId,
             (e.Jacks ?? []).Select((j, i) => Jack(j, $"{e.Name}#{i}", anomalies)).ToList(),
-            e.Jacks is not null)).ToList();
-        return new AudioSnapshot(takenAt, endpoints, anomalies);
+            e.Jacks is not null);
+        var endpoints = raw.Endpoints.Select(Map).ToList();
+        return new AudioSnapshot(takenAt, endpoints, anomalies) { Inputs = (raw.Inputs ?? []).Select(Map).ToList() };
     }
 
     public static EndpointState State(uint state, string who, List<string> anomalies) => state switch

@@ -33,8 +33,15 @@
   <data name="Section_health_Title" xml:space="preserve"><value>Health</value></data>
   <data name="Section_health_Subtitle" xml:space="preserve"><value>Diagnostics, missions and achievements.</value></data>
   <data name="Section_health_Body" xml:space="preserve"><value>Audio checks with plain explanations, the Audio Health score and a report you can export.</value></data>
+  <data name="Section_sound_Title" xml:space="preserve"><value>Sound</value></data>
+  <data name="Section_sound_Subtitle" xml:space="preserve"><value>Mixer and equalizer.</value></data>
+  <data name="Section_sound_Body" xml:space="preserve"><value>Per-app volume in groups (Game, Chat, Media, System) and ChatMix, which balances game and chat. Then the parametric equalizer with Equalizer APO: presets, a preset per game and A/B comparison at matched volume.</value></data>
+  <data name="Section_help_Title" xml:space="preserve"><value>Help</value></data>
+  <data name="Section_help_Subtitle" xml:space="preserve"><value>Drivers, audio health and where to ask for help.</value></data>
+  <data name="Section_help_Body" xml:space="preserve"><value>Step by step to the right drivers, official sites only, and the audio check-up.</value></data>
+  <data name="Help_HealthSoon" xml:space="preserve"><value>In development: Audio health, with checks explained in plain words and a report to ask for help (stage M10).</value></data>
   <data name="Section_settings_Title" xml:space="preserve"><value>Settings</value></data>
-  <data name="Section_settings_Subtitle" xml:space="preserve"><value>Language, tray, shortcuts and history.</value></data>
+  <data name="Section_settings_Subtitle" xml:space="preserve"><value>Tray, hotkey, automation and history.</value></data>
   <data name="Section_settings_Body" xml:space="preserve"><value>Language, Tray mode, shortcuts, change history and the Restore everything button.</value></data>
   <data name="State_Ok" xml:space="preserve"><value>OK</value></data>
   <data name="State_Warning" xml:space="preserve"><value>WARNING</value></data>
@@ -47,7 +54,7 @@
   <data name="Home_CurrentOutput" xml:space="preserve"><value>Current output</value></data>
   <data name="Home_Outputs" xml:space="preserve"><value>Sound outputs</value></data>
   <data name="Home_NoOutput" xml:space="preserve"><value>No active sound output</value></data>
-  <data name="Home_SwitchSoon" xml:space="preserve"><value>Switch Headphones ⇄ Speakers in the Connections tab.</value></data>
+  <data name="Home_SwitchSoon" xml:space="preserve"><value>Set up the Headphones ⇄ Speakers switch in Connections, just below.</value></data>
   <data name="Home_ReadFailed" xml:space="preserve"><value>The sound devices could not be read right now. Nothing was changed; Lotus Sound tries again when something changes.</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Updated at {0} · follows Windows changes</value></data>
   <data name="Panel_Rear" xml:space="preserve"><value>Rear</value></data>
@@ -117,6 +124,7 @@
   <data name="Retask_Intro" xml:space="preserve"><value>Your speakers and headphones are on the same sound device. Lotus Sound keeps only one of them playing at a time, through the Realtek Audio Console, without admin and without restarting audio.</value></data>
   <data name="Retask_Step1" xml:space="preserve"><value>Step 1: open Realtek on Advanced device settings, set the jacks the way you use the speakers and press Record speakers.</value></data>
   <data name="Retask_Step2" xml:space="preserve"><value>Step 2: in the same Realtek page, change the jack to the way you use the headphones. Then press Record headphones.</value></data>
+  <data name="Plug_InputNow" xml:space="preserve"><value>Input right now</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>Lotus Sound works out by itself how to play only on the speakers or only on the headphones. It takes about 10 seconds: the sound blinks, Realtek may show up on screen and everything ends as it was.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Set up the automatic switch</value></data>
   <data name="Retask_Manual" xml:space="preserve"><value>If it does not work, teach it yourself:</value></data>
@@ -165,8 +173,8 @@
   <data name="Section_drivers_Subtitle" xml:space="preserve"><value>Just built or reinstalled your PC? Start here.</value></data>
   <data name="Section_drivers_Body" xml:space="preserve"><value>Step by step to the right drivers, official sites only.</value></data>
   <data name="Milestone_M5" xml:space="preserve"><value>M5 · Drivers and quick switch</value></data>
-  <data name="Drivers_Heading" xml:space="preserve"><value>Drivers up to date</value></data>
-  <data name="Drivers_Tagline" xml:space="preserve"><value>Just built or reinstalled your PC? Start here.</value></data>
+  <data name="Drivers_Heading" xml:space="preserve"><value>Help</value></data>
+  <data name="Drivers_Tagline" xml:space="preserve"><value>Up-to-date drivers, safety tips and where to ask for help. Just built or reinstalled the PC? Start here.</value></data>
   <data name="Drivers_HeroKicker" xml:space="preserve"><value>FIRST STEPS</value></data>
   <data name="Drivers_HeroTitle" xml:space="preserve"><value>Right drivers, no sound surprises</value></data>
   <data name="Drivers_HeroBody" xml:space="preserve"><value>Windows installs generic drivers that work but hide motherboard features. Follow the steps in order and download only from official sites.</value></data>
@@ -227,7 +235,7 @@
   <data name="Settings_Hotkey_Off" xml:space="preserve"><value>works while tray mode is on</value></data>
   <data name="Settings_On" xml:space="preserve"><value>On</value></data>
   <data name="Settings_Off" xml:space="preserve"><value>Off</value></data>
-  <data name="Settings_MoreSoon" xml:space="preserve"><value>In development: language, changing the hotkey, change history and Restore everything (stage M11).</value></data>
+  <data name="Settings_MoreSoon" xml:space="preserve"><value>In development: Automation (rules such as "when the game opens, use the headphones" and ready-made profiles, stage M9), language, changing the hotkey, change history and Restore everything (stage M11).</value></data>
   <data name="Tray_Status" xml:space="preserve"><value>Playing on: {0}</value></data>
   <data name="Tray_StatusUnknown" xml:space="preserve"><value>Current output: not verified</value></data>
   <data name="Tray_RealtekTarget" xml:space="preserve"><value>{0} · {1}</value></data>

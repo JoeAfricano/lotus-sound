@@ -9,13 +9,25 @@ namespace LotusSound.App.Views;
 /// <summary>Conexões (M2). Drag and drop only carries the role name; the ViewModel decides what it means.</summary>
 public sealed partial class ConnectionsView : UserControl
 {
-    public ConnectionsView(ConnectionsViewModel viewModel, RetaskViewModel retask)
+    /// <param name="embedded">Shown inside Início: no own scrolling or page margin, and a section title instead of a page title.</param>
+    public ConnectionsView(ConnectionsViewModel viewModel, RetaskViewModel retask, bool embedded = false)
     {
         ViewModel = viewModel;
         Retask = retask;
         retask.Changed += (_, _) => { viewModel.SetSwitchReady(retask.IsLearned); _ = viewModel.RefreshAsync(); };
         InitializeComponent();
         Root.DataContext = viewModel;
+        if (embedded)
+        {
+            Root.VerticalScrollMode = ScrollMode.Disabled;
+            Root.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
+            Body.Margin = new Thickness(0);
+            if (Header.Children[0] is TextBlock title)
+            {
+                title.FontSize = 24;
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(title, "ConnectionsTitle");
+            }
+        }
     }
 
     public ConnectionsViewModel ViewModel { get; }
