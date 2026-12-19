@@ -80,6 +80,11 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Início gamificado: missão "prepare seu som" (3 passos que acendem, barra de progresso, some quando tudo pronto); troca virou seletor Caixa | Fone com o lado ativo aceso.
 - Prova: 71 de 71 unitários; 4 de 4 de tela (prints em `artifacts\ui-tests\2026-12-19_173123`); leitura do console minimizado no PC real em 3,5 s.
 
+## Instalado no PC (19/12/2026)
+
+- Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).
+- Dados do app continuam em `%LOCALAPPDATA%\LotusSound` (o ensino da troca vale para a versão instalada).
+
 ## Pendências
 - Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável).
 - Ver ao vivo as animações e o arrastar do mouse (só testes automáticos e prints até agora).
