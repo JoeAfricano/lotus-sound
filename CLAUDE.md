@@ -52,6 +52,12 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Medido: escondido 30 s → CPU ≈ 0 (0–31 ms), ~161 MB working set / ~106 MB privada.
 - Prova: 67 de 67 unitários, 4 de 4 de tela, 5 de 5 de hardware.
 - Testes de tela agora na coleção `OneAppAtATime` (uma instância de dev por vez).
+## Estado em 19/12/2026 (noite) — acabamento premium
+
+- `Controls/JackIcon`: conector realista (moldura metálica, anel colorido fosco a partir da cor do driver, luva cromada, brilho na cor do conector quando há algo ligado, "?" sem detecção). Usado no Início e em Conexões.
+- Títulos em Segoe UI Variable Display (`PageTitleStyle`), botões principais em degradê rosé, campos e botões escuros com borda rosé no hover, cartões de vidro (`GlassCardStyle`, `SlotBrush`, `IconTileBrush`).
+- Prova: 4 de 4 de tela (prints em `artifacts\ui-tests\2026-12-19_163251`).
+
 ## Pendências
 - Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável).
 - Ver ao vivo as animações e o arrastar do mouse (só testes automáticos e prints até agora).

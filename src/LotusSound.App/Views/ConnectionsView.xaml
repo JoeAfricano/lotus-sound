@@ -2,12 +2,13 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:app="using:LotusSound.App"
+             xmlns:controls="using:LotusSound.App.Controls"
              xmlns:vm="using:LotusSound.Core.ViewModels"
              Loaded="OnLoaded" Unloaded="OnUnloaded">
   <ScrollViewer x:Name="Root" VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="32,22,32,32" Spacing="20" MaxWidth="1240" HorizontalAlignment="Left" app:Motion.Stagger="True">
       <StackPanel Spacing="4">
-        <TextBlock Text="{x:Bind ViewModel.Heading}" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SectionTitle"/>
+        <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
         <TextBlock Text="{x:Bind ViewModel.Tagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}"/>
       </StackPanel>
 
@@ -27,15 +28,10 @@
             <ItemsControl ItemsSource="{x:Bind ViewModel.Slots}" AutomationProperties.AutomationId="SlotList">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:JackSlotViewModel">
-                  <Grid Padding="10" Margin="0,4" ColumnSpacing="14" CornerRadius="14" Background="#FF0E0C0F" BorderBrush="#FF2A2227" BorderThickness="1"
+                  <Grid Padding="12" Margin="0,5" ColumnSpacing="16" CornerRadius="16" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
                         AllowDrop="True" DragOver="OnSlotDragOver" Drop="OnSlotDrop">
-                    <Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/><ColumnDefinition Width="160"/></Grid.ColumnDefinitions>
-                    <Grid Width="48" Height="48" VerticalAlignment="Center">
-                      <Ellipse Width="48" Height="48" Stroke="{StaticResource RoseBrush}" StrokeThickness="2" Visibility="{x:Bind IsPlugged}"/>
-                      <Ellipse Width="38" Height="38" Stroke="{x:Bind app:ColorBrush.FromHex(ColorHex)}" StrokeThickness="6" Fill="#FF0B0A0C"/>
-                      <Ellipse Width="11" Height="11" Fill="#FF000000" Stroke="#FF3A3036" StrokeThickness="1"/>
-                      <TextBlock Text="?" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource NotVerifiedBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="{x:Bind IsUnknown}"/>
-                    </Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition Width="*"/><ColumnDefinition Width="160"/></Grid.ColumnDefinitions>
+                    <controls:JackIcon VerticalAlignment="Center" ColorHex="{x:Bind ColorHex}" IsPlugged="{x:Bind IsPlugged}" IsUnknown="{x:Bind IsUnknown}"/>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                       <TextBlock Text="{x:Bind ColorName}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
                       <TextBlock FontSize="12" Foreground="{StaticResource SecondaryTextBrush}"><Run Text="{x:Bind SideText}"/><Run Text=" · "/><Run Text="{x:Bind PlugText, Mode=OneWay}"/></TextBlock>
@@ -55,11 +51,14 @@
           <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="12"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:RoleTile">
-              <Border Width="210" Padding="14" CornerRadius="14" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1"
+              <Border Width="220" Padding="14" CornerRadius="16" Background="{StaticResource GlassBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
+                      app:Motion.Lift="True"
                       CanDrag="True" DragStarting="OnTileDragStarting" AutomationProperties.AutomationId="{x:Bind AutomationId}" AutomationProperties.Name="{x:Bind Title}">
-                <StackPanel Orientation="Horizontal" Spacing="12">
-                  <FontIcon Glyph="{x:Bind Glyph}" FontSize="22" Foreground="{StaticResource PinkBrush}"/>
-                  <StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                  <Border Width="44" Height="44" CornerRadius="12" Background="{StaticResource IconTileBrush}" BorderBrush="#40F2A7BE" BorderThickness="1">
+                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="20" Foreground="{StaticResource RoseBrush}"/>
+                  </Border>
+                  <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="{x:Bind Title}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
                     <TextBlock Text="{x:Bind Subtitle}" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}"/>
                   </StackPanel>

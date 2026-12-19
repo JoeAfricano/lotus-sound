@@ -5,7 +5,7 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="32,22,32,32" Spacing="22" MaxWidth="1100" HorizontalAlignment="Left" app:Motion.Stagger="True">
       <StackPanel Spacing="4">
-        <TextBlock Text="{x:Bind Section.Title}" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+        <TextBlock Text="{x:Bind Section.Title}" Style="{StaticResource PageTitleStyle}"
                    AutomationProperties.AutomationId="SectionTitle"/>
         <TextBlock Text="{x:Bind Section.Subtitle}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}"
                    AutomationProperties.AutomationId="SectionSubtitle"/>

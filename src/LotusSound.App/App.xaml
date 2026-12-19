@@ -75,6 +75,49 @@
         <Setter Property="BorderBrush" Value="#66E86A9E"/>
         <Setter Property="Foreground" Value="#FFF7C9D7"/>
       </Style>
+      <!-- Premium pass (19/12/2026): display type for titles, gradient primary buttons, glass inputs. -->
+      <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Display"/>
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="CharacterSpacing" Value="-10"/>
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+      </Style>
+      <Style x:Key="PageTaglineStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
+        <Setter Property="TextWrapping" Value="WrapWholeWords"/>
+      </Style>
+      <LinearGradientBrush x:Key="AccentButtonBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFF2A7BE" Offset="0"/><GradientStop Color="#FFE86A9E" Offset="0.55"/><GradientStop Color="#FFE0408A" Offset="1"/>
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AccentButtonBackgroundPointerOver" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFF7C9D7" Offset="0"/><GradientStop Color="#FFEE85B0" Offset="0.55"/><GradientStop Color="#FFE8569A" Offset="1"/>
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FFC2306F"/>
+      <SolidColorBrush x:Key="AccentButtonForeground" Color="#FF1A0A12"/>
+      <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FF1A0A12"/>
+      <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFFFF"/>
+      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#33FFFFFF"/>
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#55FFFFFF"/>
+      <SolidColorBrush x:Key="ButtonBackground" Color="#FF1D1A1E"/>
+      <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FF282228"/>
+      <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FF161317"/>
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="#FF3A3036"/>
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#99E86A9E"/>
+      <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF171417"/>
+      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FF221D21"/>
+      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#FF3A3036"/>
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#99E86A9E"/>
+      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FF1A171B"/>
+      <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+      <!-- Jack row / slot: dark glass with a faint top light. -->
+      <LinearGradientBrush x:Key="SlotBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF181518" Offset="0"/><GradientStop Color="#FF0F0D10" Offset="1"/>
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="IconTileBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#55F2A7BE" Offset="0"/><GradientStop Color="#33E0408A" Offset="1"/>
+      </LinearGradientBrush>
       <!-- Windows accent → Lotus magenta (selection indicator, focus, toggles). -->
       <Color x:Key="SystemAccentColor">#FFE0408A</Color>
       <Color x:Key="SystemAccentColorLight1">#FFE86A9E</Color>
