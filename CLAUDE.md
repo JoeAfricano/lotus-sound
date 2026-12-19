@@ -65,6 +65,13 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Início ganhou o botão de um clique (mesmo caminho da bandeja e do atalho). Cartão de status sem citar marca de driver; vira "Troca pronta" quando aprendido.
 - Prova: 70 de 70 unitários; 4 de 4 de tela.
 
+## Estado em 19/12/2026 (noite) — quatro abas (ADR-008)
+
+- Abas: Início (com Conexões embutidas e botão de troca), Som, Ajuda (Drivers + Saúde), Configurações (+ Automação).
+- Conexões mostra conectores traseiros usados como entrada agora ("Agora como entrada"), lidos dos dispositivos de gravação; caixa num deles e fone no outro, mesma placa = mesmo dispositivo.
+- Prova: 71 de 71 unitários; 4 de 4 de tela (prints em `artifacts\ui-tests\2026-12-19_171618`).
+- Lição: prints de tela capturam a área da tela; se o José estiver usando o PC, outra janela pode sair no print. Conferir antes de enviar.
+
 ## Pendências
 - Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável).
 - Ver ao vivo as animações e o arrastar do mouse (só testes automáticos e prints até agora).
