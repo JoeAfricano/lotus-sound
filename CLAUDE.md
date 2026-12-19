@@ -77,6 +77,7 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - 5 abas: Início (resumo + botão de troca), Conexões, Som, Ajuda, Configurações.
 - Troca automática conserta o Realtek Audio Console minimizado (restaura a janela antes de ler; minimizado ele não mostra os conectores). Atualizações da tela após troca vão para a thread da interface.
 - Bandeja ligada por padrão; janela abre na frente. Rosa (microfone) cinza.
+- Início gamificado: missão "prepare seu som" (3 passos que acendem, barra de progresso, some quando tudo pronto); troca virou seletor Caixa | Fone com o lado ativo aceso.
 - Prova: 71 de 71 unitários; 4 de 4 de tela (prints em `artifacts\ui-tests\2026-12-19_173123`); leitura do console minimizado no PC real em 3,5 s.
 
 ## Pendências

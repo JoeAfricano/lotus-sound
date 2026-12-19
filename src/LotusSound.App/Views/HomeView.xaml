@@ -34,13 +34,20 @@
                 <TextBlock Text="{x:Bind ViewModel.CurrentOutputDetail, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"/>
               </StackPanel>
             </StackPanel>
-            <Button Click="OnToggle" Style="{StaticResource AccentButtonStyle}" Margin="0,6,0,0" Padding="18,10" CornerRadius="12"
-                    Visibility="{x:Bind Retask.IsLearned, Mode=OneWay}" IsEnabled="{x:Bind Retask.CanSwitch, Mode=OneWay}" AutomationProperties.AutomationId="HomeToggle">
-              <StackPanel Orientation="Horizontal" Spacing="10">
-                <FontIcon Glyph="{x:Bind Retask.ToggleGlyph, Mode=OneWay}" FontSize="18"/>
-                <TextBlock Text="{x:Bind Retask.ToggleLabel, Mode=OneWay}" FontSize="15" FontWeight="SemiBold"/>
+            <!-- The switch as a two-sided selector: the side playing now is lit; tapping the other side switches. -->
+            <Border Visibility="{x:Bind Retask.IsLearned, Mode=OneWay}" Background="#66000000" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
+                    CornerRadius="16" Padding="5" HorizontalAlignment="Left" Margin="0,8,0,0">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Button x:Name="SpeakersSide" Click="OnSpeakersSide" IsEnabled="{x:Bind Retask.CanSwitch, Mode=OneWay}" MinWidth="150" Padding="18,11" CornerRadius="12"
+                        AutomationProperties.AutomationId="HomeToggleSpeakers">
+                  <StackPanel Orientation="Horizontal" Spacing="10"><FontIcon Glyph="&#xE7F5;" FontSize="18"/><TextBlock x:Name="SpeakersSideText" FontSize="15" FontWeight="SemiBold"/></StackPanel>
+                </Button>
+                <Button x:Name="PhonesSide" Click="OnPhonesSide" IsEnabled="{x:Bind Retask.CanSwitch, Mode=OneWay}" MinWidth="150" Padding="18,11" CornerRadius="12"
+                        AutomationProperties.AutomationId="HomeToggleHeadphones">
+                  <StackPanel Orientation="Horizontal" Spacing="10"><FontIcon Glyph="&#xE7F6;" FontSize="18"/><TextBlock x:Name="PhonesSideText" FontSize="15" FontWeight="SemiBold"/></StackPanel>
+                </Button>
               </StackPanel>
-            </Button>
+            </Border>
             <TextBlock x:Name="ToggleProblem" Visibility="Collapsed" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" MaxWidth="420" HorizontalAlignment="Left" AutomationProperties.AutomationId="HomeToggleProblem"/>
           </StackPanel>
         </Border>
@@ -73,12 +80,29 @@
           </StackPanel>
         </Border>
 
-        <!-- First time: one card, one button to Conexões. -->
-        <Border x:Name="SetupCard" Style="{StaticResource GlassCardStyle}" Visibility="Collapsed" AutomationProperties.AutomationId="HomeSetup">
-          <StackPanel Spacing="10">
-            <TextBlock Text="{x:Bind ViewModel.SetupTitle}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-            <TextBlock Text="{x:Bind ViewModel.SetupText}" FontSize="14" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
-            <Button Content="{x:Bind ViewModel.SetupButton}" Click="OnOpenConnections" Style="{StaticResource AccentButtonStyle}" Padding="18,10" CornerRadius="12" Margin="0,4,0,0" AutomationProperties.AutomationId="SetupOpenConnections"/>
+        <!-- Mission: three steps that light up as they are done; it leaves once everything is ready. -->
+        <Border x:Name="SetupCard" Style="{StaticResource GlassCardStyle}" Visibility="Collapsed">
+          <StackPanel Spacing="14">
+            <Grid ColumnSpacing="12">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <Border Width="40" Height="40" CornerRadius="12" Background="{StaticResource AccentGradientBrush}">
+                <FontIcon Glyph="&#xE7FC;" FontSize="18" Foreground="White"/>
+              </Border>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="{x:Bind ViewModel.SetupTitle}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                <TextBlock Text="{x:Bind ViewModel.SetupText}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+              </StackPanel>
+              <TextBlock x:Name="MissionCount" Grid.Column="2" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource RoseBrush}"
+                         AutomationProperties.AutomationId="MissionCount"/>
+            </Grid>
+            <ProgressBar x:Name="MissionProgress" Maximum="3" MinHeight="6" CornerRadius="3" Foreground="{StaticResource AccentGradientBrush}" Background="#22FFFFFF"/>
+            <StackPanel x:Name="MissionSteps" Spacing="8"/>
+            <Button Click="OnOpenConnections" Style="{StaticResource AccentButtonStyle}" Padding="18,10" CornerRadius="12" Margin="0,2,0,0" AutomationProperties.AutomationId="SetupOpenConnections">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock x:Name="MissionGo" FontSize="14" FontWeight="SemiBold"/>
+                <FontIcon Glyph="&#xE72A;" FontSize="14"/>
+              </StackPanel>
+            </Button>
           </StackPanel>
         </Border>
 

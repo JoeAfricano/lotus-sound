@@ -39,6 +39,8 @@ public sealed class HomeViewModel(IAudioEndpointReader reader, IAudioChangeSourc
     public string FrontLabel => text["Panel_Front"];
     public string SwitchSoon => text["Home_SwitchSoon"];
     public string PanelLegend => text["Panel_Legend"];
+    /// <summary>Any screen text by key (mission steps and switch sides are built in the view).</summary>
+    public string this[string key] => text[key];
     public string SetupTitle => text["Setup_Title"];
     public string SetupText => text["Setup_Text"];
     public string SetupButton => text["Setup_Button"];

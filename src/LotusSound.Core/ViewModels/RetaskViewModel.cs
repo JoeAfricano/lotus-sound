@@ -47,6 +47,8 @@ public sealed class RetaskViewModel(RetaskService service, IUiDispatcher ui, ITe
     /// <summary>Início: the one-click button, named after where the sound goes next.</summary>
     public string ToggleLabel => text[now == OutputTarget.Speakers ? "Home_ToHeadphones" : now == OutputTarget.Headphones ? "Home_ToSpeakers" : "Home_Toggle"];
     public string ToggleGlyph => now == OutputTarget.Speakers ? "\uE7F6" : "\uE7F5";
+    /// <summary>What plays now, read back from the jacks (null = not known yet).</summary>
+    public OutputTarget? Now => now;
     public bool ShowSwitch => learned;
     public bool CanSwitch => learned && !busy;
     public string StepText { get => step; private set => SetProperty(ref step, value); }
@@ -107,7 +109,7 @@ public sealed class RetaskViewModel(RetaskService service, IUiDispatcher ui, ITe
         });
     }
 
-    private void SetNow(OutputTarget? value) { now = value; OnPropertyChanged(nameof(ToggleLabel)); OnPropertyChanged(nameof(ToggleGlyph)); }
+    private void SetNow(OutputTarget? value) { now = value; OnPropertyChanged(nameof(ToggleLabel)); OnPropertyChanged(nameof(ToggleGlyph)); OnPropertyChanged(nameof(Now)); }
 
     /// <summary>Automatic learning: needs the caixa and fone jacks the user declared above. Experimental; the console ends as it was.</summary>
     public Task AutoLearnAsync(string? speakersColor, string? headphonesColor)

@@ -133,8 +133,14 @@
   <data name="Summary_NoPhones" xml:space="preserve"><value>Headphones: not marked yet</value></data>
   <data name="Summary_Hotkey" xml:space="preserve"><value>Switch without opening the app: Ctrl + Alt + F12 or the icon by the clock.</value></data>
   <data name="Summary_Edit" xml:space="preserve"><value>See connections</value></data>
-  <data name="Setup_Title" xml:space="preserve"><value>Set up in 2 steps</value></data>
-  <data name="Setup_Text" xml:space="preserve"><value>1. Tell where the speakers and headphones are.  2. Tap Prepare the automatic switch. Then the switch lives here, one click away.</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Mission: set up your sound</value></data>
+  <data name="Setup_Text" xml:space="preserve"><value>3 quick steps. Then the speakers ⇄ headphones switch lives here, one tap away.</value></data>
+  <data name="Mission_Step1" xml:space="preserve"><value>Mark where the speakers are</value></data>
+  <data name="Mission_Step2" xml:space="preserve"><value>Mark where the headphones are</value></data>
+  <data name="Mission_Step3" xml:space="preserve"><value>Prepare the automatic switch</value></data>
+  <data name="Mission_Count" xml:space="preserve"><value>{0} of 3</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>Start the mission</value></data>
+  <data name="Mission_Next" xml:space="preserve"><value>Next step</value></data>
   <data name="Setup_Button" xml:space="preserve"><value>Set up connections</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Input right now</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>Lotus Sound works out by itself how to play only on the speakers or only on the headphones. It takes about 10 seconds: the sound blinks, Realtek may show up on screen and everything ends as it was.</value></data>

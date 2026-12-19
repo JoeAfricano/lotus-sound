@@ -133,8 +133,14 @@
   <data name="Summary_NoPhones" xml:space="preserve"><value>Fone: falta marcar</value></data>
   <data name="Summary_Hotkey" xml:space="preserve"><value>Troque sem abrir o app: Ctrl + Alt + F12 ou o ícone perto do relógio.</value></data>
   <data name="Summary_Edit" xml:space="preserve"><value>Ver conexões</value></data>
-  <data name="Setup_Title" xml:space="preserve"><value>Configure em 2 passos</value></data>
-  <data name="Setup_Text" xml:space="preserve"><value>1. Diga onde estão a caixa e o fone.  2. Toque em Preparar a troca automática. Depois, a troca fica aqui, em um clique.</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Missão: prepare seu som</value></data>
+  <data name="Setup_Text" xml:space="preserve"><value>3 passos rápidos. No fim, a troca Caixa ⇄ Fone fica aqui, em um toque.</value></data>
+  <data name="Mission_Step1" xml:space="preserve"><value>Marque onde está a caixa</value></data>
+  <data name="Mission_Step2" xml:space="preserve"><value>Marque onde está o fone</value></data>
+  <data name="Mission_Step3" xml:space="preserve"><value>Prepare a troca automática</value></data>
+  <data name="Mission_Count" xml:space="preserve"><value>{0} de 3</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>Começar a missão</value></data>
+  <data name="Mission_Next" xml:space="preserve"><value>Próximo passo</value></data>
   <data name="Setup_Button" xml:space="preserve"><value>Configurar conexões</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Agora como entrada</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>O Lotus Sound descobre sozinho como deixar só a caixa ou só o fone tocando. Leva uns 10 segundos: o som pisca, o Realtek pode aparecer na tela e no fim tudo volta como estava.</value></data>

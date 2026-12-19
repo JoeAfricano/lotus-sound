@@ -75,6 +75,7 @@ public class ShellTests
         var current = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("CurrentOutput")) is { } e && e.Name.Contains("Realtek") ? e : null, "CurrentOutput");
         Assert.Equal("Alto-falantes (Realtek(R) Audio)", current.Name);
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("SetupOpenConnections")), "setup card"); // nothing declared yet: one card, one button
+        Assert.Equal("0 de 3", window.FindFirstDescendant(cf => cf.ByAutomationId("MissionCount"))?.Name);
         Thread.Sleep(450);
         Capture.Element(window).ToFile(Path.Combine(Shots(), "00-home-summary.png"));
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_connections")), "nav").Patterns.SelectionItem.Pattern.Select();
@@ -98,8 +99,8 @@ public class ShellTests
         Capture.Element(window).ToFile(Path.Combine(Shots(), "02b-connections-case-b.png"));
         // Back on Início, the summary says where each thing is.
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_home")), "nav").Patterns.SelectionItem.Pattern.Select();
-        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("SummarySpeakers")) is { Name: "Caixa no azul" } e ? e : null, "summary");
-        Assert.Equal("Fone no verde", window.FindFirstDescendant(cf => cf.ByAutomationId("SummaryPhones"))?.Name);
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("MissionCount")) is { Name: "2 de 3" } e ? e : null, "mission 2 of 3"); // caixa and fone marked, switch not prepared (screen tests never touch the console)
+        Assert.Contains("✓", window.FindFirstDescendant(cf => cf.ByAutomationId("MissionStep1"))?.Name);
         Thread.Sleep(450);
         Capture.Element(window).ToFile(Path.Combine(Shots(), "02c-home-summary.png"));
     });
