@@ -72,6 +72,7 @@ public sealed partial class MainWindow
         AppWindow.Show();
         if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter) presenter.Restore();
         Activate();
+        Foreground.Bring(WinRT.Interop.WindowNative.GetWindowHandle(this));
     }
 
     private async Task ShowTrayMenuAsync()

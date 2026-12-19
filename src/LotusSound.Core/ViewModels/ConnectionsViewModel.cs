@@ -18,7 +18,11 @@ public sealed class JackSlotViewModel(ConnectionsViewModel owner, PhysicalJack j
     private bool quiet;
 
     public string Key { get; } = jack.Key;
-    public string ColorHex { get; } = jack.ColorHex;
+    /// <summary>Pink is the microphone jack. Microphones come in a later version, so it shows in gray and cannot be chosen yet.</summary>
+    public bool IsMicOnly { get; } = JackColors.TextKey(jack.ColorHex, jack.HasColor) == "Color_Pink";
+    public bool IsEditable => !IsMicOnly;
+    public double SlotOpacity => IsMicOnly ? 0.55 : 1;
+    public string ColorHex => IsMicOnly ? "#808080" : jack.ColorHex;
     public string ColorName { get; } = colorName;
     public string SideText { get; } = sideText;
     public bool IsPlugged => jack.Plug == PlugState.Plugged;
@@ -192,6 +196,7 @@ public sealed class ConnectionsViewModel : ObservableObject
             slot.PlugText = jack.IsInputNow ? $"{text["Plug_InputNow"]} · {text[$"Plug_{jack.Plug}"]}" : text[$"Plug_{jack.Plug}"];
             slot.CheckState = status.Check.State.ToString();
             slot.CheckText = status.Role is null ? text["Check_NotDeclared"] : text[$"Check_{status.Check.Reason}"];
+            if (slot.IsMicOnly) { slot.PlugText = text["Plug_MicLater"]; slot.CheckState = nameof(Domain.CheckState.NotVerified); slot.CheckText = ""; }
         }
         Case = plan.Case;
         OnPropertyChanged(nameof(Case));

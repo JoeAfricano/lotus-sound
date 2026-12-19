@@ -56,6 +56,25 @@ public class AutoLearnHardwareTests(ITestOutputHelper output)
     }
 
     [HardwareFact]
+    public async Task Reads_the_jack_page_even_when_the_console_is_closed()
+    {
+        var console = new RealtekConsoleAutomation();
+        if (console.IsOpen) { console.Close(); await Task.Delay(1500); }
+        if (Environment.GetEnvironmentVariable("MINIMIZED") == "1")
+        {
+            console.TryOpen(); await Task.Delay(4000);
+            using var a = new FlaUI.UIA3.UIA3Automation();
+            a.GetDesktop().FindFirstChild(cf => cf.ByName("Realtek Audio Console"))?.Patterns.Window.Pattern.SetWindowVisualState(FlaUI.Core.Definitions.WindowVisualState.Minimized);
+            await Task.Delay(3000);
+        }
+        var started = DateTime.Now;
+        var (page, problem) = await console.ReadJackPageAsync(CancellationToken.None);
+        output.WriteLine($"read in {(DateTime.Now - started).TotalSeconds:0.0} s: {page?.PageId} {problem} lists={page?.Lists.Count}");
+        console.Close();
+        Assert.NotNull(page);
+    }
+
+    [HardwareFact]
     public async Task Prints_the_jacks_of_the_realtek_outputs()
     {
         var s = LotusSound.Core.Audio.AudioInterpreter.Interpret(await new CoreAudioReader().ReadAsync(CancellationToken.None), DateTimeOffset.Now);

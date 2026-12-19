@@ -38,7 +38,7 @@ public partial class App : Application
         single = new Mutex(true, dev ? @"Local\LotusSound.App.Dev" : @"Local\LotusSound.App", out var first);
         // A second launch asks the running one to show its window (it may be hidden in the tray), then leaves.
         show = new EventWaitHandle(false, EventResetMode.AutoReset, dev ? @"Local\LotusSound.App.Dev.Show" : @"Local\LotusSound.App.Show");
-        if (!first) { show.Set(); Environment.Exit(0); return; }
+        if (!first) { Foreground.AllowOthers(); show.Set(); Environment.Exit(0); return; }
 
         var paths = AppPaths.Resolve(dev);
         LogSetup.Configure(paths.LogsFolder);
@@ -106,6 +106,7 @@ public partial class App : Application
             var wait = ThreadPool.RegisterWaitForSingleObject(show!, (_, _) => queue.TryEnqueue(main.ShowFromTray), null, Timeout.Infinite, false);
             window.Closed += (_, _) => { wait.Unregister(null); Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
             window.Activate();
+            Foreground.Bring(WinRT.Interop.WindowNative.GetWindowHandle(window)); // open in front, never behind other windows
         }
         catch (Exception ex)
         {

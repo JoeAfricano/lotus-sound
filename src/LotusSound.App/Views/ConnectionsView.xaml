@@ -31,14 +31,14 @@
                   <Grid Padding="12" Margin="0,5" ColumnSpacing="16" CornerRadius="16" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
                         AllowDrop="True" DragOver="OnSlotDragOver" Drop="OnSlotDrop">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition Width="*"/><ColumnDefinition Width="160"/></Grid.ColumnDefinitions>
-                    <controls:JackIcon VerticalAlignment="Center" ColorHex="{x:Bind ColorHex}" IsPlugged="{x:Bind IsPlugged}" IsUnknown="{x:Bind IsUnknown}"/>
+                    <controls:JackIcon VerticalAlignment="Center" ColorHex="{x:Bind ColorHex}" Opacity="{x:Bind SlotOpacity}" IsPlugged="{x:Bind IsPlugged}" IsUnknown="{x:Bind IsUnknown}"/>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                       <TextBlock Text="{x:Bind ColorName}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
                       <TextBlock FontSize="12" Foreground="{StaticResource SecondaryTextBrush}"><Run Text="{x:Bind SideText}"/><Run Text=" · "/><Run Text="{x:Bind PlugText, Mode=OneWay}"/></TextBlock>
                       <TextBlock Text="{x:Bind CheckText, Mode=OneWay}" FontSize="12" Foreground="{x:Bind app:StateBrush.For(CheckState), Mode=OneWay}" TextWrapping="WrapWholeWords"/>
                     </StackPanel>
                     <ComboBox Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Stretch" ItemsSource="{Binding DataContext.Roles, ElementName=Root}"
-                              SelectedIndex="{x:Bind RoleIndex, Mode=TwoWay}" AutomationProperties.Name="{x:Bind ColorName}" AutomationProperties.AutomationId="{x:Bind AutomationId}"/>
+                              IsEnabled="{x:Bind IsEditable}" SelectedIndex="{x:Bind RoleIndex, Mode=TwoWay}" AutomationProperties.Name="{x:Bind ColorName}" AutomationProperties.AutomationId="{x:Bind AutomationId}"/>
                   </Grid>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>

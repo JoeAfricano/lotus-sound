@@ -173,7 +173,8 @@ public class ConnectionsViewModelTests
         await vm.RefreshAsync();
         var blue = vm.Slots.Single(s => s.ColorName == "Azul");
         Assert.Contains("Agora como entrada", blue.PlugText);
-        Assert.Contains(vm.Slots, s => s.ColorName == "Rosa");
+        Assert.False(vm.Slots.Single(s => s.ColorName == "Rosa").IsEditable); // microphone: gray, for a later version
+        Assert.Equal("#808080", vm.Slots.Single(s => s.ColorName == "Rosa").ColorHex);
         blue.RoleIndex = 1;                                                        // Caixa
         vm.Slots.Single(s => s.ColorName == "Verde" && s.SideText == "Traseiro").RoleIndex = 2; // Fone
         Assert.Equal(ConnectionCase.SameDevice, vm.Case);

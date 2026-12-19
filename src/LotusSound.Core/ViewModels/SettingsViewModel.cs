@@ -22,7 +22,7 @@ public sealed class SettingsViewModel : ObservableObject
     public SettingsViewModel(ISettingsStore store, ITextCatalog text, QuickSwitchService quick)
     {
         this.store = store; this.text = text; this.quick = quick;
-        trayEnabled = store.Get(TrayKey) == "1";
+        trayEnabled = store.Get(TrayKey) != "0"; // on by default since 19/12/2026 (owner: closing the window should keep the app in the tray)
         soundEnabled = store.Get(SoundKey) != "0";
         quick.PlaySound = soundEnabled;
         hotkeyText = text["Settings_Hotkey_Off"];

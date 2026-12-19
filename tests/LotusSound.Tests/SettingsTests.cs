@@ -46,12 +46,12 @@ public class SettingsTests
     [Theory]
     [InlineData("pt-BR", "Modo bandeja")]
     [InlineData("en-US", "Tray mode")]
-    public void Tray_is_off_and_the_sound_on_until_the_user_changes_them(string language, string title)
+    public void Tray_and_sound_are_on_until_the_user_changes_them(string language, string title)
     {
         var store = new MemorySettings();
         var vm = Make(store, language, out var quick);
         Assert.Equal(title, vm.TrayTitle);
-        Assert.False(vm.TrayEnabled);
+        Assert.True(vm.TrayEnabled);
         Assert.True(vm.SoundEnabled);
         Assert.True(quick.PlaySound);
         Assert.False(string.IsNullOrWhiteSpace(vm.TrayRuns + vm.MoreSoon + vm.HotkeyText));
@@ -60,11 +60,11 @@ public class SettingsTests
 
         var changed = 0;
         vm.TrayModeChanged += (_, _) => changed++;
-        vm.TrayEnabled = true; vm.SoundEnabled = false;
+        vm.TrayEnabled = false; vm.SoundEnabled = false;
         Assert.Equal(1, changed);
         Assert.False(quick.PlaySound);
         var again = Make(store, language, out _);
-        Assert.True(again.TrayEnabled);
+        Assert.False(again.TrayEnabled);
         Assert.False(again.SoundEnabled);
     }
 }

@@ -89,7 +89,8 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
     private async Task<AutomationElement?> OpenAsync(UIA3Automation automation, CancellationToken cancellation)
     {
         var window = FindWindow(automation);
-        if (window is not null || !TryOpen()) return window;
+        if (window is not null) { await RestoreAsync(window, cancellation); return window; }
+        if (!TryOpen()) return null;
         var until = DateTime.UtcNow + OpenTimeout;
         while (window is null && DateTime.UtcNow < until) { await Task.Delay(300, cancellation); window = FindWindow(automation); }
         return window;
@@ -100,6 +101,7 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
         using var automation = new UIA3Automation();
         var window = FindWindow(automation);
         var opened = false;
+        var restored = false;
         if (window is null)
         {
             if (!TryOpen()) return ConsoleProblem.NotInstalled;
@@ -108,6 +110,7 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
             while (window is null && DateTime.UtcNow < until) { await Task.Delay(300, cancellation); window = FindWindow(automation); }
             if (window is null) return ConsoleProblem.Unresponsive;
         }
+        else restored = await RestoreAsync(window, cancellation);
         try
         {
             if (!await GoToPageAsync(window, pageId, cancellation)) return ConsoleProblem.PageNotFound;
@@ -134,6 +137,7 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
         finally
         {
             if (opened) try { window.Patterns.Window.PatternOrDefault?.Close(); } catch (Exception) { /* closing is a courtesy */ }
+            else if (restored) try { window.Patterns.Window.PatternOrDefault?.SetWindowVisualState(WindowVisualState.Minimized); } catch (Exception) { /* as the user had it */ }
         }
     }, cancellation);
 
@@ -160,6 +164,20 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
     {
         try { var lists = Lists(window); return index < lists.Count ? Selected(lists[index]) : null; }
         catch (Exception) { return null; }
+    }
+
+    /// <summary>A minimized console is suspended by Windows and shows no pages to UI Automation: bring it back to normal first.</summary>
+    private static async Task<bool> RestoreAsync(AutomationElement window, CancellationToken cancellation)
+    {
+        try
+        {
+            var pattern = window.Patterns.Window.PatternOrDefault;
+            if (pattern is null || pattern.WindowVisualState.ValueOrDefault != WindowVisualState.Minimized) return false;
+            pattern.SetWindowVisualState(WindowVisualState.Normal);
+            await Task.Delay(1500, cancellation);
+            return true;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException) { Log.Warning(ex, "Restoring the Realtek console failed"); return false; }
     }
 
     private static AutomationElement? FindWindow(UIA3Automation automation) =>

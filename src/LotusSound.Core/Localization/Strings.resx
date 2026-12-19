@@ -124,6 +124,7 @@
   <data name="Retask_Intro" xml:space="preserve"><value>Sua caixa e seu fone estão no mesmo dispositivo de som. O Lotus Sound deixa tocando só um deles por vez, pelo Realtek Audio Console, sem administrador e sem reiniciar o som.</value></data>
   <data name="Retask_Step1" xml:space="preserve"><value>Passo 1: abra o Realtek em Configurações avançadas do dispositivo, deixe os conectores do jeito que você usa a caixa e toque em Gravar caixa.</value></data>
   <data name="Retask_Step2" xml:space="preserve"><value>Passo 2: no mesmo lugar do Realtek, mude o conector para o jeito que você usa o fone. Depois toque em Gravar fone.</value></data>
+  <data name="Plug_MicLater" xml:space="preserve"><value>Microfone · fica para uma versão futura</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Agora como entrada</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>O Lotus Sound descobre sozinho como deixar só a caixa ou só o fone tocando. Leva uns 10 segundos: o som pisca, o Realtek pode aparecer na tela e no fim tudo volta como estava.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Preparar a troca automática</value></data>

@@ -14,7 +14,9 @@ public sealed partial class ConnectionsView : UserControl
     {
         ViewModel = viewModel;
         Retask = retask;
-        retask.Changed += (_, _) => { viewModel.SetSwitchReady(retask.IsLearned); _ = viewModel.RefreshAsync(); };
+        // Changed comes from a worker thread after a switch: the view model must be touched on the UI thread.
+        retask.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(RetaskViewModel.IsLearned)) viewModel.SetSwitchReady(retask.IsLearned); };
+        retask.Changed += (_, _) => DispatcherQueue.TryEnqueue(() => { viewModel.SetSwitchReady(retask.IsLearned); _ = viewModel.RefreshAsync(); });
         InitializeComponent();
         Root.DataContext = viewModel;
         if (embedded)

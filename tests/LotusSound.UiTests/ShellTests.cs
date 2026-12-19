@@ -132,8 +132,7 @@ public class TrayTests
         var nav = ShellTestsAccess.Find(window, "Nav_settings");
         nav.Patterns.SelectionItem.Pattern.Select();
         var toggle = ShellTestsAccess.Find(window, "TrayToggle").AsToggleButton();
-        Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, toggle.ToggleState); // off by default (master prompt 7.3)
-        toggle.Toggle();
+        Assert.Equal(FlaUI.Core.Definitions.ToggleState.On, toggle.ToggleState); // on by default (owner, 19/12/2026): closing keeps it in the tray
         var hotkey = ShellTestsAccess.Find(window, "HotkeyState");
         for (var i = 0; i < 20 && hotkey.Name != "pronto para usar"; i++) Thread.Sleep(150);
         Thread.Sleep(450);

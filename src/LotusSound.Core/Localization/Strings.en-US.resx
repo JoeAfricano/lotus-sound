@@ -124,6 +124,7 @@
   <data name="Retask_Intro" xml:space="preserve"><value>Your speakers and headphones are on the same sound device. Lotus Sound keeps only one of them playing at a time, through the Realtek Audio Console, without admin and without restarting audio.</value></data>
   <data name="Retask_Step1" xml:space="preserve"><value>Step 1: open Realtek on Advanced device settings, set the jacks the way you use the speakers and press Record speakers.</value></data>
   <data name="Retask_Step2" xml:space="preserve"><value>Step 2: in the same Realtek page, change the jack to the way you use the headphones. Then press Record headphones.</value></data>
+  <data name="Plug_MicLater" xml:space="preserve"><value>Microphone · comes in a future version</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Input right now</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>Lotus Sound works out by itself how to play only on the speakers or only on the headphones. It takes about 10 seconds: the sound blinks, Realtek may show up on screen and everything ends as it was.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Set up the automatic switch</value></data>
