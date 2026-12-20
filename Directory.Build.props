@@ -2,12 +2,12 @@
   <PropertyGroup><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><LangVersion>14</LangVersion><Deterministic>true</Deterministic></PropertyGroup>
   <!-- Lotus Sound version: the only place it is set. -->
   <PropertyGroup>
-    <Version>0.1.0</Version>
-    <AssemblyVersion>0.1.0.0</AssemblyVersion>
-    <FileVersion>0.1.0.0</FileVersion>
-    <InformationalVersion>0.1.0-dev</InformationalVersion>
+    <Version>0.9.0</Version>
+    <AssemblyVersion>0.9.0.0</AssemblyVersion>
+    <FileVersion>0.9.0.0</FileVersion>
+    <InformationalVersion>0.9.0-beta</InformationalVersion>
     <!-- The name players see. Free text; the number above only has to keep growing for the updater. -->
-    <LotusSoundDisplayVersion>0.1 (em desenvolvimento)</LotusSoundDisplayVersion>
+    <LotusSoundDisplayVersion>0.9 Beta</LotusSoundDisplayVersion>
     <!-- GitHub "owner/name" for updates. Empty until the project is published (owner, 19/12/2026: no repository yet). -->
     <LotusSoundRepository></LotusSoundRepository>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

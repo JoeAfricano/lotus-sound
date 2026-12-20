@@ -125,13 +125,23 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Prova: 109 de 109 unitários; 8 de 8 de tela (prints em `artifacts\ui-tests\2026-12-20_100715`); hardware: checagens no PC real (leitura).
 - Não verificado: os bipes e o ABX ouvidos de verdade; desconexões ainda sem histórico (NÃO VERIFICADO).
 
+## Estado em 20/12/2026 — M11 Polimento (versão 0.9 Beta)
+
+- Configurações ganhou: **Idioma** (Automático / pt-BR / en-US, `ui.language`, vale ao abrir de novo; `--lang` dos testes ganha), **Atualizações** (GitHub Releases, só hosts do GitHub, instalador só roda se o SHA-256 bater e o usuário confirmar; sem repositório = NÃO VERIFICADO; repositório em `LotusSoundRepository` no `Directory.Build.props`, vazio), **Restaurar tudo** (pergunta antes; desliga travar saída, iniciar com o Windows, Automação, ChatMix no centro, tira a linha `Include` do APO; cada passo conferido e tudo no diário; conectores do Realtek e saída padrão ficam como estão) e **Histórico** (diário, mais novo primeiro).
+- Instalador: `tools\Build-Installer.ps1` + `tools\installer\LotusSound.iss` (por usuário, sem admin, `%LOCALAPPDATA%\Programs\Lotus Sound\app`, confere .NET Desktop Runtime 10, fecha o app da bandeja, mantém dados). Gera `artifacts\dist\Lotus-Sound-Setup-0.9.0-beta.exe` + `.sha256`. **Não foi instalado.**
+- O build da solução sai em `src\LotusSound.App\bin\Release\...` (não `bin\x64\Release`, que tem um build antigo).
+- `tools\Test-LotusSoundLeak.ps1`: 15 voltas por todas as abas, +0,8 MB por volta (limite 3).
+- README, CHANGELOG (pt e en), `docs/RELEASE_NOTES_0_9_0.md`. Versão 0.9.0 (0.9 Beta).
+- Prova: 117 de 117 unitários; 9 de 9 de tela no Debug e 9 de 9 na versão empacotada (`artifacts\dist\LotusSound`).
+- Não verificado: instalar/desinstalar pelo instalador, atualização de verdade (sem repositório), idioma trocado pela tela e reaberto.
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).
 - Dados do app continuam em `%LOCALAPPDATA%\LotusSound` (o ensino da troca vale para a versão instalada).
 
 ## Pendências
-- Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável).
+- Repositório GitHub: NÃO criar por enquanto (José, 19/12/2026: primeiro deixar o app usável). Quando criar: preencher `LotusSoundRepository` e publicar o instalador + `.sha256` na release.
 - Ver ao vivo as animações e o arrastar do mouse (só testes automáticos e prints até agora).
 - Logo final e ícone (`docs/brand/logo`).
 - Não verificados no M0: textos em inglês na tela (só teste automático), troca de seção com animações do Windows desligadas.

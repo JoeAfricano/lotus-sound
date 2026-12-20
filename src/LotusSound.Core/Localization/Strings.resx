@@ -39,7 +39,6 @@
   <data name="Section_help_Title" xml:space="preserve"><value>Ajuda</value></data>
   <data name="Section_help_Subtitle" xml:space="preserve"><value>Drivers, saúde do áudio e onde pedir ajuda.</value></data>
   <data name="Section_help_Body" xml:space="preserve"><value>Passo a passo dos drivers certos, só com sites oficiais, e o diagnóstico do áudio.</value></data>
-  <data name="Help_HealthSoon" xml:space="preserve"><value>Em desenvolvimento: Saúde do áudio, com checagens explicadas em linguagem simples e um laudo para pedir ajuda (etapa M10).</value></data>
   <data name="Section_settings_Title" xml:space="preserve"><value>Configurações</value></data>
   <data name="Section_settings_Subtitle" xml:space="preserve"><value>Bandeja, atalho, automação e histórico.</value></data>
   <data name="Section_settings_Body" xml:space="preserve"><value>Idioma, Modo bandeja, atalhos, histórico de alterações e o botão Restaurar tudo.</value></data>
@@ -585,7 +584,6 @@
   <data name="Settings_Hotkey_Off" xml:space="preserve"><value>funciona com o Modo bandeja ligado</value></data>
   <data name="Settings_On" xml:space="preserve"><value>Ligado</value></data>
   <data name="Settings_Off" xml:space="preserve"><value>Desligado</value></data>
-  <data name="Settings_MoreSoon" xml:space="preserve"><value>Em desenvolvimento: idioma, histórico de alterações e Restaurar tudo (etapa M11).</value></data>
   <data name="Tray_Status" xml:space="preserve"><value>Saindo em: {0}</value></data>
   <data name="Tray_StatusUnknown" xml:space="preserve"><value>Saída atual: não verificada</value></data>
   <data name="Tray_RealtekTarget" xml:space="preserve"><value>{0} · {1}</value></data>

@@ -39,7 +39,6 @@
   <data name="Section_help_Title" xml:space="preserve"><value>Help</value></data>
   <data name="Section_help_Subtitle" xml:space="preserve"><value>Drivers, audio health and where to ask for help.</value></data>
   <data name="Section_help_Body" xml:space="preserve"><value>Step by step to the right drivers, official sites only, and the audio check-up.</value></data>
-  <data name="Help_HealthSoon" xml:space="preserve"><value>In development: Audio health, with checks explained in plain words and a report to ask for help (stage M10).</value></data>
   <data name="Section_settings_Title" xml:space="preserve"><value>Settings</value></data>
   <data name="Section_settings_Subtitle" xml:space="preserve"><value>Tray, hotkey, automation and history.</value></data>
   <data name="Section_settings_Body" xml:space="preserve"><value>Language, Tray mode, shortcuts, change history and the Restore everything button.</value></data>
@@ -585,7 +584,6 @@
   <data name="Settings_Hotkey_Off" xml:space="preserve"><value>works while tray mode is on</value></data>
   <data name="Settings_On" xml:space="preserve"><value>On</value></data>
   <data name="Settings_Off" xml:space="preserve"><value>Off</value></data>
-  <data name="Settings_MoreSoon" xml:space="preserve"><value>In development: language, change history and Restore everything (milestone M11).</value></data>
   <data name="Tray_Status" xml:space="preserve"><value>Playing on: {0}</value></data>
   <data name="Tray_StatusUnknown" xml:space="preserve"><value>Current output: not verified</value></data>
   <data name="Tray_RealtekTarget" xml:space="preserve"><value>{0} · {1}</value></data>

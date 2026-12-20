@@ -23,4 +23,6 @@ src\LotusSound.App\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\LotusSound.
 - `--lang=pt-BR` / `--lang=en-US`: força o idioma.
 - `LOTUSSOUND_DATA_DIR`: troca a pasta de dados (testes).
 - Logs: `<pasta de dados>\Logs\lotussound-AAAAMMDD.jsonl`.
-- Instalador: ainda não existe (M11).
+- Instalador: `powershell -ExecutionPolicy Bypass -File tools\Build-Installer.ps1` (precisa do Inno Setup 6). Gera `artifacts\dist\Lotus-Sound-Setup-<versão>.exe` e o `.sha256`; não instala nada. Usa a saída do build Release (`bin\Release\...`), não o `dotnet publish`.
+- Teste de vazamento: `powershell -ExecutionPolicy Bypass -File tools\Test-LotusSoundLeak.ps1` (instância de dev, áudio falso; falha se a memória crescer mais de 3 MB por volta).
+- Arte do instalador: `tools\installer\Make-InstallerArt.ps1`.
