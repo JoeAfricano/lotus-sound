@@ -20,6 +20,21 @@ public sealed partial class MainWindow
     private void SetUpTray()
     {
         settings.TrayModeChanged += (_, _) => ApplyTrayMode();
+        settings.HotkeyChanged += (_, _) =>
+        {
+            if (tray is null) return;
+            var ok = tray.ChangeHotkey(settings.Hotkey);
+            settings.ReportHotkey(ok);
+            Log.Information("Hotkey changed to {Hotkey} (registered: {Ok})", settings.Hotkey.Label, ok);
+        };
+        // Travar saída padrão: listens only if the user turned it on; checks arrive from a worker thread.
+        outputLock.Checked += (_, outcome) => DispatcherQueue.TryEnqueue(() =>
+        {
+            settings.UpdateLockText();
+            if (outcome == LotusSound.Core.QuickSwitch.LockOutcome.GaveUp) tray?.Notify(T("Settings_Lock_Title"), F("Settings_Lock_GaveUp", outputLock.LockedName ?? ""));
+            if (outcome == LotusSound.Core.QuickSwitch.LockOutcome.Restored) Log.Information("Output lock: Windows moved the default, went back to {Name}", outputLock.LockedName);
+        });
+        outputLock.Start();
         AppWindow.Closing += (_, args) =>
         {
             if (exiting || tray is null) return;
@@ -34,7 +49,7 @@ public sealed partial class MainWindow
     {
         if (settings.TrayEnabled && tray is null)
         {
-            tray = new TrayIcon(T("App_Name"), hotkey: true);
+            tray = new TrayIcon(T("App_Name"), settings.Hotkey);
             tray.Open += (_, _) => ShowFromTray();
             tray.Hotkey += (_, _) => _ = SwitchAsync(null);
             tray.MenuRequested += (_, _) => _ = ShowTrayMenuAsync();
@@ -52,12 +67,21 @@ public sealed partial class MainWindow
         }
     }
 
+    /// <summary>Start with Windows: open hidden in the tray. Only when tray mode is on; otherwise the window shows as usual.</summary>
+    public bool StartInTray()
+    {
+        if (tray is null) return false;
+        hidden = true;
+        SectionHost.Content = null;
+        return true;
+    }
+
     private void HideToTray()
     {
         hidden = true;
         AppWindow.Hide();
         SectionHost.Content = null; // pages unload: nothing on screen, nothing listening for them
-        if (!toldAboutTray) { toldAboutTray = true; tray?.Notify(T("Tray_HiddenTitle"), T("Tray_HiddenBody")); }
+        if (!toldAboutTray) { toldAboutTray = true; tray?.Notify(T("Tray_HiddenTitle"), F("Tray_HiddenBody", settings.Hotkey.Label)); }
     }
 
     /// <summary>From the tray icon, or from a second launch of the app.</summary>

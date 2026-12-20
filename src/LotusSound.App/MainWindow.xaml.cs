@@ -17,10 +17,11 @@ public sealed partial class MainWindow : Window
     private readonly RetaskViewModel retask;
     private readonly SettingsViewModel settings;
     private readonly LotusSound.Core.QuickSwitch.QuickSwitchService quick;
+    private readonly LotusSound.Core.QuickSwitch.OutputLockService outputLock;
     private int currentIndex = -1;
 
     public MainWindow(ShellViewModel viewModel, HomeViewModel home, DriversViewModel drivers, ConnectionsViewModel connections, RetaskViewModel retask,
-        SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick)
+        SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick, LotusSound.Core.QuickSwitch.OutputLockService outputLock)
     {
         ViewModel = viewModel;
         this.home = home;
@@ -29,6 +30,7 @@ public sealed partial class MainWindow : Window
         this.retask = retask;
         this.settings = settings;
         this.quick = quick;
+        this.outputLock = outputLock;
         InitializeComponent();
         Title = viewModel.AppName;
         ExtendsContentIntoTitleBar = true;

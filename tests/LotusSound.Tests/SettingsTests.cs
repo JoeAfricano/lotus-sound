@@ -36,11 +36,14 @@ public class SettingsTests
         public void Clear() { }
     }
 
+    private sealed class NoChanges : IAudioChangeSource { public event EventHandler? Changed { add { } remove { } } public void Start() { } public void Stop() { } }
+
     private static SettingsViewModel Make(MemorySettings store, string language, out QuickSwitchService quick)
     {
         var n = new Nothing(); var journal = new OperationJournal(new MemoryStore(), TimeProvider.System);
         quick = new QuickSwitchService(n, n, new RetaskService(n, n, n, n, journal, TimeProvider.System), n, journal, TimeProvider.System);
-        return new SettingsViewModel(store, new TextCatalog(language), quick);
+        var outputLock = new OutputLockService(n, new NoChanges(), n, store, journal, TimeProvider.System, quick);
+        return new SettingsViewModel(store, new TextCatalog(language), quick, new LotusSound.Infrastructure.Startup.MemoryStartup(), outputLock);
     }
 
     [Theory]
@@ -66,5 +69,23 @@ public class SettingsTests
         var again = Make(store, language, out _);
         Assert.False(again.TrayEnabled);
         Assert.False(again.SoundEnabled);
+    }
+
+    [Fact]
+    public void Start_with_Windows_and_the_shortcut_are_saved_and_off_or_default_until_changed()
+    {
+        var store = new MemorySettings();
+        var vm = Make(store, "pt-BR", out _);
+        Assert.False(vm.StartEnabled);
+        Assert.False(vm.LockEnabled);
+        Assert.Equal("Ctrl + Alt + F12", vm.Hotkey.Label);
+        Assert.StartsWith("Desligado", vm.LockText);
+        var changed = 0;
+        vm.HotkeyChanged += (_, _) => changed++;
+        vm.HotkeyIndex = 1;
+        vm.StartEnabled = true;
+        Assert.Equal(1, changed);
+        Assert.True(vm.StartEnabled);
+        Assert.Equal("Ctrl + Alt + F11", Make(store, "pt-BR", out _).Hotkey.Label);
     }
 }

@@ -114,7 +114,7 @@
   <data name="Case_SameDevice_Next_Realtek" xml:space="preserve"><value>One step left: show the switch once in the card below, then just tap Speakers or Headphones (Experimental).</value></data>
   <data name="Case_SameDevice_Next_Other" xml:space="preserve"><value>Automatic switching for this sound model comes in a later stage.</value></data>
   <data name="Case_SameDevice_Ready_Title" xml:space="preserve"><value>Switch ready</value></data>
-  <data name="Case_SameDevice_Ready_Text" xml:space="preserve"><value>Your headphones and speakers are on the same sound device, and Lotus Sound already knows how to switch them: use the buttons below, the tray icon or Ctrl + Alt + F12.</value></data>
+  <data name="Case_SameDevice_Ready_Text" xml:space="preserve"><value>Your headphones and speakers are on the same sound device, and Lotus Sound already knows how to switch them: use the buttons below, the tray icon or the keyboard shortcut.</value></data>
   <data name="Case_NoDetection_Title" xml:space="preserve"><value>No jack detection</value></data>
   <data name="Case_NoDetection_Text" xml:space="preserve"><value>The driver does not report the jacks. Lotus Sound follows what you tell it, and everything shows as not verified.</value></data>
   <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Your headphones and speakers are on the same sound device. For now, switch between them in your PC's sound app.</value></data>
@@ -131,7 +131,7 @@
   <data name="Summary_NotReady" xml:space="preserve"><value>Switch not prepared yet</value></data>
   <data name="Summary_NoSpeakers" xml:space="preserve"><value>Speakers: not marked yet</value></data>
   <data name="Summary_NoPhones" xml:space="preserve"><value>Headphones: not marked yet</value></data>
-  <data name="Summary_Hotkey" xml:space="preserve"><value>Switch without opening the app: Ctrl + Alt + F12 or the icon by the clock.</value></data>
+  <data name="Summary_Hotkey" xml:space="preserve"><value>Switch without opening the app: with the keyboard shortcut (pick it in Settings) or the icon by the clock.</value></data>
   <data name="Summary_Edit" xml:space="preserve"><value>See connections</value></data>
   <data name="Setup_Title" xml:space="preserve"><value>Mission: set up your sound</value></data>
   <data name="Setup_Text" xml:space="preserve"><value>3 quick steps. Then the speakers ⇄ headphones switch lives here, one tap away.</value></data>
@@ -142,6 +142,16 @@
   <data name="Mission_Start" xml:space="preserve"><value>Start the mission</value></data>
   <data name="Mission_Next" xml:space="preserve"><value>Next step</value></data>
   <data name="Setup_Button" xml:space="preserve"><value>Set up connections</value></data>
+  <data name="Settings_Start_Title" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Settings_Start_Effect" xml:space="preserve"><value>When the PC starts, Lotus Sound opens hidden in the tray, ready to switch. Only for your account, no administrator.</value></data>
+  <data name="Settings_Start_Failed" xml:space="preserve"><value>Windows did not accept the change. Nothing was changed.</value></data>
+  <data name="Settings_Lock_Title" xml:space="preserve"><value>Lock default output</value></data>
+  <data name="Settings_Lock_Effect" xml:space="preserve"><value>If Windows changes the output by itself (for example, when an HDMI monitor turns on), Lotus Sound goes back to the one you chose. Works while the app is open or in the tray.</value></data>
+  <data name="Settings_Lock_Off" xml:space="preserve"><value>Off. Turning it on locks the output playing now.</value></data>
+  <data name="Settings_Lock_On" xml:space="preserve"><value>Locked on: {0} · went back by itself {1} time(s)</value></data>
+  <data name="Settings_Lock_GaveUp" xml:space="preserve"><value>Stopped insisting on {0}: Windows changed it 3 times in 1 minute. Turn it off and on to resume.</value></data>
+  <data name="Settings_Lock_NoDefault" xml:space="preserve"><value>There is no default output to lock right now.</value></data>
+  <data name="Settings_Hotkey_Pick" xml:space="preserve"><value>Switch shortcut</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Input right now</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>Lotus Sound works out by itself how to play only on the speakers or only on the headphones. It takes about 10 seconds: the sound blinks, Realtek may show up on screen and everything ends as it was.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Set up the automatic switch</value></data>
@@ -242,7 +252,7 @@
   <data name="Settings_Heading" xml:space="preserve"><value>Settings</value></data>
   <data name="Settings_Tagline" xml:space="preserve"><value>Tray, hotkey and the confirmation sound.</value></data>
   <data name="Settings_Tray_Title" xml:space="preserve"><value>Tray mode</value></data>
-  <data name="Settings_Tray_Effect" xml:space="preserve"><value>Switch headphones and speakers without opening the app: from the icon by the clock or with Ctrl + Alt + F12, even in game.</value></data>
+  <data name="Settings_Tray_Effect" xml:space="preserve"><value>Switch headphones and speakers without opening the app: from the icon by the clock or with the keyboard shortcut, even in game.</value></data>
   <data name="Settings_Tray_How" xml:space="preserve"><value>While it is on, closing the window keeps Lotus Sound in the tray. To quit, use Exit in the icon menu.</value></data>
   <data name="Settings_Tray_Runs" xml:space="preserve"><value>What keeps running: only the icon and the hotkey, waiting for a click or the keys. No meters, no animations and no scanning while the window is hidden.</value></data>
   <data name="Settings_Sound_Title" xml:space="preserve"><value>Confirmation sound</value></data>
@@ -253,7 +263,7 @@
   <data name="Settings_Hotkey_Off" xml:space="preserve"><value>works while tray mode is on</value></data>
   <data name="Settings_On" xml:space="preserve"><value>On</value></data>
   <data name="Settings_Off" xml:space="preserve"><value>Off</value></data>
-  <data name="Settings_MoreSoon" xml:space="preserve"><value>In development: Automation (rules such as "when the game opens, use the headphones" and ready-made profiles, stage M9), language, changing the hotkey, change history and Restore everything (stage M11).</value></data>
+  <data name="Settings_MoreSoon" xml:space="preserve"><value>In development: Automation (rules such as "when the game opens, use the headphones" and ready-made profiles, stage M9), language, change history and Restore everything (stage M11).</value></data>
   <data name="Tray_Status" xml:space="preserve"><value>Playing on: {0}</value></data>
   <data name="Tray_StatusUnknown" xml:space="preserve"><value>Current output: not verified</value></data>
   <data name="Tray_RealtekTarget" xml:space="preserve"><value>{0} · {1}</value></data>
@@ -261,7 +271,7 @@
   <data name="Tray_Open" xml:space="preserve"><value>Open Lotus Sound</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
   <data name="Tray_HiddenTitle" xml:space="preserve"><value>Lotus Sound is still in the tray</value></data>
-  <data name="Tray_HiddenBody" xml:space="preserve"><value>Ctrl + Alt + F12 switches the output. Click the icon to open; to quit, use Exit.</value></data>
+  <data name="Tray_HiddenBody" xml:space="preserve"><value>{0} switches the output. Click the icon to open; to quit, use Exit.</value></data>
   <data name="Tray_SwitchFailedTitle" xml:space="preserve"><value>Switch not confirmed</value></data>
   <data name="QuickSwitch_NoTargets" xml:space="preserve"><value>Needs at least two outputs, or teach speakers and headphones in Connections.</value></data>
   <data name="QuickSwitch_Unavailable" xml:space="preserve"><value>This Windows does not let Lotus Sound change the default device. Nothing was changed.</value></data>

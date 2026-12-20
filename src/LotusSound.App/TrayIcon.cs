@@ -15,15 +15,15 @@ public sealed class TrayIcon : IDisposable
     public event EventHandler? Open, Hotkey, MenuRequested;
     private const uint WmUser = 0x0400, Callback = WmUser + 1, WmHotkey = 0x0312, WmLButtonUp = 0x0202, WmRButtonUp = 0x0205;
     private const int HotkeyId = 0x4C53; // "LS"
-    // Ctrl+Alt+F12 (master prompt 7.3). MOD_NOREPEAT: holding the keys switches once.
-    private const uint ModAlt = 0x1, ModCtrl = 0x2, ModNoRepeat = 0x4000, KeyF12 = 0x7B;
+    // The shortcut comes from Configurações (default Ctrl+Alt+F12, master prompt 7.3). MOD_NOREPEAT: holding the keys switches once.
+    private const uint ModNoRepeat = 0x4000;
     private delegate IntPtr WndProc(IntPtr h, uint m, IntPtr w, IntPtr l);
     private readonly WndProc proc;
     private readonly IntPtr hwnd;
     private NotifyIconData data;
     private bool added;
     private Point menuAt;
-    public bool HotkeyRegistered { get; }
+    public bool HotkeyRegistered { get; private set; }
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     private struct NotifyIconData
@@ -61,7 +61,14 @@ public sealed class TrayIcon : IDisposable
 
     private readonly string className = "LotusSoundTray" + Environment.ProcessId;
 
-    public TrayIcon(string tooltip, bool hotkey)
+    /// <summary>The user picked another shortcut in Configurações: free the old one, take the new one.</summary>
+    public bool ChangeHotkey(LotusSound.Core.QuickSwitch.HotkeyOption hotkey)
+    {
+        if (HotkeyRegistered) UnregisterHotKey(hwnd, HotkeyId);
+        return HotkeyRegistered = RegisterHotKey(hwnd, HotkeyId, hotkey.Modifiers | ModNoRepeat, hotkey.Key);
+    }
+
+    public TrayIcon(string tooltip, LotusSound.Core.QuickSwitch.HotkeyOption? hotkey)
     {
         proc = Handle;
         var inst = GetModuleHandleW(null);
@@ -74,7 +81,7 @@ public sealed class TrayIcon : IDisposable
             cbSize = (uint)Marshal.SizeOf<NotifyIconData>(), hWnd = hwnd, uID = 1, uFlags = 0x1 | 0x2 | 0x4, uCallbackMessage = Callback,
             hIcon = File.Exists(ico) ? LoadImageW(IntPtr.Zero, ico, 1, 32, 32, 0x10) : IntPtr.Zero, szTip = Trim(tooltip), szInfo = "", szInfoTitle = ""
         };
-        if (hotkey) HotkeyRegistered = RegisterHotKey(hwnd, HotkeyId, ModCtrl | ModAlt | ModNoRepeat, KeyF12);
+        if (hotkey is not null) HotkeyRegistered = RegisterHotKey(hwnd, HotkeyId, hotkey.Modifiers | ModNoRepeat, hotkey.Key);
         added = Shell_NotifyIconW(0, ref data); // NIM_ADD
     }
 

@@ -114,7 +114,7 @@
   <data name="Case_SameDevice_Next_Realtek" xml:space="preserve"><value>Falta um passo: mostre a troca uma vez no cartão abaixo e depois é só tocar em Caixa ou Fone (Experimental).</value></data>
   <data name="Case_SameDevice_Next_Other" xml:space="preserve"><value>A troca automática para este modelo de som chega numa próxima etapa.</value></data>
   <data name="Case_SameDevice_Ready_Title" xml:space="preserve"><value>Troca pronta</value></data>
-  <data name="Case_SameDevice_Ready_Text" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som, e o Lotus Sound já sabe trocar entre eles: use os botões abaixo, o ícone da bandeja ou Ctrl + Alt + F12.</value></data>
+  <data name="Case_SameDevice_Ready_Text" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som, e o Lotus Sound já sabe trocar entre eles: use os botões abaixo, o ícone da bandeja ou o atalho de teclado.</value></data>
   <data name="Case_NoDetection_Title" xml:space="preserve"><value>Sem detecção de conectores</value></data>
   <data name="Case_NoDetection_Text" xml:space="preserve"><value>O driver não informa os conectores. O Lotus Sound segue o que você indicar, e tudo aparece como não verificado.</value></data>
   <data name="Case_SameDevice_TextOther" xml:space="preserve"><value>Seu fone e sua caixa estão no mesmo dispositivo de som. Por enquanto, a troca entre eles é feita no programa de som do seu PC.</value></data>
@@ -131,7 +131,7 @@
   <data name="Summary_NotReady" xml:space="preserve"><value>Troca ainda não preparada</value></data>
   <data name="Summary_NoSpeakers" xml:space="preserve"><value>Caixa: falta marcar</value></data>
   <data name="Summary_NoPhones" xml:space="preserve"><value>Fone: falta marcar</value></data>
-  <data name="Summary_Hotkey" xml:space="preserve"><value>Troque sem abrir o app: Ctrl + Alt + F12 ou o ícone perto do relógio.</value></data>
+  <data name="Summary_Hotkey" xml:space="preserve"><value>Troque sem abrir o app: pelo atalho de teclado (escolha em Configurações) ou pelo ícone perto do relógio.</value></data>
   <data name="Summary_Edit" xml:space="preserve"><value>Ver conexões</value></data>
   <data name="Setup_Title" xml:space="preserve"><value>Missão: prepare seu som</value></data>
   <data name="Setup_Text" xml:space="preserve"><value>3 passos rápidos. No fim, a troca Caixa ⇄ Fone fica aqui, em um toque.</value></data>
@@ -142,6 +142,16 @@
   <data name="Mission_Start" xml:space="preserve"><value>Começar a missão</value></data>
   <data name="Mission_Next" xml:space="preserve"><value>Próximo passo</value></data>
   <data name="Setup_Button" xml:space="preserve"><value>Configurar conexões</value></data>
+  <data name="Settings_Start_Title" xml:space="preserve"><value>Iniciar com o Windows</value></data>
+  <data name="Settings_Start_Effect" xml:space="preserve"><value>Ao ligar o PC, o Lotus Sound abre escondido na bandeja, pronto para trocar. Só para a sua conta, sem administrador.</value></data>
+  <data name="Settings_Start_Failed" xml:space="preserve"><value>O Windows não aceitou a mudança. Nada foi alterado.</value></data>
+  <data name="Settings_Lock_Title" xml:space="preserve"><value>Travar saída padrão</value></data>
+  <data name="Settings_Lock_Effect" xml:space="preserve"><value>Se o Windows trocar a saída sozinho (por exemplo, ao ligar um monitor HDMI), o Lotus Sound volta para a que você escolheu. Funciona enquanto o app estiver aberto ou na bandeja.</value></data>
+  <data name="Settings_Lock_Off" xml:space="preserve"><value>Desligado. Ao ligar, trava na saída que está tocando agora.</value></data>
+  <data name="Settings_Lock_On" xml:space="preserve"><value>Travada em: {0} · voltou sozinho {1} vez(es)</value></data>
+  <data name="Settings_Lock_GaveUp" xml:space="preserve"><value>Parou de insistir em {0}: o Windows trocou 3 vezes em 1 minuto. Desligue e ligue de novo para retomar.</value></data>
+  <data name="Settings_Lock_NoDefault" xml:space="preserve"><value>Não há saída padrão agora para travar.</value></data>
+  <data name="Settings_Hotkey_Pick" xml:space="preserve"><value>Atalho da troca</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Agora como entrada</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>O Lotus Sound descobre sozinho como deixar só a caixa ou só o fone tocando. Leva uns 10 segundos: o som pisca, o Realtek pode aparecer na tela e no fim tudo volta como estava.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Preparar a troca automática</value></data>
@@ -242,7 +252,7 @@
   <data name="Settings_Heading" xml:space="preserve"><value>Configurações</value></data>
   <data name="Settings_Tagline" xml:space="preserve"><value>Bandeja, atalho e o som de confirmação.</value></data>
   <data name="Settings_Tray_Title" xml:space="preserve"><value>Modo bandeja</value></data>
-  <data name="Settings_Tray_Effect" xml:space="preserve"><value>Troque fone e caixa sem abrir o app: pelo ícone perto do relógio ou com Ctrl + Alt + F12, até dentro do jogo.</value></data>
+  <data name="Settings_Tray_Effect" xml:space="preserve"><value>Troque fone e caixa sem abrir o app: pelo ícone perto do relógio ou com o atalho de teclado, até dentro do jogo.</value></data>
   <data name="Settings_Tray_How" xml:space="preserve"><value>Com ele ligado, fechar a janela deixa o Lotus Sound na bandeja. Para fechar de vez, use Sair no menu do ícone.</value></data>
   <data name="Settings_Tray_Runs" xml:space="preserve"><value>O que fica rodando: só o ícone e o atalho, esperando um clique ou a tecla. Nenhum medidor, nenhuma animação e nenhuma varredura enquanto a janela está escondida.</value></data>
   <data name="Settings_Sound_Title" xml:space="preserve"><value>Som de confirmação</value></data>
@@ -253,7 +263,7 @@
   <data name="Settings_Hotkey_Off" xml:space="preserve"><value>funciona com o Modo bandeja ligado</value></data>
   <data name="Settings_On" xml:space="preserve"><value>Ligado</value></data>
   <data name="Settings_Off" xml:space="preserve"><value>Desligado</value></data>
-  <data name="Settings_MoreSoon" xml:space="preserve"><value>Em desenvolvimento: Automação (regras como "quando o jogo abrir, use o fone" e perfis prontos, etapa M9), idioma, trocar o atalho, histórico de alterações e Restaurar tudo (etapa M11).</value></data>
+  <data name="Settings_MoreSoon" xml:space="preserve"><value>Em desenvolvimento: Automação (regras como "quando o jogo abrir, use o fone" e perfis prontos, etapa M9), idioma, histórico de alterações e Restaurar tudo (etapa M11).</value></data>
   <data name="Tray_Status" xml:space="preserve"><value>Saindo em: {0}</value></data>
   <data name="Tray_StatusUnknown" xml:space="preserve"><value>Saída atual: não verificada</value></data>
   <data name="Tray_RealtekTarget" xml:space="preserve"><value>{0} · {1}</value></data>
@@ -261,7 +271,7 @@
   <data name="Tray_Open" xml:space="preserve"><value>Abrir o Lotus Sound</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Sair</value></data>
   <data name="Tray_HiddenTitle" xml:space="preserve"><value>O Lotus Sound continua na bandeja</value></data>
-  <data name="Tray_HiddenBody" xml:space="preserve"><value>Ctrl + Alt + F12 troca a saída. Clique no ícone para abrir; para fechar de vez, use Sair.</value></data>
+  <data name="Tray_HiddenBody" xml:space="preserve"><value>{0} troca a saída. Clique no ícone para abrir; para fechar de vez, use Sair.</value></data>
   <data name="Tray_SwitchFailedTitle" xml:space="preserve"><value>Troca não confirmada</value></data>
   <data name="QuickSwitch_NoTargets" xml:space="preserve"><value>Precisa de pelo menos duas saídas, ou de ensinar caixa e fone em Conexões.</value></data>
   <data name="QuickSwitch_Unavailable" xml:space="preserve"><value>Este Windows não deixa o Lotus Sound trocar o dispositivo padrão. Nada foi mudado.</value></data>

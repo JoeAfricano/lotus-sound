@@ -38,6 +38,9 @@ public sealed class QuickSwitchService(IAudioEndpointReader audio, IDefaultOutpu
     public const string Kind = "default-output";
     public bool PlaySound { get; set; } = true;
 
+    /// <summary>After a switch the user asked for ended on the target (done or already there).</summary>
+    public event EventHandler<SwitchTarget>? Switched;
+
     public async Task<IReadOnlyList<SwitchTarget>> TargetsAsync(CancellationToken cancellation)
     {
         var snapshot = await ReadAsync(cancellation);
@@ -83,6 +86,13 @@ public sealed class QuickSwitchService(IAudioEndpointReader audio, IDefaultOutpu
     }
 
     public async Task<QuickSwitchResult> SwitchAsync(SwitchTarget target, CancellationToken cancellation)
+    {
+        var result = await SwitchCoreAsync(target, cancellation);
+        if (result.Status is QuickSwitchStatus.Done or QuickSwitchStatus.AlreadyThere) Switched?.Invoke(this, target);
+        return result;
+    }
+
+    private async Task<QuickSwitchResult> SwitchCoreAsync(SwitchTarget target, CancellationToken cancellation)
     {
         var before = await ReadAsync(cancellation);
         var previous = before.Default?.Id;

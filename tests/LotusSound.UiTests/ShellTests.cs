@@ -144,6 +144,15 @@ public class TrayTests
         nav.Patterns.SelectionItem.Pattern.Select();
         var toggle = ShellTestsAccess.Find(window, "TrayToggle").AsToggleButton();
         Assert.Equal(FlaUI.Core.Definitions.ToggleState.On, toggle.ToggleState); // on by default (owner, 19/12/2026): closing keeps it in the tray
+        // The installed Lotus Sound may own Ctrl+Alt+F12 on this PC: pick another shortcut, it is registered again at once.
+        ShellTestsAccess.Find(window, "HotkeyPick").AsComboBox().Select("Ctrl + Alt + F9");
+        // Start with Windows (in memory for the dev instance) and the output lock (fake audio, no real device is touched).
+        ShellTestsAccess.Find(window, "StartToggle").AsToggleButton().Toggle();
+        ShellTestsAccess.Find(window, "LockToggle").AsToggleButton().Toggle();
+        var lockState = ShellTestsAccess.Find(window, "LockState");
+        for (var i = 0; i < 20 && !lockState.Name.StartsWith("Travada em", StringComparison.Ordinal); i++) Thread.Sleep(150);
+        Assert.StartsWith("Travada em: Alto-falantes", lockState.Name);
+        Assert.Equal(FlaUI.Core.Definitions.ToggleState.On, ShellTestsAccess.Find(window, "StartToggle").AsToggleButton().ToggleState);
         var hotkey = ShellTestsAccess.Find(window, "HotkeyState");
         for (var i = 0; i < 20 && hotkey.Name != "pronto para usar"; i++) Thread.Sleep(150);
         Thread.Sleep(450);

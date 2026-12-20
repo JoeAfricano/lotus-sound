@@ -30,9 +30,8 @@
             </Border>
             <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
               <TextBlock Text="{x:Bind ViewModel.HotkeyLabel}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center"/>
-              <Border CornerRadius="8" Padding="8,3" Background="#FF1D1A1E" BorderBrush="#FF3A3036" BorderThickness="1">
-                <TextBlock Text="Ctrl + Alt + F12" FontSize="12" FontFamily="Consolas" Foreground="{StaticResource TextBrush}"/>
-              </Border>
+              <ComboBox ItemsSource="{x:Bind ViewModel.HotkeyOptions}" SelectedIndex="{x:Bind ViewModel.HotkeyIndex, Mode=TwoWay}" MinWidth="180"
+                        AutomationProperties.AutomationId="HotkeyPick" AutomationProperties.Name="{x:Bind ViewModel.HotkeyPick}"/>
               <Ellipse Width="8" Height="8" Fill="{x:Bind app:StateBrush.For(ViewModel.HotkeyState), Mode=OneWay}" VerticalAlignment="Center"/>
               <TextBlock Text="{x:Bind ViewModel.HotkeyText, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center"
                          AutomationProperties.AutomationId="HotkeyState"/>
@@ -55,6 +54,41 @@
           </StackPanel>
           <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.SoundEnabled, Mode=TwoWay}" OnContent="{x:Bind ViewModel.OnLabel}" OffContent="{x:Bind ViewModel.OffLabel}"
                         VerticalAlignment="Center" AutomationProperties.AutomationId="SoundToggle" AutomationProperties.Name="{x:Bind ViewModel.SoundTitle}"/>
+        </Grid>
+      </Border>
+
+      <!-- Iniciar com o Windows: off by default; only this user's Run entry, read back after each change. -->
+      <Border Style="{StaticResource GlassCardStyle}" app:Motion.Lift="True">
+        <Grid ColumnSpacing="28">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <FontIcon Glyph="&#xE7E8;" FontSize="16" Foreground="{StaticResource PinkBrush}"/>
+              <TextBlock Text="{x:Bind ViewModel.StartTitle}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+            </StackPanel>
+            <TextBlock Text="{x:Bind ViewModel.StartEffect}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+            <TextBlock Text="{x:Bind ViewModel.StartText, Mode=OneWay}" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords"/>
+          </StackPanel>
+          <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.StartEnabled, Mode=TwoWay}" OnContent="{x:Bind ViewModel.OnLabel}" OffContent="{x:Bind ViewModel.OffLabel}"
+                        VerticalAlignment="Center" AutomationProperties.AutomationId="StartToggle" AutomationProperties.Name="{x:Bind ViewModel.StartTitle}"/>
+        </Grid>
+      </Border>
+
+      <!-- Travar saída padrão: off by default; event driven, never fights for an unplugged device. -->
+      <Border Style="{StaticResource GlassCardStyle}" app:Motion.Lift="True">
+        <Grid ColumnSpacing="28">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <FontIcon Glyph="&#xE72E;" FontSize="16" Foreground="{StaticResource PinkBrush}"/>
+              <TextBlock Text="{x:Bind ViewModel.LockTitle}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+            </StackPanel>
+            <TextBlock Text="{x:Bind ViewModel.LockEffect}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+            <TextBlock Text="{x:Bind ViewModel.LockText, Mode=OneWay}" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords"
+                       AutomationProperties.AutomationId="LockState"/>
+          </StackPanel>
+          <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.LockEnabled, Mode=TwoWay}" OnContent="{x:Bind ViewModel.OnLabel}" OffContent="{x:Bind ViewModel.OffLabel}"
+                        VerticalAlignment="Center" AutomationProperties.AutomationId="LockToggle" AutomationProperties.Name="{x:Bind ViewModel.LockTitle}"/>
         </Grid>
       </Border>
 

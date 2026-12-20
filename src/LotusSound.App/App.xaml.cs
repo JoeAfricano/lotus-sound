@@ -92,6 +92,14 @@ public partial class App : Application
         collection.AddSingleton<LotusSound.Core.QuickSwitch.IConfirmationSound, ConfirmationBeep>();
         collection.AddSingleton(sp => new LotusSound.Core.QuickSwitch.QuickSwitchService(sp.GetRequiredService<IAudioEndpointReader>(), sp.GetRequiredService<LotusSound.Core.QuickSwitch.IDefaultOutputSetter>(),
             sp.GetRequiredService<LotusSound.Core.Realtek.RetaskService>(), sp.GetRequiredService<LotusSound.Core.QuickSwitch.IConfirmationSound>(), sp.GetRequiredService<OperationJournal>(), TimeProvider.System));
+        var fakeAudio = Environment.GetEnvironmentVariable(FileAudioReader.Variable) is { Length: > 0 } && dev;
+        // The lock listens on its own change source, so leaving Início (which stops the shared one) never stops the lock.
+        collection.AddSingleton(sp => new LotusSound.Core.QuickSwitch.OutputLockService(sp.GetRequiredService<IAudioEndpointReader>(),
+            fakeAudio ? sp.GetRequiredService<IAudioChangeSource>() : new CoreAudioChangeSource(), sp.GetRequiredService<LotusSound.Core.QuickSwitch.IDefaultOutputSetter>(),
+            sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<OperationJournal>(), TimeProvider.System, sp.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>()));
+        // Development instance: start-with-Windows stays in memory, the real Run key is never touched.
+        collection.AddSingleton<IStartupRegistration>(dev ? new LotusSound.Infrastructure.Startup.MemoryStartup()
+            : new LotusSound.Infrastructure.Startup.RunKeyStartup(Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "LotusSound.App.exe")));
         collection.AddSingleton<SettingsViewModel>();
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
@@ -99,14 +107,19 @@ public partial class App : Application
         try
         {
             var main = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>(),
-                services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>());
+                services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>(),
+                services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>());
             window = main;
             var queue = DispatcherQueue.GetForCurrentThread();
             // Waits on a kernel event (no polling) for "show yourself" from a second launch.
             var wait = ThreadPool.RegisterWaitForSingleObject(show!, (_, _) => queue.TryEnqueue(main.ShowFromTray), null, Timeout.Infinite, false);
             window.Closed += (_, _) => { wait.Unregister(null); Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
-            window.Activate();
-            Foreground.Bring(WinRT.Interop.WindowNative.GetWindowHandle(window)); // open in front, never behind other windows
+            if (cmd.Contains("--tray") && main.StartInTray()) Log.Information("Started hidden in the tray (start with Windows)");
+            else
+            {
+                window.Activate();
+                Foreground.Bring(WinRT.Interop.WindowNative.GetWindowHandle(window)); // open in front, never behind other windows
+            }
         }
         catch (Exception ex)
         {
