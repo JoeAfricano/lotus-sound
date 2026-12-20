@@ -152,6 +152,26 @@
   <data name="Settings_Lock_GaveUp" xml:space="preserve"><value>Stopped insisting on {0}: Windows changed it 3 times in 1 minute. Turn it off and on to resume.</value></data>
   <data name="Settings_Lock_NoDefault" xml:space="preserve"><value>There is no default output to lock right now.</value></data>
   <data name="Settings_Hotkey_Pick" xml:space="preserve"><value>Switch shortcut</value></data>
+  <data name="Mixer_Heading" xml:space="preserve"><value>Sound</value></data>
+  <data name="Mixer_Tagline" xml:space="preserve"><value>Each program's volume, in groups.</value></data>
+  <data name="Mixer_Group_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="Mixer_Group_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Mixer_Group_Media" xml:space="preserve"><value>Media</value></data>
+  <data name="Mixer_Group_System" xml:space="preserve"><value>System</value></data>
+  <data name="Mixer_Group_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Mixer_SystemSounds" xml:space="preserve"><value>System sounds</value></data>
+  <data name="Mixer_ChatMix_Title" xml:space="preserve"><value>ChatMix</value></data>
+  <data name="Mixer_ChatMix_Help" xml:space="preserve"><value>Pull towards the game or the chat. It works per program: it cannot split sounds inside one program. In the centre, everyone goes back to the volume they had.</value></data>
+  <data name="Mixer_ChatMix_Game" xml:space="preserve"><value>Game only</value></data>
+  <data name="Mixer_ChatMix_Chat" xml:space="preserve"><value>Chat only</value></data>
+  <data name="Mixer_ChatMix_Center" xml:space="preserve"><value>Centre: original volumes</value></data>
+  <data name="Mixer_ChatMix_ToGame" xml:space="preserve"><value>{0}% towards the game</value></data>
+  <data name="Mixer_ChatMix_ToChat" xml:space="preserve"><value>{0}% towards the chat</value></data>
+  <data name="Mixer_ChatMix_Reset" xml:space="preserve"><value>Back to the centre</value></data>
+  <data name="Mixer_Empty" xml:space="preserve"><value>No program is playing sound on this output right now. Open a game, music or Discord and it shows up here.</value></data>
+  <data name="Mixer_Move" xml:space="preserve"><value>Group</value></data>
+  <data name="Mixer_ReadFailed" xml:space="preserve"><value>The programs could not be read right now (not verified). Trying again.</value></data>
+  <data name="Mixer_SetFailed" xml:space="preserve"><value>Windows did not confirm the volume change.</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Input right now</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>Lotus Sound works out by itself how to play only on the speakers or only on the headphones. It takes about 10 seconds: the sound blinks, Realtek may show up on screen and everything ends as it was.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Set up the automatic switch</value></data>

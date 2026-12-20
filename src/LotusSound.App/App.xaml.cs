@@ -100,6 +100,8 @@ public partial class App : Application
         // Development instance: start-with-Windows stays in memory, the real Run key is never touched.
         collection.AddSingleton<IStartupRegistration>(dev ? new LotusSound.Infrastructure.Startup.MemoryStartup()
             : new LotusSound.Infrastructure.Startup.RunKeyStartup(Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "LotusSound.App.exe")));
+        collection.AddSingleton<LotusSound.Core.Mixer.IAudioSessionBackend>(fakeAudio ? new LotusSound.Infrastructure.Audio.FakeAudioSessions() : new LotusSound.Infrastructure.Audio.CoreAudioSessions());
+        collection.AddSingleton<MixerViewModel>();
         collection.AddSingleton<SettingsViewModel>();
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
@@ -108,7 +110,7 @@ public partial class App : Application
         {
             var main = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>(),
                 services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>(),
-                services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>());
+                services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>(), services.GetRequiredService<MixerViewModel>());
             window = main;
             var queue = DispatcherQueue.GetForCurrentThread();
             // Waits on a kernel event (no polling) for "show yourself" from a second launch.

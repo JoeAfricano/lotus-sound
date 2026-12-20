@@ -18,10 +18,11 @@ public sealed partial class MainWindow : Window
     private readonly SettingsViewModel settings;
     private readonly LotusSound.Core.QuickSwitch.QuickSwitchService quick;
     private readonly LotusSound.Core.QuickSwitch.OutputLockService outputLock;
+    private readonly MixerViewModel mixer;
     private int currentIndex = -1;
 
     public MainWindow(ShellViewModel viewModel, HomeViewModel home, DriversViewModel drivers, ConnectionsViewModel connections, RetaskViewModel retask,
-        SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick, LotusSound.Core.QuickSwitch.OutputLockService outputLock)
+        SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick, LotusSound.Core.QuickSwitch.OutputLockService outputLock, MixerViewModel mixer)
     {
         ViewModel = viewModel;
         this.home = home;
@@ -31,6 +32,7 @@ public sealed partial class MainWindow : Window
         this.settings = settings;
         this.quick = quick;
         this.outputLock = outputLock;
+        this.mixer = mixer;
         InitializeComponent();
         Title = viewModel.AppName;
         ExtendsContentIntoTitleBar = true;
@@ -62,6 +64,7 @@ public sealed partial class MainWindow : Window
             {
                 Sections.Home => new HomeView(home, retask, connections, () => SwitchAsync(null), () => Nav.SelectedItem = Nav.MenuItems[1]),
                 Sections.Connections => new HomeView(home, retask, new ConnectionsView(connections, retask, embedded: true)),
+                Sections.Sound => new MixerView(mixer),
                 Sections.Help => new DriversView(drivers),
                 Sections.Settings => new SettingsView(settings),
                 _ => new SectionView(section, ViewModel),

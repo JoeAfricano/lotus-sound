@@ -88,6 +88,15 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Prova: 76 de 76 unitários; 4 de 4 de tela (prints em `artifacts\ui-tests\2026-12-20_092655`).
 - Não verificado: abrir pelo Windows com `--tray` e o travamento com um HDMI de verdade.
 
+## Estado em 20/12/2026 — M6 Mixer
+
+- Aba **Som** = Mixer: programas da saída atual (APIs documentadas de sessão: `IAudioSessionManager2`, `ISimpleAudioVolume`, `IAudioMeterInformation`, em `Interop/SessionInterop.cs`) em grupos Jogo/Chat/Mídia/Sistema/Outros (`SessionGrouper`: escolha do usuário > sons do sistema > pastas de jogos Steam/Epic/GOG/Riot/Xbox > listas de chat e mídia). Mudar de grupo fica salvo (`mixer.group.<programa>`).
+- Volume e mudo por programa e por grupo, cada mudança lida de volta; falha vira aviso na tela. Lista a cada 2 s e medidores a cada 100 ms **só com a aba aberta**.
+- ChatMix −100 (só jogo) a +100 (só chat), curva quadrática, originais salvos por programa (`mixer.chatmix.originals`); no centro todos voltam ao volume que tinham. Mídia/Sistema/Outros nunca mudam.
+- Roteamento por programa (API não documentada) **não feito**: fica para depois, como Experimental.
+- Lição: o GUID certo do `ISimpleAudioVolume` termina em `6DA47EF883D8`; um GUID errado dá `E_NOINTERFACE` (0x80004002) e o gerador COM transforma em `InvalidCastException`.
+- Prova: 86 de 86 unitários; 5 de 5 de tela (prints em `artifacts\ui-tests\2026-12-20_093638`); leitura real do PC (Steam e sons do sistema) no teste de hardware.
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).

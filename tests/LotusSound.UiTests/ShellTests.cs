@@ -105,6 +105,19 @@ public class ShellTests
         Capture.Element(window).ToFile(Path.Combine(Shots(), "02c-home-summary.png"));
     });
 
+    [UiFact]
+    public void Mixer_groups_the_programs_and_ChatMix_moves() => RunApp(window =>
+    {
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_sound")), "nav").Patterns.SelectionItem.Pattern.Select();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("App_cs2")), "game slider");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("App_Discord")), "chat slider");
+        var mix = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ChatMix")), "chatmix");
+        mix.Patterns.RangeValue.Pattern.SetValue(-50);
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ChatMixText")) is { Name: "50% para o jogo" } e ? e : null, "chatmix text");
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "06-mixer.png"));
+    });
+
     private static void Choose(Window window, string slotId, string role)
     {
         var combo = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId(slotId)), slotId).AsComboBox();

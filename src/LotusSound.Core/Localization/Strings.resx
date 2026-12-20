@@ -152,6 +152,26 @@
   <data name="Settings_Lock_GaveUp" xml:space="preserve"><value>Parou de insistir em {0}: o Windows trocou 3 vezes em 1 minuto. Desligue e ligue de novo para retomar.</value></data>
   <data name="Settings_Lock_NoDefault" xml:space="preserve"><value>Não há saída padrão agora para travar.</value></data>
   <data name="Settings_Hotkey_Pick" xml:space="preserve"><value>Atalho da troca</value></data>
+  <data name="Mixer_Heading" xml:space="preserve"><value>Som</value></data>
+  <data name="Mixer_Tagline" xml:space="preserve"><value>O volume de cada programa, separado em grupos.</value></data>
+  <data name="Mixer_Group_Game" xml:space="preserve"><value>Jogo</value></data>
+  <data name="Mixer_Group_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Mixer_Group_Media" xml:space="preserve"><value>Mídia</value></data>
+  <data name="Mixer_Group_System" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Mixer_Group_Other" xml:space="preserve"><value>Outros</value></data>
+  <data name="Mixer_SystemSounds" xml:space="preserve"><value>Sons do sistema</value></data>
+  <data name="Mixer_ChatMix_Title" xml:space="preserve"><value>ChatMix</value></data>
+  <data name="Mixer_ChatMix_Help" xml:space="preserve"><value>Puxe para o lado do jogo ou do chat. Funciona por programa: não separa sons dentro de um mesmo programa. No centro, todos voltam ao volume que tinham.</value></data>
+  <data name="Mixer_ChatMix_Game" xml:space="preserve"><value>Só jogo</value></data>
+  <data name="Mixer_ChatMix_Chat" xml:space="preserve"><value>Só chat</value></data>
+  <data name="Mixer_ChatMix_Center" xml:space="preserve"><value>No centro: volumes originais</value></data>
+  <data name="Mixer_ChatMix_ToGame" xml:space="preserve"><value>{0}% para o jogo</value></data>
+  <data name="Mixer_ChatMix_ToChat" xml:space="preserve"><value>{0}% para o chat</value></data>
+  <data name="Mixer_ChatMix_Reset" xml:space="preserve"><value>Voltar ao centro</value></data>
+  <data name="Mixer_Empty" xml:space="preserve"><value>Nenhum programa tocando som nesta saída agora. Abra um jogo, uma música ou o Discord e ele aparece aqui.</value></data>
+  <data name="Mixer_Move" xml:space="preserve"><value>Grupo</value></data>
+  <data name="Mixer_ReadFailed" xml:space="preserve"><value>Não foi possível ler os programas agora (não verificado). Tentando de novo.</value></data>
+  <data name="Mixer_SetFailed" xml:space="preserve"><value>O Windows não confirmou a mudança de volume.</value></data>
   <data name="Plug_InputNow" xml:space="preserve"><value>Agora como entrada</value></data>
   <data name="Retask_AutoIntro" xml:space="preserve"><value>O Lotus Sound descobre sozinho como deixar só a caixa ou só o fone tocando. Leva uns 10 segundos: o som pisca, o Realtek pode aparecer na tela e no fim tudo volta como estava.</value></data>
   <data name="Retask_Auto" xml:space="preserve"><value>Preparar a troca automática</value></data>
