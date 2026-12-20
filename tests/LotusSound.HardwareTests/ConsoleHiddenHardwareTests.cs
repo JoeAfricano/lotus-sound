@@ -10,6 +10,7 @@ namespace LotusSound.HardwareTests;
 /// options that are already selected. A watcher samples the console window every 5 ms and counts the samples where it
 /// could be seen (not transparent) or had the focus at the end.
 /// </summary>
+[Collection("RealtekConsole")] // never two tests driving the console at once
 public class ConsoleHiddenHardwareTests(ITestOutputHelper output)
 {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern nint FindWindow(string? c, string? t);
@@ -54,4 +55,37 @@ public class ConsoleHiddenHardwareTests(ITestOutputHelper output)
         Assert.Equal(ConsoleProblem.None, applied);
         Assert.False(console.IsOpen);
     }
+}
+
+/// <summary>Samples the Realtek console window every 5 ms: how often it could be seen (not transparent).</summary>
+internal sealed class VisibilityWatch
+{
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern nint FindWindow(string? c, string? t);
+    [DllImport("user32.dll")] private static extern int GetWindowLong(nint h, int i);
+    [DllImport("user32.dll")] private static extern bool GetLayeredWindowAttributes(nint h, out uint key, out byte alpha, out uint flags);
+    [DllImport("user32.dll")] private static extern bool IsWindowVisible(nint h);
+    private readonly CancellationTokenSource stop = new();
+    private int samples, seen;
+    private Task? loop;
+
+    public static VisibilityWatch Start()
+    {
+        var w = new VisibilityWatch();
+        w.loop = Task.Run(() =>
+        {
+            while (!w.stop.IsCancellationRequested)
+            {
+                var h = FindWindow("ApplicationFrameWindow", "Realtek Audio Console");
+                if (h != 0 && IsWindowVisible(h))
+                {
+                    w.samples++;
+                    if ((GetWindowLong(h, -20) & 0x80000) == 0 || !GetLayeredWindowAttributes(h, out _, out var a, out _) || a != 0) w.seen++;
+                }
+                Thread.Sleep(5);
+            }
+        });
+        return w;
+    }
+
+    public async Task<string> StopAsync() { stop.Cancel(); await loop!; return $"console samples {samples}, visible samples {seen}"; }
 }

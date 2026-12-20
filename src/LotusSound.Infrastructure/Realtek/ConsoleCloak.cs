@@ -40,6 +40,19 @@ internal sealed class ConsoleCloak : IDisposable
 
     public static nint Foreground() => GetForegroundWindow();
 
+    /// <summary>A console left hidden by an earlier run (transparent and click-through): it is ours to close, the user cannot see it.</summary>
+    public static bool IsLeftover(nint window) => window != 0 && (GetWindowLong(window, ExStyle) & (Layered | Transparent)) == (Layered | Transparent);
+
+    /// <summary>Asks the window to close (WM_CLOSE) and waits until it is gone. Works on a hidden console, which UI Automation may not list.</summary>
+    public static bool CloseWindow(nint window, TimeSpan timeout)
+    {
+        if (window == 0) return true;
+        PostMessage(window, 0x0010, 0, 0);
+        var until = DateTime.UtcNow + timeout;
+        while (IsWindow(window) && DateTime.UtcNow < until) Thread.Sleep(50);
+        return !IsWindow(window);
+    }
+
     /// <summary>The console takes the focus when it opens; the program the user was in (a game, for example) gets it back.</summary>
     public void RestoreFocus() => GiveFocusBack(window, previousFocus);
 
@@ -66,6 +79,8 @@ internal sealed class ConsoleCloak : IDisposable
     [DllImport("user32.dll")] private static extern bool SetLayeredWindowAttributes(nint hwnd, uint key, byte alpha, uint flags);
     [DllImport("user32.dll")] private static extern nint GetForegroundWindow();
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(nint hwnd);
+    [DllImport("user32.dll")] private static extern bool PostMessage(nint hwnd, uint msg, nint w, nint l);
+    [DllImport("user32.dll")] private static extern bool IsWindow(nint hwnd);
 
     [ComImport, Guid("56FDF342-FD6D-11d0-958A-006097C9A090"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     private interface ITaskbarList

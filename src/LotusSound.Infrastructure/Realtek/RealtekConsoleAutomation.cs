@@ -43,15 +43,31 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
 
     public bool IsOpen
     {
-        get { try { using var automation = new UIA3Automation(); return FindWindow(automation) is not null; } catch (Exception) { return false; } }
+        get
+        {
+            if (ConsoleCloak.Find(WindowTitle) != 0) return true;
+            try { using var automation = new UIA3Automation(); return FindWindow(automation) is not null; } catch (Exception) { return false; }
+        }
     }
 
+    /// <summary>Closes by window message first: a hidden console is not always listed by UI Automation, and must not be left behind.</summary>
     public void Close()
     {
+        var handle = ConsoleCloak.Find(WindowTitle);
+        if (handle != 0 && ConsoleCloak.CloseWindow(handle, TimeSpan.FromSeconds(3))) { hidden = null; lastClosed = DateTime.UtcNow; return; }
         try { using var automation = new UIA3Automation(); FindWindow(automation)?.Patterns.Window.PatternOrDefault?.Close(); }
         catch (Exception ex) { Log.Warning(ex, "Closing the Realtek console failed"); }
+        if (ConsoleCloak.Find(WindowTitle) != 0) Log.Warning("Realtek console still open after Close");
         hidden = null; // the window is gone; nothing to put back
     }
+
+    private void CloseLeftover()
+    {
+        var handle = ConsoleCloak.Find(WindowTitle);
+        if (hidden is null && ConsoleCloak.IsLeftover(handle)) { Log.Warning("Closing a Realtek console left hidden"); ConsoleCloak.CloseWindow(handle, TimeSpan.FromSeconds(3)); }
+    }
+
+    private static DateTime lastClosed = DateTime.MinValue;
 
     // The console opened by Lotus Sound for reading stays hidden until Close().
     private ConsoleCloak? hidden;
@@ -59,6 +75,9 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
     /// <summary>Opens the console already hidden: polls for its window every 15 ms and makes it invisible before it can be seen.</summary>
     private async Task<(AutomationElement? Window, ConsoleCloak? Cloak)> LaunchHiddenAsync(UIA3Automation automation, CancellationToken cancellation)
     {
+        // Opened again right after closing, the console comes back without its pages: give it a moment to finish closing.
+        var wait = lastClosed + TimeSpan.FromSeconds(2.5) - DateTime.UtcNow;
+        if (wait > TimeSpan.Zero) await Task.Delay(wait, cancellation);
         var focus = ConsoleCloak.Foreground();
         if (!TryOpen()) return (null, null);
         var until = DateTime.UtcNow + OpenTimeout;
@@ -106,6 +125,7 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
 
     private async Task<AutomationElement?> OpenAsync(UIA3Automation automation, CancellationToken cancellation)
     {
+        CloseLeftover();
         var window = FindWindow(automation);
         if (window is not null) { await RestoreAsync(window, cancellation); return window; }
         (window, hidden) = await LaunchHiddenAsync(automation, cancellation);
@@ -114,6 +134,7 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
 
     public Task<ConsoleProblem> ApplyAsync(string pageId, IReadOnlyList<ConsoleChoice> choices, CancellationToken cancellation) => Task.Run(async () =>
     {
+        CloseLeftover();
         using var automation = new UIA3Automation();
         var window = FindWindow(automation);
         var opened = false;
@@ -159,7 +180,7 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
         finally
         {
             cloak?.RestoreFocus();
-            if (opened) try { window.Patterns.Window.PatternOrDefault?.Close(); } catch (Exception) { /* closing is a courtesy */ }
+            if (opened) Close();
             else if (restored) try { window.Patterns.Window.PatternOrDefault?.SetWindowVisualState(WindowVisualState.Minimized); } catch (Exception) { /* as the user had it */ }
             if (!opened) cloak?.Dispose(); // a closed window needs nothing back; a minimized one gets its own style again
         }
@@ -204,8 +225,13 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
         catch (Exception ex) when (ex is not OperationCanceledException) { Log.Warning(ex, "Restoring the Realtek console failed"); return false; }
     }
 
-    private static AutomationElement? FindWindow(UIA3Automation automation) =>
-        automation.GetDesktop().FindFirstChild(cf => cf.ByName(WindowTitle).And(cf.ByControlType(ControlType.Window)));
+    private static AutomationElement? FindWindow(UIA3Automation automation)
+    {
+        var found = automation.GetDesktop().FindFirstChild(cf => cf.ByName(WindowTitle).And(cf.ByControlType(ControlType.Window)));
+        if (found is not null) return found;
+        var handle = ConsoleCloak.Find(WindowTitle); // hidden by us: not always among the desktop's children
+        return handle != 0 ? automation.FromHandle(handle) : null;
+    }
 
     /// <summary>The navigation item that is selected now (its AutomationId, e.g. "item1" for the device settings page).</summary>
     private static string? SelectedPage(AutomationElement window) =>

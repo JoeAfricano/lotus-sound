@@ -139,6 +139,9 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 
 - `ConsoleCloak`: ao abrir o Realtek Audio Console para a troca, a janela vira transparente (camada com alfa 0, cliques passam), sai da barra de tarefas e o foco volta para o programa anterior (ex.: o jogo). Não minimiza (minimizado o console não mostra as listas). Achado por `FindWindow` a cada 15 ms.
 - Provado no PC real (`ConsoleHiddenHardwareTests`, nada muda): leitura e "aplicar o que já está escolhido" com o console escondido; 2 de 230 amostras de 5 ms viram a janela antes de esconder (~10 ms no começo), foco voltou, console fechado no fim.
+- Troca real (José autorizou, 20/12): aprendeu em 9,9 s, caixa e fone trocados e conferidos (2,8 s cada), terminou como estava (fone); 3 de 793 amostras viram a janela (alguns ms em cada abertura).
+- Console escondido some da lista do UI Automation: fechar e achar pela janela (`FindWindow` + `WM_CLOSE`); console esquecido escondido por uma execução anterior é fechado antes de abrir de novo.
+- Lição: testes que mexem no console ficam na coleção `RealtekConsole` (o xUnit rodava duas classes ao mesmo tempo e uma atrapalhava a outra).
 
 ## Instalado no PC (19/12/2026)
 

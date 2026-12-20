@@ -13,6 +13,7 @@ public sealed class RetaskFactAttribute : FactAttribute
     public RetaskFactAttribute() { if (Environment.GetEnvironmentVariable("HARDWARE_RETASK") != "1") Skip = "Changes the real jacks: only with HARDWARE_RETASK=1."; }
 }
 
+[Collection("RealtekConsole")]
 public class AutoLearnHardwareTests(ITestOutputHelper output)
 {
     private sealed class Store : ILearnedRetaskStore
@@ -94,6 +95,7 @@ public class AutoLearnHardwareTests(ITestOutputHelper output)
         var service = new RetaskService(new RealtekRegistryReader(), console, store, new CoreAudioReader(),
             new OperationJournal(new Ops(), TimeProvider.System), TimeProvider.System);
 
+        var watch = VisibilityWatch.Start();
         var started = DateTime.Now;
         var learned = await service.AutoLearnAsync("#0000FF", "#00FF00", CancellationToken.None);
         output.WriteLine($"auto-learn: saved={learned.Saved} problem={learned.ProblemKey} in {(DateTime.Now - started).TotalSeconds:0.0} s");
@@ -104,7 +106,9 @@ public class AutoLearnHardwareTests(ITestOutputHelper output)
         var first = await service.CurrentAsync(CancellationToken.None);
         output.WriteLine($"now: {first}");
 
-        foreach (var target in new[] { OutputTarget.Speakers, OutputTarget.Headphones })
+        var targets = new List<OutputTarget> { OutputTarget.Speakers, OutputTarget.Headphones };
+        if (first is OutputTarget.Speakers) targets.Add(OutputTarget.Speakers); // ends as it was
+        foreach (var target in targets)
         {
             await Task.Delay(SwitchRateLimit.Interval + TimeSpan.FromMilliseconds(200));
             started = DateTime.Now;
@@ -112,5 +116,6 @@ public class AutoLearnHardwareTests(ITestOutputHelper output)
             output.WriteLine($"switch {target}: {r.Status} {r.Check.State} now={r.Now} in {(DateTime.Now - started).TotalSeconds:0.0} s");
             Assert.Contains(r.Status, new[] { SwitchStatus.Done, SwitchStatus.AlreadyThere });
         }
+        output.WriteLine(await watch.StopAsync());
     }
 }
