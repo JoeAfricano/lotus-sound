@@ -393,6 +393,67 @@
   <data name="Health_Action_enhancements_enhancements-off" xml:space="preserve"><value>Configurações do Windows &gt; Som &gt; sua saída &gt; Aprimoramentos de áudio: ligar.</value></data>
   <data name="Health_Action_rates_rates-differ" xml:space="preserve"><value>Se ouvir estalos, iguale as taxas em Propriedades da saída &gt; Avançado.</value></data>
   <data name="Health_Action_spatial_no-supported-api" xml:space="preserve"><value>Confira em Configurações do Windows &gt; Som &gt; sua saída &gt; Áudio espacial.</value></data>
+  <data name="Maint_Lang_Title" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Maint_Lang_Effect" xml:space="preserve"><value>Muda os textos do Lotus Sound. Vale na próxima vez que ele abrir.</value></data>
+  <data name="Maint_Lang_Auto" xml:space="preserve"><value>Automático (idioma do Windows)</value></data>
+  <data name="Maint_Lang_Next" xml:space="preserve"><value>Salvo. Feche e abra o Lotus Sound para ver no novo idioma.</value></data>
+  <data name="Maint_Lang_Failed" xml:space="preserve"><value>Não foi possível salvar o idioma.</value></data>
+  <data name="Maint_Hist_Title" xml:space="preserve"><value>Histórico de alterações</value></data>
+  <data name="Maint_Hist_Effect" xml:space="preserve"><value>Tudo o que o Lotus Sound mudou no Windows, do mais novo para o mais antigo, com o resultado da conferência.</value></data>
+  <data name="Maint_Hist_Empty" xml:space="preserve"><value>Nada foi mudado ainda.</value></data>
+  <data name="Maint_Hist_Show" xml:space="preserve"><value>Mostrar histórico</value></data>
+  <data name="Maint_Hist_Reverted" xml:space="preserve"><value>DESFEITO</value></data>
+  <data name="Maint_Hist_Applied" xml:space="preserve"><value>SEM CONFERÊNCIA</value></data>
+  <data name="Maint_Hist_Pending" xml:space="preserve"><value>INTERROMPIDO</value></data>
+  <data name="Maint_Mod_quick-switch" xml:space="preserve"><value>Troca de saída</value></data>
+  <data name="Maint_Mod_output-lock" xml:space="preserve"><value>Travar saída</value></data>
+  <data name="Maint_Mod_connections" xml:space="preserve"><value>Conectores</value></data>
+  <data name="Maint_Mod_equalizer" xml:space="preserve"><value>Equalizador</value></data>
+  <data name="Maint_Mod_restore-all" xml:space="preserve"><value>Restaurar tudo</value></data>
+  <data name="Maint_Mod_automation" xml:space="preserve"><value>Automação</value></data>
+  <data name="Maint_Mod_mixer" xml:space="preserve"><value>Mixer</value></data>
+  <data name="Maint_Kind_default-output" xml:space="preserve"><value>saída padrão</value></data>
+  <data name="Maint_Kind_realtek-console-retask" xml:space="preserve"><value>caixa ⇄ fone</value></data>
+  <data name="Maint_Kind_realtek-console-autolearn" xml:space="preserve"><value>troca aprendida</value></data>
+  <data name="Maint_Kind_apply-preset" xml:space="preserve"><value>preset aplicado</value></data>
+  <data name="Maint_Kind_remove" xml:space="preserve"><value>Lotus Sound tirado do APO</value></data>
+  <data name="Maint_Kind_restore" xml:space="preserve"><value>tudo restaurado</value></data>
+  <data name="Maint_Restore_Title" xml:space="preserve"><value>Restaurar tudo</value></data>
+  <data name="Maint_Restore_Effect" xml:space="preserve"><value>Desliga tudo o que o Lotus Sound muda no Windows. Caixa, fone e saída padrão ficam como estão.</value></data>
+  <data name="Maint_Restore_Button" xml:space="preserve"><value>Restaurar tudo…</value></data>
+  <data name="Maint_Restore_Confirm" xml:space="preserve"><value>Restaurar tudo?</value></data>
+  <data name="Maint_Restore_ConfirmIntro" xml:space="preserve"><value>O Lotus Sound vai fazer isto e conferir cada item:</value></data>
+  <data name="Maint_Restore_ConfirmAdmin" xml:space="preserve"><value>Se o Equalizer APO estiver numa pasta protegida, o Windows pode pedir permissão de administrador uma vez.</value></data>
+  <data name="Maint_Restore_Go" xml:space="preserve"><value>Restaurar</value></data>
+  <data name="Maint_Restore_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Maint_Restore_lock" xml:space="preserve"><value>Desligar "Travar saída padrão"</value></data>
+  <data name="Maint_Restore_startup" xml:space="preserve"><value>Desligar "Iniciar com o Windows"</value></data>
+  <data name="Maint_Restore_automation" xml:space="preserve"><value>Desligar a Automação</value></data>
+  <data name="Maint_Restore_chatmix" xml:space="preserve"><value>ChatMix no centro (programas voltam ao volume de antes)</value></data>
+  <data name="Maint_Restore_equalizer" xml:space="preserve"><value>Tirar o Lotus Sound do Equalizer APO</value></data>
+  <data name="Maint_Restore_Nothing" xml:space="preserve"><value>Já estava assim.</value></data>
+  <data name="Maint_Restore_Done" xml:space="preserve"><value>Feito e conferido.</value></data>
+  <data name="Maint_Restore_AllOk" xml:space="preserve"><value>Tudo restaurado e conferido.</value></data>
+  <data name="Maint_Restore_SomeFailed" xml:space="preserve"><value>Alguma coisa não voltou. Veja abaixo.</value></data>
+  <data name="Maint_Update_Title" xml:space="preserve"><value>Atualizações</value></data>
+  <data name="Maint_Update_Effect" xml:space="preserve"><value>Procura uma versão nova no GitHub do projeto. Só instala se o arquivo bater com o SHA-256 publicado e você confirmar.</value></data>
+  <data name="Maint_Update_Check" xml:space="preserve"><value>Procurar atualização</value></data>
+  <data name="Maint_Update_Install" xml:space="preserve"><value>Baixar e instalar</value></data>
+  <data name="Maint_Update_Idle" xml:space="preserve"><value>Ainda não procurado.</value></data>
+  <data name="Maint_Update_Checking" xml:space="preserve"><value>Procurando…</value></data>
+  <data name="Maint_Update_Downloading" xml:space="preserve"><value>Baixando e conferindo…</value></data>
+  <data name="Maint_Update_no-repository" xml:space="preserve"><value>O projeto ainda não tem página pública de versões, então não dá para procurar atualizações (não verificado).</value></data>
+  <data name="Maint_Update_offline" xml:space="preserve"><value>Sem resposta do GitHub agora. Tente mais tarde.</value></data>
+  <data name="Maint_Update_unreadable" xml:space="preserve"><value>A resposta do GitHub não pôde ser lida.</value></data>
+  <data name="Maint_Update_available" xml:space="preserve"><value>Versão {0} disponível.</value></data>
+  <data name="Maint_Update_latest" xml:space="preserve"><value>Você já tem a versão mais nova.</value></data>
+  <data name="Maint_Update_no-installer" xml:space="preserve"><value>A versão nova não tem instalador com SHA-256. Nada foi baixado.</value></data>
+  <data name="Maint_Update_host" xml:space="preserve"><value>O link não é do GitHub. Nada foi baixado.</value></data>
+  <data name="Maint_Update_sha-file" xml:space="preserve"><value>O arquivo SHA-256 está estranho. O instalador não será aberto.</value></data>
+  <data name="Maint_Update_sha-mismatch" xml:space="preserve"><value>O instalador baixado não bate com o SHA-256. Ele foi descartado.</value></data>
+  <data name="Maint_Update_sha-ok" xml:space="preserve"><value>Instalador conferido (SHA-256 OK).</value></data>
+  <data name="Maint_Update_Confirm" xml:space="preserve"><value>Instalar a versão nova?</value></data>
+  <data name="Maint_Update_ConfirmText" xml:space="preserve"><value>O Lotus Sound fecha, instala a versão nova e abre de novo. Seus dados e configurações continuam.</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Som</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>O volume de cada programa, separado em grupos.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Jogo</value></data>

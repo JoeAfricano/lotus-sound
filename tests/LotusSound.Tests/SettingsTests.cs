@@ -57,7 +57,7 @@ public class SettingsTests
         Assert.True(vm.TrayEnabled);
         Assert.True(vm.SoundEnabled);
         Assert.True(quick.PlaySound);
-        Assert.False(string.IsNullOrWhiteSpace(vm.TrayRuns + vm.MoreSoon + vm.HotkeyText));
+        Assert.False(string.IsNullOrWhiteSpace(vm.TrayRuns + vm.HotkeyText));
         vm.ReportHotkey(true); vm.ReportHotkey(false);
         Assert.Equal("Warning", vm.HotkeyState);
 

@@ -222,6 +222,10 @@ public static class ApoConfig
         return configText.Length == 0 || configText.EndsWith('\n') ? configText + IncludeLine + nl : configText + nl + IncludeLine + nl;
     }
 
+    /// <summary>config.txt without our Include line; every other line stays as it was.</summary>
+    public static string WithoutInclude(string configText) =>
+        string.Concat(configText.Split('\n').Where(l => !l.Trim().Equals(IncludeLine, StringComparison.OrdinalIgnoreCase)).Select((l, i) => (i == 0 ? "" : "\n") + l));
+
     /// <summary>Our own file is valid when it parses back to the same bands (what the APO will read).</summary>
     public static bool IsValid(string ourText) => ourText.Contains("Device:") && ourText.Contains("Preamp:") &&
         AutoEqParser.Parse(string.Join('\n', ourText.Split('\n').Where(l => !l.StartsWith("Device", StringComparison.Ordinal))), "check").Problems.All(p => p == AutoEqParser.NoFilters);

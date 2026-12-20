@@ -393,6 +393,67 @@
   <data name="Health_Action_enhancements_enhancements-off" xml:space="preserve"><value>Windows Settings &gt; Sound &gt; your output &gt; Audio enhancements: on.</value></data>
   <data name="Health_Action_rates_rates-differ" xml:space="preserve"><value>If you hear clicks, match the rates in output Properties &gt; Advanced.</value></data>
   <data name="Health_Action_spatial_no-supported-api" xml:space="preserve"><value>Check in Windows Settings &gt; Sound &gt; your output &gt; Spatial audio.</value></data>
+  <data name="Maint_Lang_Title" xml:space="preserve"><value>Language</value></data>
+  <data name="Maint_Lang_Effect" xml:space="preserve"><value>Changes Lotus Sound's texts. Takes effect the next time it opens.</value></data>
+  <data name="Maint_Lang_Auto" xml:space="preserve"><value>Automatic (Windows language)</value></data>
+  <data name="Maint_Lang_Next" xml:space="preserve"><value>Saved. Close and open Lotus Sound to see the new language.</value></data>
+  <data name="Maint_Lang_Failed" xml:space="preserve"><value>Could not save the language.</value></data>
+  <data name="Maint_Hist_Title" xml:space="preserve"><value>History of changes</value></data>
+  <data name="Maint_Hist_Effect" xml:space="preserve"><value>Everything Lotus Sound changed in Windows, newest first, with the result of the check.</value></data>
+  <data name="Maint_Hist_Empty" xml:space="preserve"><value>Nothing was changed yet.</value></data>
+  <data name="Maint_Hist_Show" xml:space="preserve"><value>Show history</value></data>
+  <data name="Maint_Hist_Reverted" xml:space="preserve"><value>UNDONE</value></data>
+  <data name="Maint_Hist_Applied" xml:space="preserve"><value>NOT CHECKED</value></data>
+  <data name="Maint_Hist_Pending" xml:space="preserve"><value>INTERRUPTED</value></data>
+  <data name="Maint_Mod_quick-switch" xml:space="preserve"><value>Output switch</value></data>
+  <data name="Maint_Mod_output-lock" xml:space="preserve"><value>Output lock</value></data>
+  <data name="Maint_Mod_connections" xml:space="preserve"><value>Jacks</value></data>
+  <data name="Maint_Mod_equalizer" xml:space="preserve"><value>Equalizer</value></data>
+  <data name="Maint_Mod_restore-all" xml:space="preserve"><value>Restore everything</value></data>
+  <data name="Maint_Mod_automation" xml:space="preserve"><value>Automation</value></data>
+  <data name="Maint_Mod_mixer" xml:space="preserve"><value>Mixer</value></data>
+  <data name="Maint_Kind_default-output" xml:space="preserve"><value>default output</value></data>
+  <data name="Maint_Kind_realtek-console-retask" xml:space="preserve"><value>speakers ⇄ headphones</value></data>
+  <data name="Maint_Kind_realtek-console-autolearn" xml:space="preserve"><value>switch learned</value></data>
+  <data name="Maint_Kind_apply-preset" xml:space="preserve"><value>preset applied</value></data>
+  <data name="Maint_Kind_remove" xml:space="preserve"><value>Lotus Sound removed from APO</value></data>
+  <data name="Maint_Kind_restore" xml:space="preserve"><value>everything restored</value></data>
+  <data name="Maint_Restore_Title" xml:space="preserve"><value>Restore everything</value></data>
+  <data name="Maint_Restore_Effect" xml:space="preserve"><value>Turns off everything Lotus Sound changes in Windows. Speakers, headphones and default output stay as they are.</value></data>
+  <data name="Maint_Restore_Button" xml:space="preserve"><value>Restore everything…</value></data>
+  <data name="Maint_Restore_Confirm" xml:space="preserve"><value>Restore everything?</value></data>
+  <data name="Maint_Restore_ConfirmIntro" xml:space="preserve"><value>Lotus Sound will do this and check each item:</value></data>
+  <data name="Maint_Restore_ConfirmAdmin" xml:space="preserve"><value>If Equalizer APO is in a protected folder, Windows may ask for administrator permission once.</value></data>
+  <data name="Maint_Restore_Go" xml:space="preserve"><value>Restore</value></data>
+  <data name="Maint_Restore_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Maint_Restore_lock" xml:space="preserve"><value>Turn off "Lock default output"</value></data>
+  <data name="Maint_Restore_startup" xml:space="preserve"><value>Turn off "Start with Windows"</value></data>
+  <data name="Maint_Restore_automation" xml:space="preserve"><value>Turn off Automation</value></data>
+  <data name="Maint_Restore_chatmix" xml:space="preserve"><value>ChatMix to the centre (programs get their volume back)</value></data>
+  <data name="Maint_Restore_equalizer" xml:space="preserve"><value>Take Lotus Sound out of Equalizer APO</value></data>
+  <data name="Maint_Restore_Nothing" xml:space="preserve"><value>It was already like this.</value></data>
+  <data name="Maint_Restore_Done" xml:space="preserve"><value>Done and checked.</value></data>
+  <data name="Maint_Restore_AllOk" xml:space="preserve"><value>Everything restored and checked.</value></data>
+  <data name="Maint_Restore_SomeFailed" xml:space="preserve"><value>Something did not go back. See below.</value></data>
+  <data name="Maint_Update_Title" xml:space="preserve"><value>Updates</value></data>
+  <data name="Maint_Update_Effect" xml:space="preserve"><value>Looks for a new version on the project's GitHub. Installs only if the file matches the published SHA-256 and you confirm.</value></data>
+  <data name="Maint_Update_Check" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="Maint_Update_Install" xml:space="preserve"><value>Download and install</value></data>
+  <data name="Maint_Update_Idle" xml:space="preserve"><value>Not checked yet.</value></data>
+  <data name="Maint_Update_Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Maint_Update_Downloading" xml:space="preserve"><value>Downloading and checking…</value></data>
+  <data name="Maint_Update_no-repository" xml:space="preserve"><value>The project has no public releases page yet, so updates cannot be checked (not verified).</value></data>
+  <data name="Maint_Update_offline" xml:space="preserve"><value>No answer from GitHub right now. Try later.</value></data>
+  <data name="Maint_Update_unreadable" xml:space="preserve"><value>GitHub's answer could not be read.</value></data>
+  <data name="Maint_Update_available" xml:space="preserve"><value>Version {0} available.</value></data>
+  <data name="Maint_Update_latest" xml:space="preserve"><value>You already have the newest version.</value></data>
+  <data name="Maint_Update_no-installer" xml:space="preserve"><value>The new version has no installer with SHA-256. Nothing was downloaded.</value></data>
+  <data name="Maint_Update_host" xml:space="preserve"><value>The link is not from GitHub. Nothing was downloaded.</value></data>
+  <data name="Maint_Update_sha-file" xml:space="preserve"><value>The SHA-256 file looks wrong. The installer will not be opened.</value></data>
+  <data name="Maint_Update_sha-mismatch" xml:space="preserve"><value>The downloaded installer does not match the SHA-256. It was discarded.</value></data>
+  <data name="Maint_Update_sha-ok" xml:space="preserve"><value>Installer checked (SHA-256 OK).</value></data>
+  <data name="Maint_Update_Confirm" xml:space="preserve"><value>Install the new version?</value></data>
+  <data name="Maint_Update_ConfirmText" xml:space="preserve"><value>Lotus Sound closes, installs the new version and opens again. Your data and settings stay.</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Sound</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>Each program's volume, in groups.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Game</value></data>

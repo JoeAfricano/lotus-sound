@@ -87,6 +87,28 @@ public sealed class EqualizerService(IApoHost apo, OperationJournal journal, IAp
         return true;
     }
 
+    /// <summary>Restaurar tudo: takes Lotus Sound out of Equalizer APO (our Include line leaves config.txt; our file says "off"). Journaled and read back.</summary>
+    public async Task<CheckResult> RemoveAsync(CancellationToken cancellation)
+    {
+        var status = apo.Detect();
+        if (!status.Installed || status.ConfigPath is null) return CheckResult.Ok("nothing");
+        var beforeConfig = apo.ReadConfig() ?? "";
+        if (!ApoConfig.HasInclude(beforeConfig)) return CheckResult.Ok("nothing");
+        var beforeOurs = apo.ReadOurs();
+        var op = journal.Begin(new OperationDraft(Module, "remove", "all", Json(new { ours = beforeOurs, config = beforeConfig })));
+        Backup(op.Id, beforeOurs, beforeConfig);
+        var config = ApoConfig.WithoutInclude(beforeConfig);
+        var outcome = await apo.WriteAsync(Off, config, mayElevate: true, cancellation);
+        if (outcome != ApoWriteOutcome.Written) { journal.MarkFailed(op.Id, outcome.ToString()); return CheckResult.Failure(outcome == ApoWriteOutcome.Refused ? "refused" : "write-failed"); }
+        journal.MarkApplied(op.Id, Json(new { ours = Off, config }));
+        var ok = !ApoConfig.HasInclude(apo.ReadConfig() ?? "");
+        journal.RecordVerification(op.Id, ok ? CheckResult.Ok("include removed") : CheckResult.Failure("include still there"), null);
+        lastOperation = null;
+        return ok ? CheckResult.Ok("removed") : CheckResult.Failure("verify-failed");
+    }
+
+    private const string Off = "# Lotus Sound: desligado\n";
+
     /// <summary>A/B: writes either the preset or a flat file whose preamp matches the preset's loudness. Only without administrator.</summary>
     public async Task<bool> CompareAsync(EqPreset preset, ApoDevice? device, bool withEq, CancellationToken cancellation)
     {

@@ -4,14 +4,15 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace LotusSound.App.Views;
 
-/// <summary>Configurações: Modo bandeja and the confirmation sound (M5). The rest of the section arrives in M11.</summary>
+/// <summary>Configurações: Modo bandeja and the confirmation sound (M5). Automation (M9) and language, updates, Restaurar tudo and history (M11) are embedded below.</summary>
 public sealed partial class SettingsView : UserControl
 {
-    public SettingsView(SettingsViewModel viewModel, UIElement automation)
+    public SettingsView(SettingsViewModel viewModel, UIElement automation, UIElement maintenance)
     {
         ViewModel = viewModel;
         InitializeComponent();
         AutomationSlot.Content = automation;
+        MaintenanceSlot.Content = maintenance;
     }
 
     public SettingsViewModel ViewModel { get; }

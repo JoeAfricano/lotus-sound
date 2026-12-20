@@ -8,10 +8,12 @@
     <InformationalVersion>0.1.0-dev</InformationalVersion>
     <!-- The name players see. Free text; the number above only has to keep growing for the updater. -->
     <LotusSoundDisplayVersion>0.1 (em desenvolvimento)</LotusSoundDisplayVersion>
+    <!-- GitHub "owner/name" for updates. Empty until the project is published (owner, 19/12/2026: no repository yet). -->
+    <LotusSoundRepository></LotusSoundRepository>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>Lotus Sound</Product>
     <Company>Joeafricano</Company>
     <Copyright>Lotus Sound - codigo aberto - feito por Joeafricano com o Claude</Copyright>
   </PropertyGroup>
-  <ItemGroup><AssemblyMetadata Include="LotusSoundDisplayVersion" Value="$(LotusSoundDisplayVersion)"/></ItemGroup>
+  <ItemGroup><AssemblyMetadata Include="LotusSoundDisplayVersion" Value="$(LotusSoundDisplayVersion)"/><AssemblyMetadata Include="LotusSoundRepository" Value="$(LotusSoundRepository)"/></ItemGroup>
 </Project>

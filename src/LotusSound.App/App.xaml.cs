@@ -3,6 +3,7 @@ using System.Reflection;
 using LotusSound.Core.Abstractions;
 using LotusSound.Core.Audio;
 using LotusSound.Infrastructure.Audio;
+using LotusSound.Core.Domain;
 using LotusSound.Core.Journal;
 using LotusSound.Core.Localization;
 using LotusSound.Core.ViewModels;
@@ -47,8 +48,11 @@ public partial class App : Application
         Log.Information("Lotus Sound {Version} starting (dev={Dev}, data={Data})", display, dev, paths.Root);
 
         // --lang=en-US / --lang=pt-BR (screen tests); otherwise the Windows display language.
-        var language = cmd.FirstOrDefault(a => a.StartsWith("--lang=", StringComparison.Ordinal))?["--lang=".Length..]
-            ?? CultureInfo.CurrentUICulture.Name;
+        // Language: --lang (screen tests) > the choice in Configurações > the Windows display language.
+        string? savedLanguage = null;
+        try { savedLanguage = new SqliteSettingsStore(new SqliteDatabase(paths.DatabasePath)).Get(MaintenanceViewModel.LanguageKey); }
+        catch (Exception ex) { Log.Warning(ex, "Language setting not read"); }
+        var language = MaintenanceViewModel.Resolve(cmd.FirstOrDefault(a => a.StartsWith("--lang=", StringComparison.Ordinal))?["--lang=".Length..], savedLanguage, CultureInfo.CurrentUICulture.Name);
 
         var collection = new ServiceCollection();
         collection.AddSingleton(paths);
@@ -122,6 +126,25 @@ public partial class App : Application
         collection.AddSingleton(sp => new HealthViewModel(sp.GetRequiredService<IAudioEndpointReader>(), sp.GetRequiredService<LotusSound.Core.Connections.IPortDeclarationStore>(),
             sp.GetRequiredService<LotusSound.Core.Realtek.ILearnedRetaskStore>(), sp.GetRequiredService<LotusSound.Core.Eq.IApoHost>(), sp.GetRequiredService<OperationJournal>(),
             sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<LotusSound.Core.Health.ISoundPlayer>(), sp.GetRequiredService<IAppLog>(), TimeProvider.System));
+        // Restaurar tudo (M11): every step checks itself; nothing here touches the Realtek jacks or the default output.
+        collection.AddSingleton(sp => new MaintenanceViewModel(sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), () =>
+        {
+            var lockService = sp.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>();
+            var startup = sp.GetRequiredService<IStartupRegistration>();
+            var automation = sp.GetRequiredService<AutomationViewModel>();
+            var mixer = sp.GetRequiredService<MixerViewModel>();
+            var store = sp.GetRequiredService<ISettingsStore>();
+            return
+            [
+                new("lock", async c => { if (!lockService.IsEnabled) return CheckResult.Ok("nothing"); await lockService.SetEnabledAsync(false, c); sp.GetRequiredService<SettingsViewModel>().UpdateLockText(); return lockService.IsEnabled ? CheckResult.Failure("still on") : CheckResult.Ok(); }),
+                new("startup", _ => { if (!startup.IsEnabled) return Task.FromResult(CheckResult.Ok("nothing")); startup.SetEnabled(false); return Task.FromResult(startup.IsEnabled ? CheckResult.Failure("still on") : CheckResult.Ok()); }),
+                new("automation", _ => { if (!automation.Enabled) return Task.FromResult(CheckResult.Ok("nothing")); automation.Enabled = false; return Task.FromResult(store.Get(LotusSound.Core.Automation.AutomationStore.EnabledKey) == "0" ? CheckResult.Ok() : CheckResult.Failure("still on")); }),
+                new("chatmix", async _ => { if (mixer.Mix == 0 && (store.Get(MixerViewModel.OriginalsKey) ?? "{}") is "{}" or "") return CheckResult.Ok("nothing"); await mixer.RefreshAsync(); await mixer.ResetMixAsync(); return mixer.Mix == 0 ? CheckResult.Ok() : CheckResult.Failure("not centred"); }),
+                new("equalizer", c => sp.GetRequiredService<LotusSound.Core.Eq.EqualizerService>().RemoveAsync(c)),
+            ];
+        }, new LotusSound.Core.Maintenance.UpdateService(new LotusSound.Infrastructure.Maintenance.HttpFetcher(),
+            typeof(App).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "LotusSoundRepository")?.Value,
+            typeof(App).Assembly.GetName().Version ?? new Version(0, 0)), Path.Combine(paths.Root, "updates")));
         // Saúde: the report carries the app version, the Windows build and the audio drivers read by the Drivers part.
         Func<Views.HealthView> healthView = () =>
         {
@@ -143,7 +166,7 @@ public partial class App : Application
             var main = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>(),
                 services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>(),
                 services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>(), services.GetRequiredService<MixerViewModel>(), services.GetRequiredService<EqualizerViewModel>(),
-                services.GetRequiredService<AutomationViewModel>(), automationHost, healthView);
+                services.GetRequiredService<AutomationViewModel>(), automationHost, healthView, services.GetRequiredService<MaintenanceViewModel>());
             window = main;
             var queue = DispatcherQueue.GetForCurrentThread();
             // Waits on a kernel event (no polling) for "show yourself" from a second launch.

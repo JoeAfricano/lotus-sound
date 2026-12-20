@@ -53,7 +53,6 @@ public sealed class SettingsViewModel : ObservableObject
     public string HotkeyLabel => text["Settings_Hotkey_Label"];
     public string OnLabel => text["Settings_On"];
     public string OffLabel => text["Settings_Off"];
-    public string MoreSoon => text["Settings_MoreSoon"];
     public string StartTitle => text["Settings_Start_Title"];
     public string StartEffect => text["Settings_Start_Effect"];
     public string LockTitle => text["Settings_Lock_Title"];

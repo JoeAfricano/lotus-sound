@@ -149,6 +149,22 @@ public class ShellTests
     });
 
     [UiFact]
+    public void Restore_everything_asks_first_turns_automation_off_and_lists_it_in_the_history() => RunApp(window =>
+    {
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_settings")), "nav").Patterns.SelectionItem.Pattern.Select();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("AutoToggle")), "auto toggle").Patterns.Toggle.Pattern.Toggle();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("UpdateText")) is { } u && u.Name.StartsWith("O projeto ainda não tem") ? u : null, "no repository");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("RestoreAll")), "restore").Patterns.Invoke.Pattern.Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("PrimaryButton")), "confirm").Patterns.Invoke.Pattern.Invoke();
+        var done = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("RestoreText")) is { } t && t.Name == "Tudo restaurado e conferido." ? t : null, "restored");
+        Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, window.FindFirstDescendant(cf => cf.ByAutomationId("AutoToggle")).Patterns.Toggle.Pattern.ToggleState.Value);
+        Retry(() => window.FindFirstDescendant(cf => cf.ByName("Restaurar tudo · tudo restaurado")), "history");
+        if (done.Patterns.ScrollItem.IsSupported) done.Patterns.ScrollItem.Pattern.ScrollIntoView();
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "11-settings-restore.png"));
+    });
+
+    [UiFact]
     public void Health_scores_only_verified_checks_runs_the_channel_game_and_saves_a_report() => RunApp(window =>
     {
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_help")), "nav").Patterns.SelectionItem.Pattern.Select();
