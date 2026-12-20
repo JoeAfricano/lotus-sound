@@ -4,12 +4,7 @@
              xmlns:app="using:LotusSound.App"
              xmlns:vm="using:LotusSound.Core.ViewModels"
              x:Name="Root" Loaded="OnLoaded" Unloaded="OnUnloaded">
-  <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="32,22,32,36" Spacing="20" MaxWidth="1100" HorizontalAlignment="Left" app:Motion.Stagger="True">
-      <StackPanel Spacing="4">
-        <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
-        <TextBlock Text="{x:Bind ViewModel.Tagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}"/>
-      </StackPanel>
+    <StackPanel Spacing="20" app:Motion.Stagger="True">
 
       <!-- ChatMix: one slider between the game and the chat; the centre keeps everyone's own volume. -->
       <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="26" app:Motion.Lift="True">
@@ -91,5 +86,4 @@
         </ItemsControl.ItemTemplate>
       </ItemsControl>
     </StackPanel>
-  </ScrollViewer>
 </UserControl>

@@ -5,7 +5,7 @@ using Serilog;
 
 // Usage: LotusSound.Elevated --request <file.json> --sha256 <hex> [--dev-instance]
 // Exit codes: 0 done, 2 rejected, 3 accepted but not implemented yet, 4 failed.
-// M4 switches the Realtek jacks through its own console (no admin); the commands here arrive with the equalizer (M8).
+// write-apo-config (M8) writes only LotusSound.txt and config.txt inside the ConfigPath of Equalizer APO read from the registry.
 var paths = AppPaths.Resolve(args.Contains("--dev-instance"));
 LogSetup.Configure(paths.LogsFolder);
 try
@@ -18,7 +18,13 @@ try
         Log.Warning("Elevated helper rejected {Command}: {Reason}", check.Request?.Command, check.Rejection);
         return 2;
     }
-    Log.Information("Elevated helper accepted {Command}; not implemented yet", check.Request!.Command);
+    if (check.Request!.Command == ElevatedCommands.WriteApoConfig)
+    {
+        var code = LotusSound.Infrastructure.Eq.ApoHost.WriteFromHelper(check.Request.Arguments, paths.ElevatedRequestsFolder);
+        Log.Information("Elevated helper wrote the Equalizer APO files: exit {Code}", code);
+        return code;
+    }
+    Log.Information("Elevated helper accepted {Command}; not implemented yet", check.Request.Command);
     return 3;
 }
 catch (Exception ex) { LogSetup.Error(ex, "Elevated helper failed"); return 4; }

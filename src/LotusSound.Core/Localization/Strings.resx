@@ -152,6 +152,93 @@
   <data name="Settings_Lock_GaveUp" xml:space="preserve"><value>Parou de insistir em {0}: o Windows trocou 3 vezes em 1 minuto. Desligue e ligue de novo para retomar.</value></data>
   <data name="Settings_Lock_NoDefault" xml:space="preserve"><value>Não há saída padrão agora para travar.</value></data>
   <data name="Settings_Hotkey_Pick" xml:space="preserve"><value>Atalho da troca</value></data>
+  <data name="Eq_Tab" xml:space="preserve"><value>Equalizador</value></data>
+  <data name="Mixer_Tab" xml:space="preserve"><value>Mixer</value></data>
+  <data name="Eq_Tagline" xml:space="preserve"><value>Ajuste o som da saída com o Equalizer APO. Nada é gravado sem você confirmar.</value></data>
+  <data name="Eq_Apo_Missing" xml:space="preserve"><value>O Equalizer APO não está instalado. Ele é gratuito e é o que aplica o equalizador no Windows. O Lotus Sound nunca instala nada sozinho: baixe pelo site oficial e volte aqui.</value></data>
+  <data name="Eq_Apo_Found" xml:space="preserve"><value>Equalizer APO encontrado (versão {0}).</value></data>
+  <data name="Eq_Apo_Site" xml:space="preserve"><value>Abrir o site oficial</value></data>
+  <data name="Eq_Unavailable" xml:space="preserve"><value>indisponível</value></data>
+  <data name="Eq_Device" xml:space="preserve"><value>Saída</value></data>
+  <data name="Eq_Preset" xml:space="preserve"><value>Preset</value></data>
+  <data name="Eq_Bands" xml:space="preserve"><value>Bandas</value></data>
+  <data name="Eq_AddBand" xml:space="preserve"><value>Adicionar banda</value></data>
+  <data name="Eq_RemoveBand" xml:space="preserve"><value>Remover</value></data>
+  <data name="Eq_Kind_Peaking" xml:space="preserve"><value>Pico</value></data>
+  <data name="Eq_Kind_LowShelf" xml:space="preserve"><value>Graves (prateleira)</value></data>
+  <data name="Eq_Kind_HighShelf" xml:space="preserve"><value>Agudos (prateleira)</value></data>
+  <data name="Eq_Kind_LowPass" xml:space="preserve"><value>Corta agudos</value></data>
+  <data name="Eq_Kind_HighPass" xml:space="preserve"><value>Corta graves</value></data>
+  <data name="Eq_Frequency" xml:space="preserve"><value>Frequência</value></data>
+  <data name="Eq_Gain" xml:space="preserve"><value>Ganho (dB)</value></data>
+  <data name="Eq_Q" xml:space="preserve"><value>Largura (Q)</value></data>
+  <data name="Eq_Preamp_Auto" xml:space="preserve"><value>Pré-amplificação automática: {0} dB (evita distorção)</value></data>
+  <data name="Eq_Preamp_Manual" xml:space="preserve"><value>Pré-amplificação manual: {0} dB</value></data>
+  <data name="Eq_Preamp_Toggle" xml:space="preserve"><value>Pré-amplificação automática</value></data>
+  <data name="Eq_Curve_Help" xml:space="preserve"><value>Arraste os pontos para mudar frequência e ganho; a roda do mouse muda a largura.</value></data>
+  <data name="Eq_Apply" xml:space="preserve"><value>Aplicar no Equalizer APO</value></data>
+  <data name="Eq_Undo" xml:space="preserve"><value>Desfazer</value></data>
+  <data name="Eq_Compare" xml:space="preserve"><value>Segure para ouvir sem EQ</value></data>
+  <data name="Eq_Compare_Help" xml:space="preserve"><value>Comparação justa: sem o EQ, o volume é ajustado para ficar parecido, porque o som mais alto sempre parece melhor.</value></data>
+  <data name="Eq_Compare_On" xml:space="preserve"><value>Ouvindo com o EQ.</value></data>
+  <data name="Eq_Compare_Off" xml:space="preserve"><value>Ouvindo sem o EQ (volume igualado).</value></data>
+  <data name="Eq_Compare_Unavailable" xml:space="preserve"><value>Comparação indisponível: a pasta do Equalizer APO pede administrador para gravar.</value></data>
+  <data name="Eq_ImportAutoEq" xml:space="preserve"><value>Importar AutoEq</value></data>
+  <data name="Eq_ImportFile" xml:space="preserve"><value>Importar preset</value></data>
+  <data name="Eq_Export" xml:space="preserve"><value>Exportar</value></data>
+  <data name="Eq_SaveMine" xml:space="preserve"><value>Salvar como meu</value></data>
+  <data name="Eq_NamePlaceholder" xml:space="preserve"><value>Nome do preset</value></data>
+  <data name="Eq_Custom" xml:space="preserve"><value>Personalizado</value></data>
+  <data name="Eq_Mine" xml:space="preserve"><value>Meu preset</value></data>
+  <data name="Eq_Saved" xml:space="preserve"><value>Preset "{0}" salvo.</value></data>
+  <data name="Eq_AllOutputs" xml:space="preserve"><value>todas as saídas</value></data>
+  <data name="Eq_Confirm_Title" xml:space="preserve"><value>Aplicar o equalizador?</value></data>
+  <data name="Eq_Confirm_Body" xml:space="preserve"><value>O preset "{0}" vai valer em {1}. O Lotus Sound grava só o próprio arquivo (LotusSound.txt) e uma linha Include no config.txt, com cópia de segurança. Pré-amplificação sugerida: {2} dB. Dá para desfazer.</value></data>
+  <data name="Eq_Confirm_Yes" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="Eq_Confirm_No" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Eq_Apply_Applied" xml:space="preserve"><value>Gravado e conferido. O processamento do som em si fica "não verificado": o Windows não deixa medir isso sem um cabo de retorno.</value></data>
+  <data name="Eq_Apply_NotInstalled" xml:space="preserve"><value>O Equalizer APO não está instalado.</value></data>
+  <data name="Eq_Apply_NoConfigFolder" xml:space="preserve"><value>Não achei a pasta de configuração do Equalizer APO (instalação incompleta).</value></data>
+  <data name="Eq_Apply_Refused" xml:space="preserve"><value>Nada foi gravado: o pedido de administrador foi recusado.</value></data>
+  <data name="Eq_Apply_WriteFailed" xml:space="preserve"><value>Não foi possível gravar. Nada mudou.</value></data>
+  <data name="Eq_Apply_VerifyFailed" xml:space="preserve"><value>Gravei, mas a leitura de volta não bateu (FALHA). Use Desfazer.</value></data>
+  <data name="Eq_Undo_Done" xml:space="preserve"><value>Desfeito: os arquivos voltaram ao que eram.</value></data>
+  <data name="Eq_Undo_Failed" xml:space="preserve"><value>Não foi possível desfazer agora.</value></data>
+  <data name="Eq_Import_Done" xml:space="preserve"><value>AutoEq importado: {0} filtros. Confira a curva antes de aplicar.</value></data>
+  <data name="Eq_Import_Adjusted" xml:space="preserve"><value>AutoEq importado com ajustes ({0} filtros): {1}</value></data>
+  <data name="Eq_Import_Failed" xml:space="preserve"><value>Arquivo AutoEq inválido: {0}</value></data>
+  <data name="Eq_ImportFile_Done" xml:space="preserve"><value>Preset "{0}" importado.</value></data>
+  <data name="Eq_ImportFile_Failed" xml:space="preserve"><value>Este arquivo não é um preset do Lotus Sound.</value></data>
+  <data name="Eq_WindowsUpdated" xml:space="preserve"><value>O Windows foi atualizado ({0} → {1}). Confira os itens abaixo: atualizações às vezes desligam o Equalizer APO.</value></data>
+  <data name="Eq_Watch" xml:space="preserve"><value>Vigia do Equalizer APO</value></data>
+  <data name="Eq_Check_installed" xml:space="preserve"><value>Instalado</value></data>
+  <data name="Eq_Check_registered" xml:space="preserve"><value>Ligado nesta saída</value></data>
+  <data name="Eq_Check_enhancements" xml:space="preserve"><value>Aprimoramentos de áudio</value></data>
+  <data name="Eq_Check_include" xml:space="preserve"><value>Linha do Lotus Sound no config.txt</value></data>
+  <data name="Eq_Check_file" xml:space="preserve"><value>Arquivo do Lotus Sound</value></data>
+  <data name="Eq_Check_processing" xml:space="preserve"><value>Som passando pelo EQ</value></data>
+  <data name="Eq_Reason_not-installed" xml:space="preserve"><value>Equalizer APO ausente.</value></data>
+  <data name="Eq_Reason_no-config-path" xml:space="preserve"><value>Instalação sem pasta de configuração.</value></data>
+  <data name="Eq_Reason_no-device" xml:space="preserve"><value>Escolha uma saída.</value></data>
+  <data name="Eq_Reason_not-registered" xml:space="preserve"><value>O Equalizer APO não está ligado nesta saída. Abra o Configurator do Equalizer APO e marque esta saída.</value></data>
+  <data name="Eq_Reason_enhancements-off" xml:space="preserve"><value>Os aprimoramentos estão desligados nesta saída; o Equalizer APO não age assim. Ligue em Configurações do Windows >gt; Som >gt; esta saída.</value></data>
+  <data name="Eq_Reason_no-config" xml:space="preserve"><value>Ainda sem config.txt.</value></data>
+  <data name="Eq_Reason_no-include" xml:space="preserve"><value>Ainda não aplicado.</value></data>
+  <data name="Eq_Reason_no-file" xml:space="preserve"><value>Ainda não aplicado.</value></data>
+  <data name="Eq_Reason_invalid-file" xml:space="preserve"><value>O arquivo foi mudado fora do app. Aplique de novo.</value></data>
+  <data name="Eq_Reason_cannot-measure" xml:space="preserve"><value>O Windows não deixa medir o som depois do EQ sem um cabo de retorno.</value></data>
+  <data name="Eq_Preset_neutral" xml:space="preserve"><value>Neutro</value></data>
+  <data name="Eq_Preset_neutral_Desc" xml:space="preserve"><value>Sem alteração: o som como ele é.</value></data>
+  <data name="Eq_Preset_footsteps" xml:space="preserve"><value>Passos (FPS competitivo)</value></data>
+  <data name="Eq_Preset_footsteps_Desc" xml:space="preserve"><value>Menos explosão e mais detalhe na faixa dos passos.</value></data>
+  <data name="Eq_Preset_cinema" xml:space="preserve"><value>Cinema</value></data>
+  <data name="Eq_Preset_cinema_Desc" xml:space="preserve"><value>Graves mais presentes e brilho leve.</value></data>
+  <data name="Eq_Preset_voice" xml:space="preserve"><value>Voz clara</value></data>
+  <data name="Eq_Preset_voice_Desc" xml:space="preserve"><value>Realça vozes e tira o abafado.</value></data>
+  <data name="Eq_Preset_bass" xml:space="preserve"><value>Graves</value></data>
+  <data name="Eq_Preset_bass_Desc" xml:space="preserve"><value>Mais graves, sem embolar.</value></data>
+  <data name="Eq_Preset_night" xml:space="preserve"><value>Noite (volume baixo)</value></data>
+  <data name="Eq_Preset_night_Desc" xml:space="preserve"><value>Menos graves e chiado; vozes claras com volume baixo.</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Som</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>O volume de cada programa, separado em grupos.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Jogo</value></data>

@@ -118,6 +118,20 @@ public class ShellTests
         Capture.Element(window).ToFile(Path.Combine(Shots(), "06-mixer.png"));
     });
 
+    [UiFact]
+    public void Equalizer_applies_a_preset_after_confirmation_and_never_claims_processing() => RunApp(window =>
+    {
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_sound")), "nav").Patterns.SelectionItem.Pattern.Select();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Part_eq")), "eq part").Patterns.SelectionItem.Pattern.Select();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqPreset")), "preset").AsComboBox().Select("Passos (FPS competitivo)");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqApply")), "apply").Patterns.Invoke.Pattern.Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("PrimaryButton")), "confirm").Patterns.Invoke.Pattern.Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqStatus")) is { } s && s.Name.StartsWith("Gravado e conferido") ? s : null, "applied");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByName("NÃO VERIFICADO")), "processing not verified");
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "07-equalizer.png"));
+    });
+
     private static void Choose(Window window, string slotId, string role)
     {
         var combo = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId(slotId)), slotId).AsComboBox();

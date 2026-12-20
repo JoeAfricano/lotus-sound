@@ -1,0 +1,123 @@
+<UserControl x:Class="LotusSound.App.Views.EqualizerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:LotusSound.App"
+             xmlns:vm="using:LotusSound.Core.ViewModels"
+             xmlns:eq="using:LotusSound.Core.Eq"
+             x:Name="Root" Loaded="OnLoaded">
+  <StackPanel Spacing="18" app:Motion.Stagger="True">
+    <!-- Equalizer APO missing: what it is and the official site. Nothing is installed by Lotus Sound. -->
+    <Border Style="{StaticResource GlassCardStyle}" Visibility="{x:Bind ViewModel.NotInstalled, Mode=OneWay}">
+      <StackPanel Spacing="12">
+        <TextBlock Text="{x:Bind ViewModel.ApoSummary, Mode=OneWay}" FontSize="14" Foreground="{StaticResource TextBrush}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="ApoSummary"/>
+        <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind T['Eq_Apo_Site']}" Click="OnOfficialSite" AutomationProperties.AutomationId="ApoSite"/>
+      </StackPanel>
+    </Border>
+
+    <Grid ColumnSpacing="16">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <StackPanel Spacing="6">
+        <TextBlock Text="{x:Bind T['Eq_Preset']}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"/>
+        <ComboBox ItemsSource="{x:Bind ViewModel.Presets}" SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="EqPreset">
+          <ComboBox.ItemTemplate><DataTemplate x:DataType="eq:EqPreset"><TextBlock Text="{x:Bind Name}"/></DataTemplate></ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Text="{x:Bind ViewModel.PresetDescription, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="{x:Bind T['Eq_Device']}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"/>
+        <ComboBox ItemsSource="{x:Bind ViewModel.Devices}" SelectedIndex="{x:Bind ViewModel.DeviceIndex, Mode=TwoWay}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="EqDevice">
+          <ComboBox.ItemTemplate><DataTemplate x:DataType="eq:ApoDevice"><TextBlock Text="{x:Bind Name}"/></DataTemplate></ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+    </Grid>
+
+    <!-- Response curve: drag a point = frequency and gain, wheel = width (Q). -->
+    <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="18,14">
+      <StackPanel Spacing="8">
+        <Grid>
+          <TextBlock Text="{x:Bind ViewModel.PreampText, Mode=OneWay}" FontSize="13" Foreground="{StaticResource RoseBrush}" VerticalAlignment="Center" AutomationProperties.AutomationId="EqPreampText"/>
+          <ToggleSwitch HorizontalAlignment="Right" OnContent="{x:Bind T['Eq_Preamp_Toggle']}" OffContent="{x:Bind T['Eq_Preamp_Toggle']}" IsOn="{x:Bind ViewModel.AutoPreamp, Mode=TwoWay}" MinWidth="0"/>
+        </Grid>
+        <Slider Minimum="-30" Maximum="0" StepFrequency="0.5" Value="{x:Bind ViewModel.Preamp, Mode=TwoWay}" Visibility="{x:Bind ViewModel.ManualPreamp, Mode=OneWay}" Header="Preamp (dB)"/>
+        <Grid x:Name="CurveHost" Height="220" Background="Transparent" SizeChanged="OnCurveSize" PointerWheelChanged="OnCurveWheel" AutomationProperties.AutomationId="EqCurve">
+          <Canvas x:Name="Grid0"/>
+          <Canvas x:Name="Plot"/>
+        </Grid>
+        <TextBlock Text="{x:Bind T['Eq_Curve_Help']}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Actions: apply (with confirmation), undo, fair A/B, files. -->
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind T['Eq_Apply']}" Click="OnApply" IsEnabled="{x:Bind ViewModel.NotBusy, Mode=OneWay}" AutomationProperties.AutomationId="EqApply"/>
+      <Button Content="{x:Bind T['Eq_Undo']}" Click="OnUndo" IsEnabled="{x:Bind ViewModel.CanUndo, Mode=OneWay}" AutomationProperties.AutomationId="EqUndo"/>
+      <Button x:Name="CompareButton" Content="{x:Bind T['Eq_Compare']}" IsEnabled="{x:Bind ViewModel.CanCompare, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind T['Eq_Compare_Help']}" AutomationProperties.AutomationId="EqCompare"/>
+    </StackPanel>
+    <TextBlock Text="{x:Bind ViewModel.Status, Mode=OneWay}" FontSize="13" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="EqStatus"/>
+
+    <Border Style="{StaticResource GlassCardStyle}">
+      <StackPanel Spacing="10">
+        <Grid ColumnSpacing="10">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Text="{x:Bind T['Eq_Bands']}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+          <Button Grid.Column="1" Content="{x:Bind T['Eq_AddBand']}" Click="OnAddBand" IsEnabled="{x:Bind ViewModel.CanAddBand, Mode=OneWay}" AutomationProperties.AutomationId="EqAddBand"/>
+        </Grid>
+        <ItemsControl ItemsSource="{x:Bind ViewModel.Bands}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:EqBandViewModel">
+              <Grid ColumnSpacing="12" Padding="0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="34"/><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind Title}" Foreground="{StaticResource RoseBrush}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding DataContext.KindNames, ElementName=Root}" SelectedIndex="{x:Bind KindIndex, Mode=TwoWay}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                  <TextBlock Text="{x:Bind FrequencyText, Mode=OneWay}" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}"/>
+                  <Slider Minimum="20" Maximum="20000" Value="{x:Bind Frequency, Mode=TwoWay}" StepFrequency="1" AutomationProperties.AutomationId="{x:Bind AutomationId}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                  <TextBlock Text="dB" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}"/>
+                  <Slider Minimum="-15" Maximum="15" StepFrequency="0.5" Value="{x:Bind Gain, Mode=TwoWay}" IsEnabled="{x:Bind HasGain, Mode=OneWay}"/>
+                </StackPanel>
+                <NumberBox Grid.Column="4" Header="Q" Minimum="0.3" Maximum="10" SmallChange="0.1" Value="{x:Bind Q, Mode=TwoWay}" SpinButtonPlacementMode="Compact" VerticalAlignment="Center"/>
+                <Button Grid.Column="5" Click="OnRemoveBand" Tag="{x:Bind}" VerticalAlignment="Center" ToolTipService.ToolTip="Remover"><FontIcon Glyph="&#xE74D;" FontSize="13"/></Button>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Grid ColumnSpacing="10">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBox Text="{x:Bind ViewModel.Name, Mode=TwoWay}" PlaceholderText="{x:Bind T['Eq_NamePlaceholder']}"/>
+          <Button Grid.Column="1" Content="{x:Bind T['Eq_SaveMine']}" Click="OnSaveMine" AutomationProperties.AutomationId="EqSaveMine"/>
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Content="{x:Bind T['Eq_ImportAutoEq']}" Click="OnImportAutoEq" AutomationProperties.AutomationId="EqImportAutoEq"/>
+          <Button Content="{x:Bind T['Eq_ImportFile']}" Click="OnImportFile"/>
+          <Button Content="{x:Bind T['Eq_Export']}" Click="OnExport"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- APO watch: each item with its state; processing is always NOT VERIFIED (spike M7). -->
+    <Border Style="{StaticResource GlassCardStyle}">
+      <StackPanel Spacing="10">
+        <TextBlock Text="{x:Bind T['Eq_Watch']}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+        <TextBlock Text="{x:Bind ViewModel.ApoSummary, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+        <ItemsControl ItemsSource="{x:Bind ViewModel.Checks}" AutomationProperties.AutomationId="EqChecks">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:EqCheckRow">
+              <Grid ColumnSpacing="12" Padding="0,5">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="140"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind Title}" FontSize="13" Foreground="{StaticResource TextBrush}"/>
+                <Border Grid.Column="1" CornerRadius="10" Padding="10,2" BorderThickness="1" BorderBrush="{x:Bind app:StateBrush.For(StateKey)}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                  <TextBlock Text="{x:Bind StateText}" FontSize="11" FontWeight="SemiBold" Foreground="{x:Bind app:StateBrush.For(StateKey)}"/>
+                </Border>
+                <TextBlock Grid.Column="2" Text="{x:Bind Detail}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

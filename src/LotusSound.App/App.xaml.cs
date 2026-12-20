@@ -102,6 +102,12 @@ public partial class App : Application
             : new LotusSound.Infrastructure.Startup.RunKeyStartup(Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "LotusSound.App.exe")));
         collection.AddSingleton<LotusSound.Core.Mixer.IAudioSessionBackend>(fakeAudio ? new LotusSound.Infrastructure.Audio.FakeAudioSessions() : new LotusSound.Infrastructure.Audio.CoreAudioSessions());
         collection.AddSingleton<MixerViewModel>();
+        collection.AddSingleton<LotusSound.Core.Eq.IApoHost>(fakeAudio ? new LotusSound.Infrastructure.Eq.FakeApoHost(Path.Combine(paths.Root, "fake-apo"))
+            : new LotusSound.Infrastructure.Eq.ApoHost(paths.ElevatedRequestsFolder, Path.Combine(AppContext.BaseDirectory, "LotusSound.Elevated.exe"), dev));
+        collection.AddSingleton(sp => new LotusSound.Core.Eq.EqualizerService(sp.GetRequiredService<LotusSound.Core.Eq.IApoHost>(), sp.GetRequiredService<OperationJournal>(),
+            sp.GetRequiredService<IAppLog>(), paths.BackupsFolder));
+        collection.AddSingleton(sp => new EqualizerViewModel(sp.GetRequiredService<LotusSound.Core.Eq.EqualizerService>(), sp.GetRequiredService<LotusSound.Core.Eq.IApoHost>(),
+            sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), Environment.OSVersion.Version.ToString()));
         collection.AddSingleton<SettingsViewModel>();
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
@@ -110,7 +116,7 @@ public partial class App : Application
         {
             var main = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>(),
                 services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>(),
-                services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>(), services.GetRequiredService<MixerViewModel>());
+                services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>(), services.GetRequiredService<MixerViewModel>(), services.GetRequiredService<EqualizerViewModel>());
             window = main;
             var queue = DispatcherQueue.GetForCurrentThread();
             // Waits on a kernel event (no polling) for "show yourself" from a second launch.

@@ -97,6 +97,14 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Lição: o GUID certo do `ISimpleAudioVolume` termina em `6DA47EF883D8`; um GUID errado dá `E_NOINTERFACE` (0x80004002) e o gerador COM transforma em `InvalidCastException`.
 - Prova: 86 de 86 unitários; 5 de 5 de tela (prints em `artifacts\ui-tests\2026-12-20_093638`); leitura real do PC (Steam e sons do sistema) no teste de hardware.
 
+## Estado em 20/12/2026 — M7 e M8 Equalizador
+
+- M7: `docs/research/apo-deteccao.md`. APO detectado só pelo registro (`HKLM\SOFTWARE\EqualizerAPO\ConfigPath`); registrado numa saída quando um CLSID dos `FxProperties` aponta para uma DLL dentro da pasta do APO (sem CLSID fixo). Aprimoramentos por `PKEY_AudioEndpoint_Disable_SysFx`. "Processamento ativo" é sempre NÃO VERIFICADO. Neste PC o APO **não está instalado**.
+- M8: Som ganhou duas partes (SelectorBar Mixer | Equalizador, sem aba nova). `Core/Eq`: biquads RBJ, curva, pré-amplificação automática, 6 presets pt-BR, importar AutoEq, exportar/importar `.lotussound-eq`, A/B com volume igualado (só se a pasta do APO for gravável sem admin). `EqualizerService`: diário + cópia em `backups\apo`, escrita atômica, leitura de volta, desfazer a última. Grava só `LotusSound.txt` e a linha `Include`; auxiliar elevado `write-apo-config` recusa qualquer outra mudança no `config.txt`.
+- Testes de tela usam `FakeApoHost` (pasta `fake-apo` nos dados de teste).
+- Não verificado: APO real (não instalado), aviso de administrador real, arrastar pontos com o mouse, A/B audível, "preset por jogo" (fica com a Automação, M9).
+- Prova: 94 de 94 unitários; 6 de 6 de tela (prints em `artifacts\ui-tests\2026-12-20_094719`); detector no PC real (leitura).
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).
