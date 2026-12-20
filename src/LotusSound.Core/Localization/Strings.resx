@@ -221,7 +221,7 @@
   <data name="Eq_Reason_no-config-path" xml:space="preserve"><value>Instalação sem pasta de configuração.</value></data>
   <data name="Eq_Reason_no-device" xml:space="preserve"><value>Escolha uma saída.</value></data>
   <data name="Eq_Reason_not-registered" xml:space="preserve"><value>O Equalizer APO não está ligado nesta saída. Abra o Configurator do Equalizer APO e marque esta saída.</value></data>
-  <data name="Eq_Reason_enhancements-off" xml:space="preserve"><value>Os aprimoramentos estão desligados nesta saída; o Equalizer APO não age assim. Ligue em Configurações do Windows >gt; Som >gt; esta saída.</value></data>
+  <data name="Eq_Reason_enhancements-off" xml:space="preserve"><value>Os aprimoramentos estão desligados nesta saída; o Equalizer APO não age assim. Ligue em Configurações do Windows &gt; Som &gt; esta saída.</value></data>
   <data name="Eq_Reason_no-config" xml:space="preserve"><value>Ainda sem config.txt.</value></data>
   <data name="Eq_Reason_no-include" xml:space="preserve"><value>Ainda não aplicado.</value></data>
   <data name="Eq_Reason_no-file" xml:space="preserve"><value>Ainda não aplicado.</value></data>
@@ -292,6 +292,107 @@
   <data name="Auto_Example_gameOpen" xml:space="preserve"><value>Jogo na frente → perfil Jogar</value></data>
   <data name="Auto_Example_gameClose" xml:space="preserve"><value>Jogo fechou → perfil Trabalhar</value></data>
   <data name="Auto_Example_discord" xml:space="preserve"><value>Discord abriu → usar o fone</value></data>
+  <data name="Help_Tab_Health" xml:space="preserve"><value>Saúde</value></data>
+  <data name="Help_Tab_Drivers" xml:space="preserve"><value>Drivers</value></data>
+  <data name="Health_Tagline" xml:space="preserve"><value>Como está o som do seu PC, com o que foi medido e o que ainda falta verificar.</value></data>
+  <data name="Health_Score_Title" xml:space="preserve"><value>Saúde do áudio</value></data>
+  <data name="Health_Score_None" xml:space="preserve"><value>Ainda sem nada verificado</value></data>
+  <data name="Health_Score_Caption" xml:space="preserve"><value>Conta {0} checagens verificadas. {1} ficam "a verificar" e não somam nem tiram pontos.</value></data>
+  <data name="Health_Refresh" xml:space="preserve"><value>Verificar de novo</value></data>
+  <data name="Health_Checks" xml:space="preserve"><value>Checagens</value></data>
+  <data name="Health_Weight" xml:space="preserve"><value>vale {0} pontos</value></data>
+  <data name="Health_Informative" xml:space="preserve"><value>informativo</value></data>
+  <data name="Health_Evidence" xml:space="preserve"><value>Ver evidência</value></data>
+  <data name="Health_Report" xml:space="preserve"><value>Gerar laudo (HTML e JSON)</value></data>
+  <data name="Health_Report_Saved" xml:space="preserve"><value>Laudo salvo em {0}</value></data>
+  <data name="Health_Report_Title" xml:space="preserve"><value>Laudo de áudio do Lotus Sound</value></data>
+  <data name="Health_Report_Check" xml:space="preserve"><value>Checagem</value></data>
+  <data name="Health_Report_State" xml:space="preserve"><value>Estado</value></data>
+  <data name="Health_Report_What" xml:space="preserve"><value>O que significa</value></data>
+  <data name="Health_Missions" xml:space="preserve"><value>Missões</value></data>
+  <data name="Health_Mission_Progress" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="Health_Mission_declare" xml:space="preserve"><value>Diga onde estão a caixa e o fone (Conexões)</value></data>
+  <data name="Health_Mission_teach" xml:space="preserve"><value>Ensine o Lotus Sound a trocar seus conectores</value></data>
+  <data name="Health_Mission_switch" xml:space="preserve"><value>Troque caixa e fone com um clique</value></data>
+  <data name="Health_Mission_eq" xml:space="preserve"><value>Ative um preset do equalizador</value></data>
+  <data name="Health_Mission_channels" xml:space="preserve"><value>Jogue "De onde veio o som?"</value></data>
+  <data name="Health_Mission_abx" xml:space="preserve"><value>Passe no teste cego A/B</value></data>
+  <data name="Health_Achievements" xml:space="preserve"><value>Conquistas</value></data>
+  <data name="Health_Ach_first-switch" xml:space="preserve"><value>Primeira troca sem abrir o Realtek</value></data>
+  <data name="Health_Ach_first-switch_Desc" xml:space="preserve"><value>Trocou a saída pelo Lotus Sound, conferido pelos conectores.</value></data>
+  <data name="Health_Ach_channels" xml:space="preserve"><value>Som no lugar</value></data>
+  <data name="Health_Ach_channels_Desc" xml:space="preserve"><value>Esquerda, direita e centro certinhos.</value></data>
+  <data name="Health_Ach_abx" xml:space="preserve"><value>Ouvido treinado</value></data>
+  <data name="Health_Ach_abx_Desc" xml:space="preserve"><value>Acertou o teste cego com pouca chance de ter sido sorte.</value></data>
+  <data name="Health_Ach_health-100" xml:space="preserve"><value>Som redondo</value></data>
+  <data name="Health_Ach_health-100_Desc" xml:space="preserve"><value>Saúde 100 com tudo que foi verificado.</value></data>
+  <data name="Health_Games" xml:space="preserve"><value>Minijogos de calibração</value></data>
+  <data name="Health_Channels_Title" xml:space="preserve"><value>De onde veio o som?</value></data>
+  <data name="Health_Channels_Intro" xml:space="preserve"><value>Toca 3 bipes baixos na saída atual. Diga de onde veio cada um. Descobre canais trocados ou som mono.</value></data>
+  <data name="Health_Channels_Start" xml:space="preserve"><value>Começar</value></data>
+  <data name="Health_Channels_Again" xml:space="preserve"><value>Tocar de novo</value></data>
+  <data name="Health_Channels_Round" xml:space="preserve"><value>Bipe {0} de {1}: de onde veio?</value></data>
+  <data name="Health_Left" xml:space="preserve"><value>Esquerda</value></data>
+  <data name="Health_Center" xml:space="preserve"><value>Centro</value></data>
+  <data name="Health_Right" xml:space="preserve"><value>Direita</value></data>
+  <data name="Health_Channels_Correct" xml:space="preserve"><value>Tudo certo: esquerda e direita estão no lugar.</value></data>
+  <data name="Health_Channels_Swapped" xml:space="preserve"><value>Esquerda e direita parecem trocadas. Confira o lado do fone ou os cabos da caixa.</value></data>
+  <data name="Health_Channels_MaybeMono" xml:space="preserve"><value>Tudo saiu no centro: a saída pode estar em mono (ex.: fone Bluetooth em modo chamada).</value></data>
+  <data name="Health_Channels_Unsure" xml:space="preserve"><value>Resultado misturado. Tente de novo com o volume um pouco mais alto.</value></data>
+  <data name="Health_Abx_Title" xml:space="preserve"><value>Teste cego A/B</value></data>
+  <data name="Health_Abx_Intro" xml:space="preserve"><value>Ruído rosa com e sem o preset escolhido, no mesmo volume. Ouça A e B, depois X, e diga se X é A ou B. 8 rodadas.</value></data>
+  <data name="Health_Abx_Start" xml:space="preserve"><value>Começar com o preset atual</value></data>
+  <data name="Health_Abx_Round" xml:space="preserve"><value>Rodada {0} de {1}. {2}</value></data>
+  <data name="Health_Abx_IsA" xml:space="preserve"><value>X é A</value></data>
+  <data name="Health_Abx_IsB" xml:space="preserve"><value>X é B</value></data>
+  <data name="Health_Abx_Heard" xml:space="preserve"><value>Você acertou {0} de {1}. A chance de ter sido sorte é {2}%: você ouve a diferença.</value></data>
+  <data name="Health_Abx_Luck" xml:space="preserve"><value>Você acertou {0} de {1}. A chance de ter sido sorte é {2}%, então não dá para dizer que a diferença é audível. Tudo bem: muita gente não ouve.</value></data>
+  <data name="Health_Check_connections" xml:space="preserve"><value>Caixa e fone no mesmo dispositivo</value></data>
+  <data name="Health_Check_eq" xml:space="preserve"><value>Equalizador</value></data>
+  <data name="Health_Check_bluetooth" xml:space="preserve"><value>Fone Bluetooth em modo chamada</value></data>
+  <data name="Health_Check_default" xml:space="preserve"><value>Saída padrão estável (24 h)</value></data>
+  <data name="Health_Check_disconnects" xml:space="preserve"><value>Desconexões frequentes</value></data>
+  <data name="Health_Check_enhancements" xml:space="preserve"><value>Aprimoramentos e Equalizer APO</value></data>
+  <data name="Health_Check_rates" xml:space="preserve"><value>Taxas de amostragem</value></data>
+  <data name="Health_Check_spatial" xml:space="preserve"><value>Áudio espacial</value></data>
+  <data name="Health_Check_exclusive" xml:space="preserve"><value>Modo exclusivo</value></data>
+  <data name="Health_Explain_generic" xml:space="preserve"><value>Sem mais detalhes.</value></data>
+  <data name="Health_Explain_connections_ok" xml:space="preserve"><value>A troca entre caixa e fone está resolvida.</value></data>
+  <data name="Health_Explain_connections_declare" xml:space="preserve"><value>Ainda não sabemos onde está a caixa e onde está o fone.</value></data>
+  <data name="Health_Explain_connections_teach" xml:space="preserve"><value>Caixa e fone usam o mesmo dispositivo; sem ensinar, a troca não funciona.</value></data>
+  <data name="Health_Explain_connections_no-detection" xml:space="preserve"><value>O driver não informa os conectores; tudo segue suas respostas.</value></data>
+  <data name="Health_Explain_connections_no-reading" xml:space="preserve"><value>Não foi possível ler os dispositivos agora.</value></data>
+  <data name="Health_Explain_eq_ok" xml:space="preserve"><value>O arquivo do Lotus Sound está no Equalizer APO. O som passando pelo EQ não dá para medir.</value></data>
+  <data name="Health_Explain_eq_apo-missing" xml:space="preserve"><value>Equalizer APO não instalado: equalizador indisponível.</value></data>
+  <data name="Health_Explain_eq_apo-no-device" xml:space="preserve"><value>O Equalizer APO está instalado, mas em nenhuma saída.</value></data>
+  <data name="Health_Explain_eq_eq-not-set" xml:space="preserve"><value>Nenhum preset aplicado ainda.</value></data>
+  <data name="Health_Explain_bluetooth_ok" xml:space="preserve"><value>O fone Bluetooth não está no modo chamada.</value></data>
+  <data name="Health_Explain_bluetooth_no-bluetooth" xml:space="preserve"><value>Nenhum fone Bluetooth conectado.</value></data>
+  <data name="Health_Explain_bluetooth_no-reading" xml:space="preserve"><value>Não foi possível ler os dispositivos agora.</value></data>
+  <data name="Health_Explain_bluetooth_hands-free-default" xml:space="preserve"><value>O som sai pelo modo chamada (Hands-Free): mono e com qualidade reduzida.</value></data>
+  <data name="Health_Explain_default_ok" xml:space="preserve"><value>Ninguém trocou a saída sozinho nas últimas 24 horas.</value></data>
+  <data name="Health_Explain_default_not-watched" xml:space="preserve"><value>Só dá para observar com a trava de saída ligada.</value></data>
+  <data name="Health_Explain_default_changed-by-itself" xml:space="preserve"><value>A saída mudou sozinha nas últimas 24 horas e a trava voltou.</value></data>
+  <data name="Health_Explain_disconnects_not-watched" xml:space="preserve"><value>O Lotus Sound ainda não guarda o histórico de desconexões.</value></data>
+  <data name="Health_Explain_enhancements_ok" xml:space="preserve"><value>Os aprimoramentos estão ligados onde o Equalizer APO está.</value></data>
+  <data name="Health_Explain_enhancements_apo-missing" xml:space="preserve"><value>Sem Equalizer APO, não se aplica.</value></data>
+  <data name="Health_Explain_enhancements_enhancements-off" xml:space="preserve"><value>Aprimoramentos desligados: o Equalizer APO não age nessa saída.</value></data>
+  <data name="Health_Explain_rates_ok" xml:space="preserve"><value>Todas as saídas usam a mesma taxa.</value></data>
+  <data name="Health_Explain_rates_unavailable" xml:space="preserve"><value>O driver não informou a taxa (indisponível).</value></data>
+  <data name="Health_Explain_rates_rates-differ" xml:space="preserve"><value>As saídas usam taxas diferentes. Só informativo: pode causar um estalo ao trocar.</value></data>
+  <data name="Health_Explain_spatial_no-supported-api" xml:space="preserve"><value>O Windows não oferece uma forma suportada de ler isso.</value></data>
+  <data name="Health_Explain_exclusive_not-read" xml:space="preserve"><value>Ainda não lido. Só informativo.</value></data>
+  <data name="Health_Action_connections_declare" xml:space="preserve"><value>Abra Conexões e arraste Caixa e Fone para os conectores.</value></data>
+  <data name="Health_Action_connections_teach" xml:space="preserve"><value>Em Conexões, use "Preparar a troca automática".</value></data>
+  <data name="Health_Action_eq_apo-missing" xml:space="preserve"><value>Instale pelo site oficial, se quiser equalizar.</value></data>
+  <data name="Health_Action_eq_apo-no-device" xml:space="preserve"><value>Abra o Configurator do Equalizer APO e marque sua saída.</value></data>
+  <data name="Health_Action_eq_eq-not-set" xml:space="preserve"><value>Em Som &gt; Equalizador, escolha um preset e aplique.</value></data>
+  <data name="Health_Action_bluetooth_hands-free-default" xml:space="preserve"><value>Escolha a saída estéreo do fone (sem "Hands-Free") como padrão.</value></data>
+  <data name="Health_Action_default_not-watched" xml:space="preserve"><value>Ligue "Travar saída padrão" em Configurações.</value></data>
+  <data name="Health_Action_default_changed-by-itself" xml:space="preserve"><value>Veja qual programa troca a saída (jogos e chats às vezes fazem isso).</value></data>
+  <data name="Health_Action_enhancements_enhancements-off" xml:space="preserve"><value>Configurações do Windows &gt; Som &gt; sua saída &gt; Aprimoramentos de áudio: ligar.</value></data>
+  <data name="Health_Action_rates_rates-differ" xml:space="preserve"><value>Se ouvir estalos, iguale as taxas em Propriedades da saída &gt; Avançado.</value></data>
+  <data name="Health_Action_spatial_no-supported-api" xml:space="preserve"><value>Confira em Configurações do Windows &gt; Som &gt; sua saída &gt; Áudio espacial.</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Som</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>O volume de cada programa, separado em grupos.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Jogo</value></data>

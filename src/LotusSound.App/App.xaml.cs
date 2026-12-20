@@ -118,6 +118,23 @@ public partial class App : Application
         // Automation follows Windows audio events on its own source (a quiet one in screen tests).
         Func<Microsoft.UI.Dispatching.DispatcherQueue, AutomationHost> automationHost = queue => new AutomationHost(services!.GetRequiredService<LotusSound.Core.Automation.AutomationEngine>(),
             services!.GetRequiredService<AutomationViewModel>(), services!.GetRequiredService<IAudioEndpointReader>(), fakeAudio ? new QuietChanges() : new CoreAudioChangeSource(), queue);
+        collection.AddSingleton<LotusSound.Core.Health.ISoundPlayer>(fakeAudio ? new LotusSound.Infrastructure.Health.SilentSoundPlayer() : new LotusSound.Infrastructure.Health.WinmmSoundPlayer());
+        collection.AddSingleton(sp => new HealthViewModel(sp.GetRequiredService<IAudioEndpointReader>(), sp.GetRequiredService<LotusSound.Core.Connections.IPortDeclarationStore>(),
+            sp.GetRequiredService<LotusSound.Core.Realtek.ILearnedRetaskStore>(), sp.GetRequiredService<LotusSound.Core.Eq.IApoHost>(), sp.GetRequiredService<OperationJournal>(),
+            sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<LotusSound.Core.Health.ISoundPlayer>(), sp.GetRequiredService<IAppLog>(), TimeProvider.System));
+        // Saúde: the report carries the app version, the Windows build and the audio drivers read by the Drivers part.
+        Func<Views.HealthView> healthView = () =>
+        {
+            var health = services!.GetRequiredService<HealthViewModel>();
+            var eq = services!.GetRequiredService<EqualizerViewModel>();
+            return new Views.HealthView(health, () => eq.CurrentPreset(), () =>
+            {
+                var drivers = new List<string>();
+                try { drivers.AddRange(services!.GetRequiredService<LotusSound.Core.Drivers.IPcInventoryReader>().Read().Audio.Select(d => $"{d.Name} {d.Version}")); }
+                catch (Exception ex) { Log.Warning(ex, "Report: drivers not read"); }
+                return health.Report(display, Environment.OSVersion.Version.ToString(), drivers);
+            }, Path.Combine(paths.Root, "reports"));
+        };
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
 
@@ -126,7 +143,7 @@ public partial class App : Application
             var main = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>(),
                 services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>(),
                 services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>(), services.GetRequiredService<MixerViewModel>(), services.GetRequiredService<EqualizerViewModel>(),
-                services.GetRequiredService<AutomationViewModel>(), automationHost);
+                services.GetRequiredService<AutomationViewModel>(), automationHost, healthView);
             window = main;
             var queue = DispatcherQueue.GetForCurrentThread();
             // Waits on a kernel event (no polling) for "show yourself" from a second launch.

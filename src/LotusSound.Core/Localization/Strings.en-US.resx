@@ -221,7 +221,7 @@
   <data name="Eq_Reason_no-config-path" xml:space="preserve"><value>Install without a config folder.</value></data>
   <data name="Eq_Reason_no-device" xml:space="preserve"><value>Pick an output.</value></data>
   <data name="Eq_Reason_not-registered" xml:space="preserve"><value>Equalizer APO is not enabled on this output. Open the Equalizer APO Configurator and tick this output.</value></data>
-  <data name="Eq_Reason_enhancements-off" xml:space="preserve"><value>Enhancements are off on this output, so Equalizer APO does nothing. Turn them on in Windows Settings >gt; Sound >gt; this output.</value></data>
+  <data name="Eq_Reason_enhancements-off" xml:space="preserve"><value>Enhancements are off on this output, so Equalizer APO does nothing. Turn them on in Windows Settings &gt; Sound &gt; this output.</value></data>
   <data name="Eq_Reason_no-config" xml:space="preserve"><value>No config.txt yet.</value></data>
   <data name="Eq_Reason_no-include" xml:space="preserve"><value>Not applied yet.</value></data>
   <data name="Eq_Reason_no-file" xml:space="preserve"><value>Not applied yet.</value></data>
@@ -292,6 +292,107 @@
   <data name="Auto_Example_gameOpen" xml:space="preserve"><value>Game in front → Play profile</value></data>
   <data name="Auto_Example_gameClose" xml:space="preserve"><value>Game closed → Work profile</value></data>
   <data name="Auto_Example_discord" xml:space="preserve"><value>Discord opened → use headphones</value></data>
+  <data name="Help_Tab_Health" xml:space="preserve"><value>Health</value></data>
+  <data name="Help_Tab_Drivers" xml:space="preserve"><value>Drivers</value></data>
+  <data name="Health_Tagline" xml:space="preserve"><value>How your PC's sound is doing, with what was measured and what is still to check.</value></data>
+  <data name="Health_Score_Title" xml:space="preserve"><value>Audio health</value></data>
+  <data name="Health_Score_None" xml:space="preserve"><value>Nothing verified yet</value></data>
+  <data name="Health_Score_Caption" xml:space="preserve"><value>Counts {0} verified checks. {1} are "to check" and neither add nor remove points.</value></data>
+  <data name="Health_Refresh" xml:space="preserve"><value>Check again</value></data>
+  <data name="Health_Checks" xml:space="preserve"><value>Checks</value></data>
+  <data name="Health_Weight" xml:space="preserve"><value>worth {0} points</value></data>
+  <data name="Health_Informative" xml:space="preserve"><value>informative</value></data>
+  <data name="Health_Evidence" xml:space="preserve"><value>See evidence</value></data>
+  <data name="Health_Report" xml:space="preserve"><value>Create report (HTML and JSON)</value></data>
+  <data name="Health_Report_Saved" xml:space="preserve"><value>Report saved in {0}</value></data>
+  <data name="Health_Report_Title" xml:space="preserve"><value>Lotus Sound audio report</value></data>
+  <data name="Health_Report_Check" xml:space="preserve"><value>Check</value></data>
+  <data name="Health_Report_State" xml:space="preserve"><value>State</value></data>
+  <data name="Health_Report_What" xml:space="preserve"><value>What it means</value></data>
+  <data name="Health_Missions" xml:space="preserve"><value>Missions</value></data>
+  <data name="Health_Mission_Progress" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="Health_Mission_declare" xml:space="preserve"><value>Tell where the speakers and headphones are (Connections)</value></data>
+  <data name="Health_Mission_teach" xml:space="preserve"><value>Teach Lotus Sound to switch your jacks</value></data>
+  <data name="Health_Mission_switch" xml:space="preserve"><value>Switch speakers and headphones with one click</value></data>
+  <data name="Health_Mission_eq" xml:space="preserve"><value>Turn on an equalizer preset</value></data>
+  <data name="Health_Mission_channels" xml:space="preserve"><value>Play "Where did the sound come from?"</value></data>
+  <data name="Health_Mission_abx" xml:space="preserve"><value>Pass the blind A/B test</value></data>
+  <data name="Health_Achievements" xml:space="preserve"><value>Achievements</value></data>
+  <data name="Health_Ach_first-switch" xml:space="preserve"><value>First switch without opening Realtek</value></data>
+  <data name="Health_Ach_first-switch_Desc" xml:space="preserve"><value>Switched the output through Lotus Sound, checked by the jacks.</value></data>
+  <data name="Health_Ach_channels" xml:space="preserve"><value>Sound in place</value></data>
+  <data name="Health_Ach_channels_Desc" xml:space="preserve"><value>Left, right and centre all right.</value></data>
+  <data name="Health_Ach_abx" xml:space="preserve"><value>Trained ear</value></data>
+  <data name="Health_Ach_abx_Desc" xml:space="preserve"><value>Passed the blind test with little chance of luck.</value></data>
+  <data name="Health_Ach_health-100" xml:space="preserve"><value>Rounded sound</value></data>
+  <data name="Health_Ach_health-100_Desc" xml:space="preserve"><value>Health 100 on everything verified.</value></data>
+  <data name="Health_Games" xml:space="preserve"><value>Calibration mini-games</value></data>
+  <data name="Health_Channels_Title" xml:space="preserve"><value>Where did the sound come from?</value></data>
+  <data name="Health_Channels_Intro" xml:space="preserve"><value>Plays 3 quiet beeps on the current output. Say where each came from. Finds swapped channels or mono sound.</value></data>
+  <data name="Health_Channels_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Health_Channels_Again" xml:space="preserve"><value>Play again</value></data>
+  <data name="Health_Channels_Round" xml:space="preserve"><value>Beep {0} of {1}: where did it come from?</value></data>
+  <data name="Health_Left" xml:space="preserve"><value>Left</value></data>
+  <data name="Health_Center" xml:space="preserve"><value>Centre</value></data>
+  <data name="Health_Right" xml:space="preserve"><value>Right</value></data>
+  <data name="Health_Channels_Correct" xml:space="preserve"><value>All good: left and right are in place.</value></data>
+  <data name="Health_Channels_Swapped" xml:space="preserve"><value>Left and right look swapped. Check the headphone side or the speaker cables.</value></data>
+  <data name="Health_Channels_MaybeMono" xml:space="preserve"><value>Everything came from the centre: the output may be mono (e.g. Bluetooth headset in call mode).</value></data>
+  <data name="Health_Channels_Unsure" xml:space="preserve"><value>Mixed result. Try again with the volume a bit higher.</value></data>
+  <data name="Health_Abx_Title" xml:space="preserve"><value>Blind A/B test</value></data>
+  <data name="Health_Abx_Intro" xml:space="preserve"><value>Pink noise with and without the chosen preset, at the same level. Listen to A and B, then X, and say whether X is A or B. 8 rounds.</value></data>
+  <data name="Health_Abx_Start" xml:space="preserve"><value>Start with the current preset</value></data>
+  <data name="Health_Abx_Round" xml:space="preserve"><value>Round {0} of {1}. {2}</value></data>
+  <data name="Health_Abx_IsA" xml:space="preserve"><value>X is A</value></data>
+  <data name="Health_Abx_IsB" xml:space="preserve"><value>X is B</value></data>
+  <data name="Health_Abx_Heard" xml:space="preserve"><value>You got {0} of {1}. The chance it was luck is {2}%: you hear the difference.</value></data>
+  <data name="Health_Abx_Luck" xml:space="preserve"><value>You got {0} of {1}. The chance it was luck is {2}%, so we cannot say the difference is audible. That is fine: many people do not hear it.</value></data>
+  <data name="Health_Check_connections" xml:space="preserve"><value>Speakers and headphones on the same device</value></data>
+  <data name="Health_Check_eq" xml:space="preserve"><value>Equalizer</value></data>
+  <data name="Health_Check_bluetooth" xml:space="preserve"><value>Bluetooth headset in call mode</value></data>
+  <data name="Health_Check_default" xml:space="preserve"><value>Stable default output (24 h)</value></data>
+  <data name="Health_Check_disconnects" xml:space="preserve"><value>Frequent disconnections</value></data>
+  <data name="Health_Check_enhancements" xml:space="preserve"><value>Enhancements and Equalizer APO</value></data>
+  <data name="Health_Check_rates" xml:space="preserve"><value>Sample rates</value></data>
+  <data name="Health_Check_spatial" xml:space="preserve"><value>Spatial audio</value></data>
+  <data name="Health_Check_exclusive" xml:space="preserve"><value>Exclusive mode</value></data>
+  <data name="Health_Explain_generic" xml:space="preserve"><value>No further details.</value></data>
+  <data name="Health_Explain_connections_ok" xml:space="preserve"><value>Switching between speakers and headphones is sorted.</value></data>
+  <data name="Health_Explain_connections_declare" xml:space="preserve"><value>We do not know yet where the speakers and headphones are.</value></data>
+  <data name="Health_Explain_connections_teach" xml:space="preserve"><value>Speakers and headphones share one device; without teaching, switching does not work.</value></data>
+  <data name="Health_Explain_connections_no-detection" xml:space="preserve"><value>The driver does not report jacks; everything follows your answers.</value></data>
+  <data name="Health_Explain_connections_no-reading" xml:space="preserve"><value>Could not read the devices right now.</value></data>
+  <data name="Health_Explain_eq_ok" xml:space="preserve"><value>The Lotus Sound file is in Equalizer APO. The sound going through the EQ cannot be measured.</value></data>
+  <data name="Health_Explain_eq_apo-missing" xml:space="preserve"><value>Equalizer APO not installed: equalizer unavailable.</value></data>
+  <data name="Health_Explain_eq_apo-no-device" xml:space="preserve"><value>Equalizer APO is installed but on no output.</value></data>
+  <data name="Health_Explain_eq_eq-not-set" xml:space="preserve"><value>No preset applied yet.</value></data>
+  <data name="Health_Explain_bluetooth_ok" xml:space="preserve"><value>The Bluetooth headset is not in call mode.</value></data>
+  <data name="Health_Explain_bluetooth_no-bluetooth" xml:space="preserve"><value>No Bluetooth headset connected.</value></data>
+  <data name="Health_Explain_bluetooth_no-reading" xml:space="preserve"><value>Could not read the devices right now.</value></data>
+  <data name="Health_Explain_bluetooth_hands-free-default" xml:space="preserve"><value>Sound goes through call mode (Hands-Free): mono and lower quality.</value></data>
+  <data name="Health_Explain_default_ok" xml:space="preserve"><value>Nobody switched the output by itself in the last 24 hours.</value></data>
+  <data name="Health_Explain_default_not-watched" xml:space="preserve"><value>Only observable with the output lock on.</value></data>
+  <data name="Health_Explain_default_changed-by-itself" xml:space="preserve"><value>The output changed by itself in the last 24 hours and the lock put it back.</value></data>
+  <data name="Health_Explain_disconnects_not-watched" xml:space="preserve"><value>Lotus Sound does not keep a history of disconnections yet.</value></data>
+  <data name="Health_Explain_enhancements_ok" xml:space="preserve"><value>Enhancements are on where Equalizer APO is.</value></data>
+  <data name="Health_Explain_enhancements_apo-missing" xml:space="preserve"><value>Without Equalizer APO, it does not apply.</value></data>
+  <data name="Health_Explain_enhancements_enhancements-off" xml:space="preserve"><value>Enhancements off: Equalizer APO does nothing on that output.</value></data>
+  <data name="Health_Explain_rates_ok" xml:space="preserve"><value>All outputs use the same rate.</value></data>
+  <data name="Health_Explain_rates_unavailable" xml:space="preserve"><value>The driver did not report the rate (unavailable).</value></data>
+  <data name="Health_Explain_rates_rates-differ" xml:space="preserve"><value>Outputs use different rates. Informative only: it may click when switching.</value></data>
+  <data name="Health_Explain_spatial_no-supported-api" xml:space="preserve"><value>Windows offers no supported way to read this.</value></data>
+  <data name="Health_Explain_exclusive_not-read" xml:space="preserve"><value>Not read yet. Informative only.</value></data>
+  <data name="Health_Action_connections_declare" xml:space="preserve"><value>Open Connections and drag Speakers and Headphones to the jacks.</value></data>
+  <data name="Health_Action_connections_teach" xml:space="preserve"><value>In Connections, use "Set up the automatic switch".</value></data>
+  <data name="Health_Action_eq_apo-missing" xml:space="preserve"><value>Install it from the official site if you want an equalizer.</value></data>
+  <data name="Health_Action_eq_apo-no-device" xml:space="preserve"><value>Open the Equalizer APO Configurator and tick your output.</value></data>
+  <data name="Health_Action_eq_eq-not-set" xml:space="preserve"><value>In Sound &gt; Equalizer, pick a preset and apply.</value></data>
+  <data name="Health_Action_bluetooth_hands-free-default" xml:space="preserve"><value>Pick the headset's stereo output (without "Hands-Free") as default.</value></data>
+  <data name="Health_Action_default_not-watched" xml:space="preserve"><value>Turn on "Lock default output" in Settings.</value></data>
+  <data name="Health_Action_default_changed-by-itself" xml:space="preserve"><value>See which program switches the output (games and chats sometimes do).</value></data>
+  <data name="Health_Action_enhancements_enhancements-off" xml:space="preserve"><value>Windows Settings &gt; Sound &gt; your output &gt; Audio enhancements: on.</value></data>
+  <data name="Health_Action_rates_rates-differ" xml:space="preserve"><value>If you hear clicks, match the rates in output Properties &gt; Advanced.</value></data>
+  <data name="Health_Action_spatial_no-supported-api" xml:space="preserve"><value>Check in Windows Settings &gt; Sound &gt; your output &gt; Spatial audio.</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Sound</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>Each program's volume, in groups.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Game</value></data>

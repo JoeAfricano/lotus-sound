@@ -17,6 +17,7 @@ public sealed class CoreAudioReader : IAudioEndpointReader
     private static readonly PropertyKey FriendlyName = new(new("A45C254E-DF1C-4EFD-8020-67D146A850E0"), 14);
     private static readonly PropertyKey InterfaceFriendlyName = new(new("026E516E-B814-414B-83CD-856D6FEF4822"), 2);
     private static readonly PropertyKey FormFactor = new(new("1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E"), 0);
+    private static readonly PropertyKey DeviceFormat = new(new("F19F064D-082C-4E27-BC73-6882A1BB8E4C"), 0); // PKEY_AudioEngine_DeviceFormat
     public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
 
     public Task<RawSnapshot> ReadAsync(CancellationToken cancellation) =>
@@ -67,13 +68,14 @@ public sealed class CoreAudioReader : IAudioEndpointReader
         device.GetId(out var id);
         device.GetState(out var state);
         string name = "", adapter = "";
-        uint? formFactor = null;
+        uint? formFactor = null, sampleRate = null;
         device.OpenPropertyStore(0, out var store);
         try
         {
             name = ReadString(store, FriendlyName) ?? "";
             adapter = ReadString(store, InterfaceFriendlyName) ?? "";
             formFactor = ReadUInt(store, FormFactor);
+            sampleRate = ReadSampleRate(store);
         }
         finally { Com.Release(store); }
 
@@ -85,7 +87,7 @@ public sealed class CoreAudioReader : IAudioEndpointReader
             jacksError = $"0x{ex.HResult:X8}";
             if (Reported.TryAdd(id + jacksError, 0)) Log.Information("Jack description unavailable for {Endpoint}: {Error}", name, jacksError); // once per endpoint and error
         }
-        return new RawEndpoint(id, name, adapter, adapterId, state, formFactor, jacks, jacksError);
+        return new RawEndpoint(id, name, adapter, adapterId, state, formFactor, jacks, jacksError, sampleRate);
     }
 
     // Endpoint → its connector → the adapter's connector (an IPart) → IKsJackDescription(2). Same walk as the Windows SDK sample.
@@ -130,6 +132,22 @@ public sealed class CoreAudioReader : IAudioEndpointReader
         {
             store.GetValue(key, out var value);
             try { return value.Type == 31 ? Marshal.PtrToStringUni(value.Value) : null; } // VT_LPWSTR
+            finally { Com.PropVariantClear(ref value); }
+        }
+        catch (COMException) { return null; }
+    }
+
+    /// <summary>Shared-mode format of the device (VT_BLOB holding a WAVEFORMATEX): only the sample rate is kept.</summary>
+    private static uint? ReadSampleRate(IPropertyStore store)
+    {
+        try
+        {
+            store.GetValue(DeviceFormat, out var value);
+            try
+            {
+                var size = (uint)(value.Value & 0xFFFFFFFF);
+                return value.Type == 65 && size >= 8 && value.Value2 != 0 ? (uint)Marshal.ReadInt32(value.Value2, 4) : null; // VT_BLOB, nSamplesPerSec
+            }
             finally { Com.PropVariantClear(ref value); }
         }
         catch (COMException) { return null; }

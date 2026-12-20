@@ -12,7 +12,7 @@ public sealed record RawJack(uint ChannelMapping, uint Color, int ConnectionType
 
 /// <summary>A playback endpoint as read from Windows, before interpretation.</summary>
 public sealed record RawEndpoint(string Id, string Name, string? AdapterName, string? AdapterDeviceId, uint State, uint? FormFactor,
-    IReadOnlyList<RawJack>? Jacks, string? JacksError);
+    IReadOnlyList<RawJack>? Jacks, string? JacksError, uint? SampleRate = null);
 
 /// <summary>Inputs: recording endpoints, read only for their jacks (a rear jack set as line in shows up there, not among the outputs).</summary>
 public sealed record RawSnapshot(IReadOnlyList<RawEndpoint> Endpoints, string? DefaultId, string? DefaultCommunicationsId, IReadOnlyList<RawEndpoint>? Inputs = null);

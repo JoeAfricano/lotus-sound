@@ -72,7 +72,7 @@ public static class EqMath
         return 10 * Math.Log10(mean);
     }
 
-    private static (double, double, double, double, double, double) Coefficients(EqBand b)
+    internal static (double, double, double, double, double, double) Coefficients(EqBand b)
     {
         var w0 = 2 * Math.PI * b.Frequency / SampleRate;
         double cos = Math.Cos(w0), sin = Math.Sin(w0), alpha = sin / (2 * b.Q), a = Math.Pow(10, b.Gain / 40);

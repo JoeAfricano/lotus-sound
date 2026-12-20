@@ -21,12 +21,13 @@ public sealed partial class MainWindow : Window
     private readonly MixerViewModel mixer;
     private readonly EqualizerViewModel equalizer;
     private readonly AutomationViewModel automation;
+    private readonly Func<HealthView> healthView;
     private readonly AutomationHost automationHost;
     private int currentIndex = -1;
 
     public MainWindow(ShellViewModel viewModel, HomeViewModel home, DriversViewModel drivers, ConnectionsViewModel connections, RetaskViewModel retask,
         SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick, LotusSound.Core.QuickSwitch.OutputLockService outputLock, MixerViewModel mixer, EqualizerViewModel equalizer,
-        AutomationViewModel automation, Func<Microsoft.UI.Dispatching.DispatcherQueue, AutomationHost> automationHost)
+        AutomationViewModel automation, Func<Microsoft.UI.Dispatching.DispatcherQueue, AutomationHost> automationHost, Func<HealthView> healthView)
     {
         ViewModel = viewModel;
         this.home = home;
@@ -39,6 +40,7 @@ public sealed partial class MainWindow : Window
         this.mixer = mixer;
         this.equalizer = equalizer;
         this.automation = automation;
+        this.healthView = healthView;
         this.automationHost = automationHost(DispatcherQueue);
         settings.TrayModeChanged += (_, _) => automation.Apply();
         InitializeComponent();
@@ -73,7 +75,7 @@ public sealed partial class MainWindow : Window
                 Sections.Home => new HomeView(home, retask, connections, () => SwitchAsync(null), () => Nav.SelectedItem = Nav.MenuItems[1]),
                 Sections.Connections => new HomeView(home, retask, new ConnectionsView(connections, retask, embedded: true)),
                 Sections.Sound => new SoundView(mixer, equalizer, equalizer.Text, () => WinRT.Interop.WindowNative.GetWindowHandle(this)),
-                Sections.Help => new DriversView(drivers),
+                Sections.Help => new HelpView(equalizer.Text, healthView(), new DriversView(drivers), drivers.Heading, drivers.Tagline),
                 Sections.Settings => new SettingsView(settings, new AutomationView(automation)),
                 _ => new SectionView(section, ViewModel),
             };

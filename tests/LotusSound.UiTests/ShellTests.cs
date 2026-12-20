@@ -148,6 +148,25 @@ public class ShellTests
         Capture.Element(window).ToFile(Path.Combine(Shots(), "10-automation.png"));
     });
 
+    [UiFact]
+    public void Health_scores_only_verified_checks_runs_the_channel_game_and_saves_a_report() => RunApp(window =>
+    {
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_help")), "nav").Patterns.SelectionItem.Pattern.Select();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("HealthScore")) is { } s && s.Name != "—" ? s : null, "score");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("spatial")) is { Name: "NÃO VERIFICADO" } e ? e : null, "spatial not verified");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ChannelStart")), "start").Patterns.Invoke.Pattern.Invoke();
+        foreach (var _ in Enumerable.Range(0, 3))
+            Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("SideCenter")) is { IsEnabled: true } b ? b : null, "answer").Patterns.Invoke.Pattern.Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ChannelText")) is { } t && t.Name.StartsWith("Tudo saiu no centro") ? t : null, "verdict");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("HealthReport")), "report").Patterns.Invoke.Pattern.Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("HealthReportStatus")) is { } r && r.Name.StartsWith("Laudo salvo") ? r : null, "report saved");
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "08-health.png"));
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Part_drivers")), "drivers").Patterns.SelectionItem.Pattern.Select();
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "08b-drivers.png"));
+    });
+
     private static void Choose(Window window, string slotId, string role)
     {
         var combo = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId(slotId)), slotId).AsComboBox();

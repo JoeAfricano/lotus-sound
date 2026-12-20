@@ -32,5 +32,6 @@ public sealed partial class SoundView : UserControl
     {
         Tagline.Text = text[equalizer ? "Eq_Tagline" : "Mixer_Tagline"];
         Body.Content = equalizer ? eq ??= makeEq() : mixer;
+        Scroller.ChangeView(null, 0, null, true);
     }
 }

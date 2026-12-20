@@ -4,12 +4,7 @@
              xmlns:app="using:LotusSound.App"
              xmlns:vm="using:LotusSound.Core.ViewModels"
              Loaded="OnLoaded">
-  <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="32,22,32,36" Spacing="22" MaxWidth="1200" HorizontalAlignment="Left" app:Motion.Stagger="True">
-      <StackPanel Spacing="4">
-        <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
-        <TextBlock Text="{x:Bind ViewModel.Tagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}"/>
-      </StackPanel>
+    <StackPanel Spacing="22" app:Motion.Stagger="True">
 
       <InfoBar Severity="Warning" IsClosable="False" IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Message="{x:Bind ViewModel.ProblemText, Mode=OneWay}"/>
 
@@ -155,14 +150,5 @@
           </Border>
         </StackPanel>
       </Grid>
-
-      <!-- Saúde lives in Ajuda too (M10). -->
-      <Border Style="{StaticResource CardStyle}" AutomationProperties.AutomationId="HealthSoon">
-        <StackPanel Orientation="Horizontal" Spacing="12">
-          <FontIcon Glyph="&#xE95E;" FontSize="16" Foreground="{StaticResource RoseBrush}" VerticalAlignment="Center"/>
-          <TextBlock Text="{x:Bind ViewModel.HealthSoon}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" MaxWidth="900"/>
-        </StackPanel>
-      </Border>
     </StackPanel>
-  </ScrollViewer>
 </UserControl>

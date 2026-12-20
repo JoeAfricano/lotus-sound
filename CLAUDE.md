@@ -114,6 +114,17 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Prova: 100 de 100 unitários; 7 de 7 de tela (prints em `artifacts\ui-tests\2026-12-20_095612`).
 - Não verificado: regras disparando com jogos e cabos de verdade.
 
+## Estado em 20/12/2026 — M10 Saúde e gamificação
+
+- `Core/Health`: 9 checagens com evidência (conexões 25, equalizador 20, Bluetooth em modo chamada 15, saída padrão estável 24 h 15, desconexões 10, aprimoramentos 10, taxas de amostragem 5; áudio espacial e modo exclusivo só informativos). Nota 0–100 só com o que foi verificado; NÃO VERIFICADO não soma nem tira.
+- Taxa de amostragem lida do Windows (`PKEY_AudioEngine_DeviceFormat`); neste PC 48000 Hz.
+- Missões (6, "N de M") a partir do progresso real; conquistas locais (`achievements`).
+- Minijogos: "De onde veio o som?" (esquerda/direita/centro: acha canais trocados ou mono) e teste cego ABX de 8 rodadas com ruído rosa filtrado pelo preset em software, volume igualado, chance de sorte binomial. Sons feitos em memória (`WinmmSoundPlayer`), só tocam com clique.
+- Laudo HTML (identidade Lotus) e JSON em `<dados>\reports` (data, versão, build do Windows, drivers de som, cada checagem).
+- Ajuda = SelectorBar Saúde | Drivers.
+- Prova: 109 de 109 unitários; 8 de 8 de tela (prints em `artifacts\ui-tests\2026-12-20_100715`); hardware: checagens no PC real (leitura).
+- Não verificado: os bipes e o ABX ouvidos de verdade; desconexões ainda sem histórico (NÃO VERIFICADO).
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).
