@@ -50,6 +50,23 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
     {
         try { using var automation = new UIA3Automation(); FindWindow(automation)?.Patterns.Window.PatternOrDefault?.Close(); }
         catch (Exception ex) { Log.Warning(ex, "Closing the Realtek console failed"); }
+        hidden = null; // the window is gone; nothing to put back
+    }
+
+    // The console opened by Lotus Sound for reading stays hidden until Close().
+    private ConsoleCloak? hidden;
+
+    /// <summary>Opens the console already hidden: polls for its window every 15 ms and makes it invisible before it can be seen.</summary>
+    private async Task<(AutomationElement? Window, ConsoleCloak? Cloak)> LaunchHiddenAsync(UIA3Automation automation, CancellationToken cancellation)
+    {
+        var focus = ConsoleCloak.Foreground();
+        if (!TryOpen()) return (null, null);
+        var until = DateTime.UtcNow + OpenTimeout;
+        nint handle;
+        while ((handle = ConsoleCloak.Find(WindowTitle)) == 0 && DateTime.UtcNow < until) await Task.Delay(15, cancellation);
+        if (handle == 0) return (null, null);
+        var cloak = ConsoleCloak.Hide(handle, focus);
+        return (automation.FromHandle(handle), cloak);
     }
 
     /// <summary>Opens the console if needed (it stays open; the caller closes it) and reads the jack page with every option of every list.</summary>
@@ -79,6 +96,7 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
                     }
                     lists.Add(new ConsoleList(i, Selected(list), list.IsEnabled, options));
                 }
+                hidden?.RestoreFocus();
                 if (lists.Any(l => ConsoleOptions.Find(l.Options, ConsoleOptions.Input) is not null)) return (new ConsolePage(pageId, lists), ConsoleProblem.None);
             }
             return (null, ConsoleProblem.PageNotFound);
@@ -90,9 +108,7 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
     {
         var window = FindWindow(automation);
         if (window is not null) { await RestoreAsync(window, cancellation); return window; }
-        if (!TryOpen()) return null;
-        var until = DateTime.UtcNow + OpenTimeout;
-        while (window is null && DateTime.UtcNow < until) { await Task.Delay(300, cancellation); window = FindWindow(automation); }
+        (window, hidden) = await LaunchHiddenAsync(automation, cancellation);
         return window;
     }
 
@@ -102,15 +118,21 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
         var window = FindWindow(automation);
         var opened = false;
         var restored = false;
+        ConsoleCloak? cloak = null;
         if (window is null)
         {
-            if (!TryOpen()) return ConsoleProblem.NotInstalled;
+            if (!IsInstalled) return ConsoleProblem.NotInstalled;
             opened = true;
-            var until = DateTime.UtcNow + OpenTimeout;
-            while (window is null && DateTime.UtcNow < until) { await Task.Delay(300, cancellation); window = FindWindow(automation); }
+            (window, cloak) = await LaunchHiddenAsync(automation, cancellation);
             if (window is null) return ConsoleProblem.Unresponsive;
         }
-        else restored = await RestoreAsync(window, cancellation);
+        else
+        {
+            // Minimized by the user: it must come back to normal to show its pages, so it is hidden first.
+            if (window.Patterns.Window.PatternOrDefault?.WindowVisualState.ValueOrDefault == WindowVisualState.Minimized)
+                cloak = ConsoleCloak.Hide(window.Properties.NativeWindowHandle.ValueOrDefault, ConsoleCloak.Foreground());
+            restored = await RestoreAsync(window, cancellation);
+        }
         try
         {
             if (!await GoToPageAsync(window, pageId, cancellation)) return ConsoleProblem.PageNotFound;
@@ -136,8 +158,10 @@ public sealed class RealtekConsoleAutomation : IRealtekConsole
         }
         finally
         {
+            cloak?.RestoreFocus();
             if (opened) try { window.Patterns.Window.PatternOrDefault?.Close(); } catch (Exception) { /* closing is a courtesy */ }
             else if (restored) try { window.Patterns.Window.PatternOrDefault?.SetWindowVisualState(WindowVisualState.Minimized); } catch (Exception) { /* as the user had it */ }
+            if (!opened) cloak?.Dispose(); // a closed window needs nothing back; a minimized one gets its own style again
         }
     }, cancellation);
 

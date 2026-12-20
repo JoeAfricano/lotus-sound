@@ -135,6 +135,11 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Prova: 117 de 117 unitários; 9 de 9 de tela no Debug e 9 de 9 na versão empacotada (`artifacts\dist\LotusSound`).
 - Não verificado: instalar/desinstalar pelo instalador, atualização de verdade (sem repositório), idioma trocado pela tela e reaberto.
 
+## Estado em 20/12/2026 — troca sem mostrar o Realtek
+
+- `ConsoleCloak`: ao abrir o Realtek Audio Console para a troca, a janela vira transparente (camada com alfa 0, cliques passam), sai da barra de tarefas e o foco volta para o programa anterior (ex.: o jogo). Não minimiza (minimizado o console não mostra as listas). Achado por `FindWindow` a cada 15 ms.
+- Provado no PC real (`ConsoleHiddenHardwareTests`, nada muda): leitura e "aplicar o que já está escolhido" com o console escondido; 2 de 230 amostras de 5 ms viram a janela antes de esconder (~10 ms no começo), foco voltou, console fechado no fim.
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).
