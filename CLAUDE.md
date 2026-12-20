@@ -80,6 +80,14 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Início gamificado: missão "prepare seu som" (3 passos que acendem, barra de progresso, some quando tudo pronto); troca virou seletor Caixa | Fone com o lado ativo aceso.
 - Prova: 71 de 71 unitários; 4 de 4 de tela (prints em `artifacts\ui-tests\2026-12-19_173123`); leitura do console minimizado no PC real em 3,5 s.
 
+## Estado em 20/12/2026 — M5 parte 2
+
+- `OutputLockService` (Core): travar saída padrão, desligado por padrão; por eventos (fonte de eventos própria), volta para a saída escolhida com leitura de volta e diário, conta as voltas, não briga por saída desplugada, desiste após 3 voltas em 1 minuto. Troca pedida pelo usuário (botão, bandeja, atalho) vira a nova saída travada (`QuickSwitchService.Switched`).
+- Iniciar com o Windows: `RunKeyStartup` (HKCU Run, `--tray`, lido de volta); instância de dev usa `MemoryStartup` (nunca toca o registro). `--tray` abre escondido só se o Modo bandeja estiver ligado.
+- Atalho escolhível (`Hotkeys`: Ctrl+Alt+F12/F11/F10/F9, Ctrl+Shift+F12, Ctrl+Alt+S), registrado de novo na hora.
+- Prova: 76 de 76 unitários; 4 de 4 de tela (prints em `artifacts\ui-tests\2026-12-20_092655`).
+- Não verificado: abrir pelo Windows com `--tray` e o travamento com um HDMI de verdade.
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).
@@ -101,6 +109,7 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 Ver `docs/build.md`. Resumo: `dotnet build LotusSound.slnx -c Debug -p:Platform=x64`; `dotnet test LotusSound.slnx -c Debug -p:Platform=x64`; `tools\Run-UiTests.ps1`.
 
 ## Lições
+- Rode `dotnet test tests/LotusSound.Tests -c Debug -p:Platform=x64` **sem** `--no-build`: o build da solução sai em `bin\x64\Debug` e o `--no-build` pode testar uma dll velha (aconteceu em 19/12: 2 testes de abas quebrados passaram despercebidos).
 - PowerShell 5.1: `Get-Content`/`Set-Content` estragam acentos em arquivos UTF-8 sem BOM. Para editar arquivos com acentos, use a ferramenta Edit ou `[IO.File]::ReadAllText(..., UTF8)`.
 - Comentário XML não pode conter `--` (quebra o .csproj).
 - Testes FlaUI: no `finally`, não chame `WaitWhileMainHandleIsMissing` depois de fechar o app — a exceção esconde o erro real.
