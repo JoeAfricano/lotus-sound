@@ -239,6 +239,59 @@
   <data name="Eq_Preset_bass_Desc" xml:space="preserve"><value>Mais graves, sem embolar.</value></data>
   <data name="Eq_Preset_night" xml:space="preserve"><value>Noite (volume baixo)</value></data>
   <data name="Eq_Preset_night_Desc" xml:space="preserve"><value>Menos graves e chiado; vozes claras com volume baixo.</value></data>
+  <data name="Auto_Title" xml:space="preserve"><value>Automação</value></data>
+  <data name="Auto_Body" xml:space="preserve"><value>Regras que trocam a saída, o volume ou o equalizador sozinhas quando algo acontece. Só funcionam com o Modo bandeja ligado, porque o app precisa estar aberto para perceber.</value></data>
+  <data name="Auto_State_Off" xml:space="preserve"><value>Desligada.</value></data>
+  <data name="Auto_State_On" xml:space="preserve"><value>Ligada: as regras ligadas abaixo estão valendo.</value></data>
+  <data name="Auto_State_NeedsTray" xml:space="preserve"><value>Ligada, mas parada: ligue o Modo bandeja para as regras rodarem.</value></data>
+  <data name="Auto_Profiles" xml:space="preserve"><value>Perfis</value></data>
+  <data name="Auto_Profiles_Help" xml:space="preserve"><value>Um clique aplica tudo de uma vez.</value></data>
+  <data name="Auto_Rules" xml:space="preserve"><value>Regras</value></data>
+  <data name="Auto_Rules_Help" xml:space="preserve"><value>Os exemplos vêm desligados. Ligue só o que fizer sentido para você.</value></data>
+  <data name="Auto_Paused" xml:space="preserve"><value>Pausada: rodou mais de 5 vezes em 1 minuto (proteção contra laço).</value></data>
+  <data name="Auto_Resume" xml:space="preserve"><value>Retomar</value></data>
+  <data name="Auto_Remove" xml:space="preserve"><value>Remover</value></data>
+  <data name="Auto_Runs" xml:space="preserve"><value>O que aconteceu</value></data>
+  <data name="Auto_Runs_Empty" xml:space="preserve"><value>Nenhuma regra rodou ainda.</value></data>
+  <data name="Auto_Editor" xml:space="preserve"><value>Nova regra</value></data>
+  <data name="Auto_Editor_Name" xml:space="preserve"><value>Nome</value></data>
+  <data name="Auto_Editor_When" xml:space="preserve"><value>Quando</value></data>
+  <data name="Auto_Editor_Which" xml:space="preserve"><value>Programa ou saída (ex.: cs2, Discord, @game para qualquer jogo)</value></data>
+  <data name="Auto_Editor_Do" xml:space="preserve"><value>Fazer</value></data>
+  <data name="Auto_Editor_Target" xml:space="preserve"><value>Alvo (perfil, saída, programa, grupo ou preset)</value></data>
+  <data name="Auto_Editor_Value" xml:space="preserve"><value>Volume</value></data>
+  <data name="Auto_Editor_Add" xml:space="preserve"><value>Adicionar regra</value></data>
+  <data name="Auto_Editor_Missing" xml:space="preserve"><value>Preencha o quando e o alvo.</value></data>
+  <data name="Auto_Editor_Unnamed" xml:space="preserve"><value>Minha regra</value></data>
+  <data name="Auto_Editor_Added" xml:space="preserve"><value>Regra "{0}" adicionada e ligada.</value></data>
+  <data name="Auto_Trigger_AppStarted" xml:space="preserve"><value>Programa abriu</value></data>
+  <data name="Auto_Trigger_AppClosed" xml:space="preserve"><value>Programa fechou</value></data>
+  <data name="Auto_Trigger_AppForeground" xml:space="preserve"><value>Programa veio para a frente</value></data>
+  <data name="Auto_Trigger_AppBackground" xml:space="preserve"><value>Programa saiu da frente</value></data>
+  <data name="Auto_Trigger_DeviceConnected" xml:space="preserve"><value>Saída conectada</value></data>
+  <data name="Auto_Trigger_DeviceDisconnected" xml:space="preserve"><value>Saída desconectada</value></data>
+  <data name="Auto_Trigger_DefaultChanged" xml:space="preserve"><value>Saída padrão mudou</value></data>
+  <data name="Auto_Trigger_ProfileActivated" xml:space="preserve"><value>Perfil ativado</value></data>
+  <data name="Auto_Action_ActivateOutput" xml:space="preserve"><value>Usar a saída</value></data>
+  <data name="Auto_Action_AppVolume" xml:space="preserve"><value>Volume do programa</value></data>
+  <data name="Auto_Action_GroupVolume" xml:space="preserve"><value>Volume do grupo</value></data>
+  <data name="Auto_Action_EqPreset" xml:space="preserve"><value>Preset do equalizador</value></data>
+  <data name="Auto_Action_ActivateProfile" xml:space="preserve"><value>Ativar perfil</value></data>
+  <data name="Auto_Rule_Summary" xml:space="preserve"><value>{0}: {1} → {2}</value></data>
+  <data name="Auto_AnyGame" xml:space="preserve"><value>qualquer jogo</value></data>
+  <data name="Auto_Any" xml:space="preserve"><value>qualquer</value></data>
+  <data name="Auto_Speakers" xml:space="preserve"><value>caixa</value></data>
+  <data name="Auto_Headphones" xml:space="preserve"><value>fone</value></data>
+  <data name="Auto_Do_Profile" xml:space="preserve"><value>perfil {0}</value></data>
+  <data name="Auto_Do_Output" xml:space="preserve"><value>usar {0}</value></data>
+  <data name="Auto_Do_Volume" xml:space="preserve"><value>{0} em {1}%</value></data>
+  <data name="Auto_Do_Eq" xml:space="preserve"><value>equalizador "{0}"</value></data>
+  <data name="Auto_Profile_play" xml:space="preserve"><value>Jogar</value></data>
+  <data name="Auto_Profile_work" xml:space="preserve"><value>Trabalhar</value></data>
+  <data name="Auto_Profile_movie" xml:space="preserve"><value>Filme</value></data>
+  <data name="Auto_Example_gameOpen" xml:space="preserve"><value>Jogo na frente → perfil Jogar</value></data>
+  <data name="Auto_Example_gameClose" xml:space="preserve"><value>Jogo fechou → perfil Trabalhar</value></data>
+  <data name="Auto_Example_discord" xml:space="preserve"><value>Discord abriu → usar o fone</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Som</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>O volume de cada programa, separado em grupos.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Jogo</value></data>
@@ -370,7 +423,7 @@
   <data name="Settings_Hotkey_Off" xml:space="preserve"><value>funciona com o Modo bandeja ligado</value></data>
   <data name="Settings_On" xml:space="preserve"><value>Ligado</value></data>
   <data name="Settings_Off" xml:space="preserve"><value>Desligado</value></data>
-  <data name="Settings_MoreSoon" xml:space="preserve"><value>Em desenvolvimento: Automação (regras como "quando o jogo abrir, use o fone" e perfis prontos, etapa M9), idioma, histórico de alterações e Restaurar tudo (etapa M11).</value></data>
+  <data name="Settings_MoreSoon" xml:space="preserve"><value>Em desenvolvimento: idioma, histórico de alterações e Restaurar tudo (etapa M11).</value></data>
   <data name="Tray_Status" xml:space="preserve"><value>Saindo em: {0}</value></data>
   <data name="Tray_StatusUnknown" xml:space="preserve"><value>Saída atual: não verificada</value></data>
   <data name="Tray_RealtekTarget" xml:space="preserve"><value>{0} · {1}</value></data>

@@ -20,10 +20,13 @@ public sealed partial class MainWindow : Window
     private readonly LotusSound.Core.QuickSwitch.OutputLockService outputLock;
     private readonly MixerViewModel mixer;
     private readonly EqualizerViewModel equalizer;
+    private readonly AutomationViewModel automation;
+    private readonly AutomationHost automationHost;
     private int currentIndex = -1;
 
     public MainWindow(ShellViewModel viewModel, HomeViewModel home, DriversViewModel drivers, ConnectionsViewModel connections, RetaskViewModel retask,
-        SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick, LotusSound.Core.QuickSwitch.OutputLockService outputLock, MixerViewModel mixer, EqualizerViewModel equalizer)
+        SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick, LotusSound.Core.QuickSwitch.OutputLockService outputLock, MixerViewModel mixer, EqualizerViewModel equalizer,
+        AutomationViewModel automation, Func<Microsoft.UI.Dispatching.DispatcherQueue, AutomationHost> automationHost)
     {
         ViewModel = viewModel;
         this.home = home;
@@ -35,6 +38,9 @@ public sealed partial class MainWindow : Window
         this.outputLock = outputLock;
         this.mixer = mixer;
         this.equalizer = equalizer;
+        this.automation = automation;
+        this.automationHost = automationHost(DispatcherQueue);
+        settings.TrayModeChanged += (_, _) => automation.Apply();
         InitializeComponent();
         Title = viewModel.AppName;
         ExtendsContentIntoTitleBar = true;
@@ -68,7 +74,7 @@ public sealed partial class MainWindow : Window
                 Sections.Connections => new HomeView(home, retask, new ConnectionsView(connections, retask, embedded: true)),
                 Sections.Sound => new SoundView(mixer, equalizer, equalizer.Text, () => WinRT.Interop.WindowNative.GetWindowHandle(this)),
                 Sections.Help => new DriversView(drivers),
-                Sections.Settings => new SettingsView(settings),
+                Sections.Settings => new SettingsView(settings, new AutomationView(automation)),
                 _ => new SectionView(section, ViewModel),
             };
         // The new page comes in from the side of the tab that was clicked.

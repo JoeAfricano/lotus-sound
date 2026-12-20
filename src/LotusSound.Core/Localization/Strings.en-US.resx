@@ -239,6 +239,59 @@
   <data name="Eq_Preset_bass_Desc" xml:space="preserve"><value>More bass without mud.</value></data>
   <data name="Eq_Preset_night" xml:space="preserve"><value>Night (low volume)</value></data>
   <data name="Eq_Preset_night_Desc" xml:space="preserve"><value>Less bass and hiss; clear voices at low volume.</value></data>
+  <data name="Auto_Title" xml:space="preserve"><value>Automation</value></data>
+  <data name="Auto_Body" xml:space="preserve"><value>Rules that switch the output, volume or equalizer by themselves when something happens. They only work with tray mode on, because the app must be open to notice.</value></data>
+  <data name="Auto_State_Off" xml:space="preserve"><value>Off.</value></data>
+  <data name="Auto_State_On" xml:space="preserve"><value>On: the rules turned on below are active.</value></data>
+  <data name="Auto_State_NeedsTray" xml:space="preserve"><value>On but stopped: turn on tray mode for rules to run.</value></data>
+  <data name="Auto_Profiles" xml:space="preserve"><value>Profiles</value></data>
+  <data name="Auto_Profiles_Help" xml:space="preserve"><value>One click applies everything at once.</value></data>
+  <data name="Auto_Rules" xml:space="preserve"><value>Rules</value></data>
+  <data name="Auto_Rules_Help" xml:space="preserve"><value>Examples come off. Turn on only what makes sense for you.</value></data>
+  <data name="Auto_Paused" xml:space="preserve"><value>Paused: it ran more than 5 times in 1 minute (loop protection).</value></data>
+  <data name="Auto_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Auto_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Auto_Runs" xml:space="preserve"><value>What happened</value></data>
+  <data name="Auto_Runs_Empty" xml:space="preserve"><value>No rule has run yet.</value></data>
+  <data name="Auto_Editor" xml:space="preserve"><value>New rule</value></data>
+  <data name="Auto_Editor_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Auto_Editor_When" xml:space="preserve"><value>When</value></data>
+  <data name="Auto_Editor_Which" xml:space="preserve"><value>Program or output (e.g. cs2, Discord, @game for any game)</value></data>
+  <data name="Auto_Editor_Do" xml:space="preserve"><value>Do</value></data>
+  <data name="Auto_Editor_Target" xml:space="preserve"><value>Target (profile, output, program, group or preset)</value></data>
+  <data name="Auto_Editor_Value" xml:space="preserve"><value>Volume</value></data>
+  <data name="Auto_Editor_Add" xml:space="preserve"><value>Add rule</value></data>
+  <data name="Auto_Editor_Missing" xml:space="preserve"><value>Fill in the when and the target.</value></data>
+  <data name="Auto_Editor_Unnamed" xml:space="preserve"><value>My rule</value></data>
+  <data name="Auto_Editor_Added" xml:space="preserve"><value>Rule "{0}" added and turned on.</value></data>
+  <data name="Auto_Trigger_AppStarted" xml:space="preserve"><value>Program started</value></data>
+  <data name="Auto_Trigger_AppClosed" xml:space="preserve"><value>Program closed</value></data>
+  <data name="Auto_Trigger_AppForeground" xml:space="preserve"><value>Program came to the front</value></data>
+  <data name="Auto_Trigger_AppBackground" xml:space="preserve"><value>Program left the front</value></data>
+  <data name="Auto_Trigger_DeviceConnected" xml:space="preserve"><value>Output connected</value></data>
+  <data name="Auto_Trigger_DeviceDisconnected" xml:space="preserve"><value>Output disconnected</value></data>
+  <data name="Auto_Trigger_DefaultChanged" xml:space="preserve"><value>Default output changed</value></data>
+  <data name="Auto_Trigger_ProfileActivated" xml:space="preserve"><value>Profile activated</value></data>
+  <data name="Auto_Action_ActivateOutput" xml:space="preserve"><value>Use output</value></data>
+  <data name="Auto_Action_AppVolume" xml:space="preserve"><value>Program volume</value></data>
+  <data name="Auto_Action_GroupVolume" xml:space="preserve"><value>Group volume</value></data>
+  <data name="Auto_Action_EqPreset" xml:space="preserve"><value>Equalizer preset</value></data>
+  <data name="Auto_Action_ActivateProfile" xml:space="preserve"><value>Activate profile</value></data>
+  <data name="Auto_Rule_Summary" xml:space="preserve"><value>{0}: {1} → {2}</value></data>
+  <data name="Auto_AnyGame" xml:space="preserve"><value>any game</value></data>
+  <data name="Auto_Any" xml:space="preserve"><value>any</value></data>
+  <data name="Auto_Speakers" xml:space="preserve"><value>speakers</value></data>
+  <data name="Auto_Headphones" xml:space="preserve"><value>headphones</value></data>
+  <data name="Auto_Do_Profile" xml:space="preserve"><value>profile {0}</value></data>
+  <data name="Auto_Do_Output" xml:space="preserve"><value>use {0}</value></data>
+  <data name="Auto_Do_Volume" xml:space="preserve"><value>{0} at {1}%</value></data>
+  <data name="Auto_Do_Eq" xml:space="preserve"><value>equalizer "{0}"</value></data>
+  <data name="Auto_Profile_play" xml:space="preserve"><value>Play</value></data>
+  <data name="Auto_Profile_work" xml:space="preserve"><value>Work</value></data>
+  <data name="Auto_Profile_movie" xml:space="preserve"><value>Movie</value></data>
+  <data name="Auto_Example_gameOpen" xml:space="preserve"><value>Game in front → Play profile</value></data>
+  <data name="Auto_Example_gameClose" xml:space="preserve"><value>Game closed → Work profile</value></data>
+  <data name="Auto_Example_discord" xml:space="preserve"><value>Discord opened → use headphones</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Sound</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>Each program's volume, in groups.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Game</value></data>
@@ -370,7 +423,7 @@
   <data name="Settings_Hotkey_Off" xml:space="preserve"><value>works while tray mode is on</value></data>
   <data name="Settings_On" xml:space="preserve"><value>On</value></data>
   <data name="Settings_Off" xml:space="preserve"><value>Off</value></data>
-  <data name="Settings_MoreSoon" xml:space="preserve"><value>In development: Automation (rules such as "when the game opens, use the headphones" and ready-made profiles, stage M9), language, change history and Restore everything (stage M11).</value></data>
+  <data name="Settings_MoreSoon" xml:space="preserve"><value>In development: language, change history and Restore everything (milestone M11).</value></data>
   <data name="Tray_Status" xml:space="preserve"><value>Playing on: {0}</value></data>
   <data name="Tray_StatusUnknown" xml:space="preserve"><value>Current output: not verified</value></data>
   <data name="Tray_RealtekTarget" xml:space="preserve"><value>{0} · {1}</value></data>

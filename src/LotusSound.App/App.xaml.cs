@@ -109,6 +109,15 @@ public partial class App : Application
         collection.AddSingleton(sp => new EqualizerViewModel(sp.GetRequiredService<LotusSound.Core.Eq.EqualizerService>(), sp.GetRequiredService<LotusSound.Core.Eq.IApoHost>(),
             sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), Environment.OSVersion.Version.ToString()));
         collection.AddSingleton<SettingsViewModel>();
+        collection.AddSingleton(sp => new LotusSound.Core.Automation.AutomationEngine(new LotusSound.Core.Automation.AutomationActions(
+            sp.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>(), sp.GetRequiredService<LotusSound.Core.Mixer.IAudioSessionBackend>(),
+            sp.GetRequiredService<LotusSound.Core.Eq.EqualizerService>(), sp.GetRequiredService<LotusSound.Core.Eq.IApoHost>(), sp.GetRequiredService<ISettingsStore>(),
+            k => sp.GetRequiredService<ITextCatalog>()[k]), TimeProvider.System, sp.GetRequiredService<IAppLog>()));
+        collection.AddSingleton(sp => new AutomationViewModel(sp.GetRequiredService<LotusSound.Core.Automation.AutomationEngine>(), sp.GetRequiredService<ISettingsStore>(),
+            sp.GetRequiredService<ITextCatalog>(), () => sp.GetRequiredService<SettingsViewModel>().TrayEnabled));
+        // Automation follows Windows audio events on its own source (a quiet one in screen tests).
+        Func<Microsoft.UI.Dispatching.DispatcherQueue, AutomationHost> automationHost = queue => new AutomationHost(services!.GetRequiredService<LotusSound.Core.Automation.AutomationEngine>(),
+            services!.GetRequiredService<AutomationViewModel>(), services!.GetRequiredService<IAudioEndpointReader>(), fakeAudio ? new QuietChanges() : new CoreAudioChangeSource(), queue);
         collection.AddSingleton(sp => new ShellViewModel(sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), processStart, display));
         services = collection.BuildServiceProvider();
 
@@ -116,7 +125,8 @@ public partial class App : Application
         {
             var main = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>(),
                 services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<LotusSound.Core.QuickSwitch.QuickSwitchService>(),
-                services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>(), services.GetRequiredService<MixerViewModel>(), services.GetRequiredService<EqualizerViewModel>());
+                services.GetRequiredService<LotusSound.Core.QuickSwitch.OutputLockService>(), services.GetRequiredService<MixerViewModel>(), services.GetRequiredService<EqualizerViewModel>(),
+                services.GetRequiredService<AutomationViewModel>(), automationHost);
             window = main;
             var queue = DispatcherQueue.GetForCurrentThread();
             // Waits on a kernel event (no polling) for "show yourself" from a second launch.

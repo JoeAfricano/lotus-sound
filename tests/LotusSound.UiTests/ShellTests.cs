@@ -132,6 +132,22 @@ public class ShellTests
         Capture.Element(window).ToFile(Path.Combine(Shots(), "07-equalizer.png"));
     });
 
+    [UiFact]
+    public void Automation_starts_off_and_a_profile_runs_and_is_recorded() => RunApp(window =>
+    {
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_settings")), "nav").Patterns.SelectionItem.Pattern.Select();
+        var toggle = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("AutoToggle")), "auto toggle");
+        Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, toggle.Patterns.Toggle.Pattern.ToggleState.Value);
+        Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Rule_ex-game-open")), "example").Patterns.Toggle.Pattern.ToggleState.Value);
+        toggle.Patterns.Toggle.Pattern.Toggle();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("AutoState")) is { } s && s.Name.StartsWith("Ligada:") ? s : null, "running");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("play")), "profile").Patterns.Invoke.Pattern.Invoke();
+        var run = Retry(() => window.FindFirstDescendant(cf => cf.ByName("Jogar · EqPreset:footsteps")), "run recorded");
+        if (run.Patterns.ScrollItem.IsSupported) run.Patterns.ScrollItem.Pattern.ScrollIntoView();
+        Thread.Sleep(450);
+        Capture.Element(window).ToFile(Path.Combine(Shots(), "10-automation.png"));
+    });
+
     private static void Choose(Window window, string slotId, string role)
     {
         var combo = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId(slotId)), slotId).AsComboBox();

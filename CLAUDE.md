@@ -105,6 +105,15 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Não verificado: APO real (não instalado), aviso de administrador real, arrastar pontos com o mouse, A/B audível, "preset por jogo" (fica com a Automação, M9).
 - Prova: 94 de 94 unitários; 6 de 6 de tela (prints em `artifacts\ui-tests\2026-12-20_094719`); detector no PC real (leitura).
 
+## Estado em 20/12/2026 — M9 Automação
+
+- `Core/Automation`: `AutomationEngine` (prioridade, espera de 1,5 s por regra, no máximo 5 execuções por minuto e depois pausa com AVISO, histórico das execuções), `AutomationEvents` (leituras viram eventos), `AutomationActions` (usa QuickSwitch, sessões do Mixer e o EqualizerService sem pedir administrador). Perfis Jogar/Trabalhar/Filme; 3 regras de exemplo **desligadas**; automação desligada por padrão e só roda com o Modo bandeja ligado.
+- `App/AutomationHost`: eventos de áudio do Windows, janela da frente por WinEvent (sem varredura) e lista de programas a cada 3 s fora da thread da tela; tudo para quando a automação desliga.
+- Tela: cartão Automação em Configurações (liga/desliga, perfis num clique, regras com liga/desliga, nova regra, "O que aconteceu"). "Preset por jogo" = regra Programa veio para a frente → Preset do equalizador.
+- Rotear app (API não documentada) continua fora.
+- Prova: 100 de 100 unitários; 7 de 7 de tela (prints em `artifacts\ui-tests\2026-12-20_095612`).
+- Não verificado: regras disparando com jogos e cabos de verdade.
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).

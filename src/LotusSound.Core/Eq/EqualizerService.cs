@@ -46,7 +46,7 @@ public sealed class EqualizerService(IApoHost apo, OperationJournal journal, IAp
 
     public bool CanUndo => lastOperation is not null;
 
-    public async Task<EqApplyOutcome> ApplyAsync(EqPreset preset, ApoDevice? device, CancellationToken cancellation)
+    public async Task<EqApplyOutcome> ApplyAsync(EqPreset preset, ApoDevice? device, CancellationToken cancellation, bool mayElevate = true)
     {
         var status = apo.Detect();
         if (!status.Installed) return EqApplyOutcome.NotInstalled;
@@ -60,7 +60,7 @@ public sealed class EqualizerService(IApoHost apo, OperationJournal journal, IAp
         Backup(op.Id, beforeOurs, beforeConfig);
         if (config.Length < beforeConfig.Length) log.Warning($"Equalizer: new config.txt is smaller than the old one ({config.Length} < {beforeConfig.Length})");
 
-        var outcome = await apo.WriteAsync(ours, config, mayElevate: true, cancellation);
+        var outcome = await apo.WriteAsync(ours, config, mayElevate, cancellation);
         if (outcome != ApoWriteOutcome.Written)
         {
             journal.MarkFailed(op.Id, outcome.ToString());

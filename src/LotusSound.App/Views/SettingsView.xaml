@@ -92,6 +92,8 @@
         </Grid>
       </Border>
 
+      <ContentControl x:Name="AutomationSlot" HorizontalContentAlignment="Stretch"/>
+
       <Border Style="{StaticResource CardStyle}" Opacity="0.85">
         <StackPanel Orientation="Horizontal" Spacing="10">
           <FontIcon Glyph="&#xE9F5;" FontSize="13" Foreground="{StaticResource RoseBrush}"/>
