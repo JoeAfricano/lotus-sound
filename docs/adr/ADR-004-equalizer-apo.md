@@ -1,6 +1,6 @@
 # ADR-004 — Equalizer APO
 
-**Status:** aceito (M0); detecção definida no spike M7
+**Status:** aceito (M0); detecção definida no spike M7 (`docs/research/apo-deteccao.md`, 20/12/2026)
 
 ## Decisão
 - Nunca instalar o Equalizer APO silenciosamente: sem ele, cartão explicativo com link para o site oficial.
