@@ -41,6 +41,7 @@ public sealed class HealthViewModel : ObservableObject
     private readonly ISoundPlayer player;
     private readonly IAppLog log;
     private readonly TimeProvider clock;
+    private readonly IDisconnectStore disconnects;
     private readonly Random random;
     private IReadOnlyList<HealthCheck> checks = [];
     private int? score;
@@ -50,9 +51,10 @@ public sealed class HealthViewModel : ObservableObject
     private byte[]? soundA, soundB;
 
     public HealthViewModel(IAudioEndpointReader reader, IPortDeclarationStore declarations, ILearnedRetaskStore learned, IApoHost apo, OperationJournal journal,
-        ISettingsStore store, ITextCatalog text, ISoundPlayer player, IAppLog log, TimeProvider clock, Random? random = null)
+        ISettingsStore store, ITextCatalog text, ISoundPlayer player, IAppLog log, TimeProvider clock, IDisconnectStore disconnects, Random? random = null)
     {
         this.reader = reader; this.declarations = declarations; this.learned = learned; this.apo = apo; this.journal = journal;
+        this.disconnects = disconnects;
         this.store = store; this.text = text; this.player = player; this.log = log; this.clock = clock; this.random = random ?? new Random();
         channelText = text["Health_Channels_Intro"];
         abxText = text["Health_Abx_Intro"];
@@ -110,7 +112,7 @@ public sealed class HealthViewModel : ObservableObject
         var plan = ConnectionClassifier.Classify(ConnectionClassifier.PhysicalJacks(snapshot), declarations.Load());
         var status = apo.Detect();
         return new HealthInputs(raw, plan, learned.Load() is not null, status, status.Installed ? apo.ReadOurs() : null, journal.History(),
-            store.Get(OutputLockService.EnabledKey) == "1", clock.GetUtcNow());
+            store.Get(OutputLockService.EnabledKey) == "1", clock.GetUtcNow(), DisconnectWatcher.Read(store, disconnects, clock.GetUtcNow()));
     }
 
     private HealthRow Row(HealthCheck c)

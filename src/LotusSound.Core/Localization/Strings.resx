@@ -372,7 +372,10 @@
   <data name="Health_Explain_default_ok" xml:space="preserve"><value>Ninguém trocou a saída sozinho nas últimas 24 horas.</value></data>
   <data name="Health_Explain_default_not-watched" xml:space="preserve"><value>Só dá para observar com a trava de saída ligada.</value></data>
   <data name="Health_Explain_default_changed-by-itself" xml:space="preserve"><value>A saída mudou sozinha nas últimas 24 horas e a trava voltou.</value></data>
-  <data name="Health_Explain_disconnects_not-watched" xml:space="preserve"><value>O Lotus Sound ainda não guarda o histórico de desconexões.</value></data>
+  <data name="Health_Explain_disconnects_not-watched" xml:space="preserve"><value>Ainda sem dados: o Lotus Sound conta as quedas enquanto está aberto ou na bandeja.</value></data>
+  <data name="Health_Explain_disconnects_ok" xml:space="preserve"><value>Nenhuma queda frequente nas últimas 24 horas.</value></data>
+  <data name="Health_Explain_disconnects_frequent" xml:space="preserve"><value>Algo caiu 5 vezes ou mais em 24 horas: cabo frouxo, conector com mau contato ou fone Bluetooth longe.</value></data>
+  <data name="Health_Action_disconnects_frequent" xml:space="preserve"><value>Veja na evidência o que caiu. Encaixe bem o cabo, troque de porta ou aproxime o fone Bluetooth.</value></data>
   <data name="Health_Explain_enhancements_ok" xml:space="preserve"><value>Os aprimoramentos estão ligados onde o Equalizer APO está.</value></data>
   <data name="Health_Explain_enhancements_apo-missing" xml:space="preserve"><value>Sem Equalizer APO, não se aplica.</value></data>
   <data name="Health_Explain_enhancements_enhancements-off" xml:space="preserve"><value>Aprimoramentos desligados: o Equalizer APO não age nessa saída.</value></data>

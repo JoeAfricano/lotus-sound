@@ -165,6 +165,30 @@ public class ShellTests
     });
 
     [UiFact]
+    public void Language_chosen_in_settings_is_used_when_the_app_opens_again() => RunApp((window, app, start) =>
+    {
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_settings")), "nav").Patterns.SelectionItem.Pattern.Select();
+        var language = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Language")), "language").AsComboBox();
+        language.Patterns.ScrollItem.PatternOrDefault?.ScrollIntoView();
+        language.Select("English");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByName("Salvo. Feche e abra o Lotus Sound para ver no novo idioma.")), "saved note");
+        using (var p = Process.GetProcessById(app.ProcessId)) { p.Kill(); p.WaitForExit(10000); }
+        var again = new ProcessStartInfo(start.FileName, "--dev-instance") { UseShellExecute = false, WorkingDirectory = start.WorkingDirectory };
+        foreach (var key in new[] { "LOTUSSOUND_DATA_DIR", "LOTUSSOUND_FAKE_AUDIO" }) again.Environment[key] = start.Environment[key];
+        using var second = Application.Launch(again);
+        using var automation = new UIA3Automation();
+        try
+        {
+            var w = FlaUI.Core.Tools.Retry.WhileNull(() => second.GetMainWindow(automation, TimeSpan.FromSeconds(2)), TimeSpan.FromSeconds(60), TimeSpan.FromMilliseconds(500), ignoreException: true).Result!;
+            Retry(() => w.FindFirstDescendant(cf => cf.ByAutomationId("Nav_settings")) is { Name: "Settings" } e ? e : null, "english tab");
+            Retry(() => w.FindFirstDescendant(cf => cf.ByAutomationId("Nav_help")) is { Name: "Help" } e ? e : null, "english help");
+            Thread.Sleep(450);
+            Capture.Element(w).ToFile(Path.Combine(Shots(), "12-english-after-reopen.png"));
+        }
+        finally { using var p = Process.GetProcessById(second.ProcessId); p.Kill(); p.WaitForExit(10000); }
+    });
+
+    [UiFact]
     public void Health_scores_only_verified_checks_runs_the_channel_game_and_saves_a_report() => RunApp(window =>
     {
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_help")), "nav").Patterns.SelectionItem.Pattern.Select();

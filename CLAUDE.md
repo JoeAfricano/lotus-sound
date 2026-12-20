@@ -143,6 +143,13 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Console escondido some da lista do UI Automation: fechar e achar pela janela (`FindWindow` + `WM_CLOSE`); console esquecido escondido por uma execução anterior é fechado antes de abrir de novo.
 - Lição: testes que mexem no console ficam na coleção `RealtekConsole` (o xUnit rodava duas classes ao mesmo tempo e uma atrapalhava a outra).
 
+## Estado em 20/12/2026 (noite) — desconexões e idioma conferidos
+
+- Saúde: checagem "desconexões frequentes" agora real. `DisconnectWatcher` (Core) conta quedas (saída ativa que some/desplugada, conector com detecção que perde o plugue) por eventos do Windows enquanto o app está aberto ou na bandeja; quedas até 15 s depois de uma troca do próprio Lotus Sound não contam. Guardado em `events_log` (source `disconnect`, 30 dias). 5 ou mais em 24 h = AVISO; sem dados = NÃO VERIFICADO.
+- Idioma: teste de tela escolhe English, fecha, abre sem `--lang` e confere as abas em inglês.
+- Prova: 120 de 120 unitários; 10 de 10 de tela (prints em `artifacts\ui-tests\2026-12-20_190621`).
+- Não verificado: queda real de cabo ou Bluetooth.
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).

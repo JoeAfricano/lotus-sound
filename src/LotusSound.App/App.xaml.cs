@@ -125,7 +125,11 @@ public partial class App : Application
         collection.AddSingleton<LotusSound.Core.Health.ISoundPlayer>(fakeAudio ? new LotusSound.Infrastructure.Health.SilentSoundPlayer() : new LotusSound.Infrastructure.Health.WinmmSoundPlayer());
         collection.AddSingleton(sp => new HealthViewModel(sp.GetRequiredService<IAudioEndpointReader>(), sp.GetRequiredService<LotusSound.Core.Connections.IPortDeclarationStore>(),
             sp.GetRequiredService<LotusSound.Core.Realtek.ILearnedRetaskStore>(), sp.GetRequiredService<LotusSound.Core.Eq.IApoHost>(), sp.GetRequiredService<OperationJournal>(),
-            sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<LotusSound.Core.Health.ISoundPlayer>(), sp.GetRequiredService<IAppLog>(), TimeProvider.System));
+            sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<LotusSound.Core.Health.ISoundPlayer>(), sp.GetRequiredService<IAppLog>(), TimeProvider.System, sp.GetRequiredService<LotusSound.Core.Health.IDisconnectStore>()));
+        // Saúde, desconexões: counted while the app runs (window or tray), by Windows events only.
+        collection.AddSingleton<LotusSound.Core.Health.IDisconnectStore, SqliteDisconnectStore>();
+        collection.AddSingleton(sp => new LotusSound.Core.Health.DisconnectWatcher(sp.GetRequiredService<IAudioEndpointReader>(), fakeAudio ? new QuietChanges() : new CoreAudioChangeSource(),
+            sp.GetRequiredService<LotusSound.Core.Health.IDisconnectStore>(), sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<OperationJournal>(), sp.GetRequiredService<IAppLog>(), TimeProvider.System));
         // Restaurar tudo (M11): every step checks itself; nothing here touches the Realtek jacks or the default output.
         collection.AddSingleton(sp => new MaintenanceViewModel(sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<OperationJournal>(), () =>
         {
@@ -172,6 +176,7 @@ public partial class App : Application
             // Waits on a kernel event (no polling) for "show yourself" from a second launch.
             var wait = ThreadPool.RegisterWaitForSingleObject(show!, (_, _) => queue.TryEnqueue(main.ShowFromTray), null, Timeout.Infinite, false);
             window.Closed += (_, _) => { wait.Unregister(null); Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
+            _ = services.GetRequiredService<LotusSound.Core.Health.DisconnectWatcher>().StartAsync();
             if (cmd.Contains("--tray") && main.StartInTray()) Log.Information("Started hidden in the tray (start with Windows)");
             else
             {

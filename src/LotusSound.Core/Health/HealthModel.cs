@@ -12,7 +12,7 @@ namespace LotusSound.Core.Health;
 
 /// <summary>Everything the checks look at, read before (no check reads Windows by itself, so all of them are tested).</summary>
 public sealed record HealthInputs(RawSnapshot? Raw, ConnectionPlan? Plan, bool SwitchLearned, ApoStatus Apo, string? OurApoFile,
-    IReadOnlyList<OperationRecord> Journal, bool LockOn, DateTimeOffset Now);
+    IReadOnlyList<OperationRecord> Journal, bool LockOn, DateTimeOffset Now, DisconnectWatch? Disconnects = null);
 
 /// <summary>One check: state with reason, the raw evidence, and its weight in the score (0 = informative).</summary>
 public sealed record HealthCheck(string Key, CheckResult Result, string Evidence, int Weight);
@@ -31,7 +31,7 @@ public static class HealthChecks
     public static IReadOnlyList<HealthCheck> Run(HealthInputs i) =>
     [
         Connections(i), Eq(i), Bluetooth(i), Default(i),
-        new("disconnects", CheckResult.NotVerified("not-watched"), "", Weights["disconnects"]),
+        DisconnectsCheck(i),
         Enhancements(i), Rates(i),
         new("spatial", CheckResult.NotVerified("no-supported-api"), "", 0),
         new("exclusive", CheckResult.NotVerified("not-read"), "", 0),
@@ -58,6 +58,15 @@ public static class HealthChecks
         var evidence = $"apo={i.Apo.Version}; registered={i.Apo.Devices.Count(d => d.Registered)}; file={(i.OurApoFile is null ? "none" : "present")}";
         if (!i.Apo.Devices.Any(d => d.Registered)) return new("eq", CheckResult.Failure("apo-no-device"), evidence, w);
         return new("eq", i.OurApoFile is not null && ApoConfig.IsValid(i.OurApoFile) ? CheckResult.Ok() : CheckResult.Warning("eq-not-set"), evidence, w);
+    }
+
+    private static HealthCheck DisconnectsCheck(HealthInputs i)
+    {
+        var w = Weights["disconnects"];
+        if (i.Disconnects is not { } d) return new("disconnects", CheckResult.NotVerified("not-watched"), "", w);
+        var evidence = string.Join("; ", d.Last24h.GroupBy(e => e.Device).Select(g => $"{g.Key} ×{g.Count()}"));
+        evidence = $"24h={d.Last24h.Count}; since={d.Since:yyyy-MM-dd HH:mm}" + (evidence.Length > 0 ? "; " + evidence : "");
+        return new("disconnects", d.Last24h.Count >= Health.Disconnects.Frequent ? CheckResult.Warning("frequent") : CheckResult.Ok(), evidence, w);
     }
 
     private static HealthCheck Enhancements(HealthInputs i)

@@ -372,7 +372,10 @@
   <data name="Health_Explain_default_ok" xml:space="preserve"><value>Nobody switched the output by itself in the last 24 hours.</value></data>
   <data name="Health_Explain_default_not-watched" xml:space="preserve"><value>Only observable with the output lock on.</value></data>
   <data name="Health_Explain_default_changed-by-itself" xml:space="preserve"><value>The output changed by itself in the last 24 hours and the lock put it back.</value></data>
-  <data name="Health_Explain_disconnects_not-watched" xml:space="preserve"><value>Lotus Sound does not keep a history of disconnections yet.</value></data>
+  <data name="Health_Explain_disconnects_not-watched" xml:space="preserve"><value>No data yet: Lotus Sound counts drops while it is open or in the tray.</value></data>
+  <data name="Health_Explain_disconnects_ok" xml:space="preserve"><value>No frequent drops in the last 24 hours.</value></data>
+  <data name="Health_Explain_disconnects_frequent" xml:space="preserve"><value>Something dropped 5 times or more in 24 hours: loose cable, bad contact in a jack or Bluetooth headset too far.</value></data>
+  <data name="Health_Action_disconnects_frequent" xml:space="preserve"><value>See in the evidence what dropped. Push the cable in, try another port or move the Bluetooth headset closer.</value></data>
   <data name="Health_Explain_enhancements_ok" xml:space="preserve"><value>Enhancements are on where Equalizer APO is.</value></data>
   <data name="Health_Explain_enhancements_apo-missing" xml:space="preserve"><value>Without Equalizer APO, it does not apply.</value></data>
   <data name="Health_Explain_enhancements_enhancements-off" xml:space="preserve"><value>Enhancements off: Equalizer APO does nothing on that output.</value></data>
