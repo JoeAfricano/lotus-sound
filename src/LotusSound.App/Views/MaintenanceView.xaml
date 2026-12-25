@@ -23,6 +23,7 @@
 
     <!-- Updates -->
     <Border Style="{StaticResource GlassCardStyle}">
+      <StackPanel>
       <Grid ColumnSpacing="18">
         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <Border Width="44" Height="44" CornerRadius="13" Background="{StaticResource IconTileBrush}" VerticalAlignment="Top">
@@ -41,6 +42,17 @@
           <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind T['Maint_Update_Install']}" Click="OnInstall" Visibility="{x:Bind ViewModel.HasAvailable, Mode=OneWay}" HorizontalAlignment="Stretch"/>
         </StackPanel>
       </Grid>
+      <!-- What is new in the version found (release notes), as in the Lotus. -->
+      <StackPanel Spacing="6" Margin="62,14,0,0" Visibility="{x:Bind ViewModel.HasAvailable, Mode=OneWay}">
+        <Grid>
+          <TextBlock Text="{x:Bind ViewModel.AvailableTitle, Mode=OneWay}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+          <HyperlinkButton Content="{x:Bind T['Maint_Update_Page']}" Click="OnOpenRelease" HorizontalAlignment="Right"/>
+        </Grid>
+        <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto">
+          <TextBlock Text="{x:Bind ViewModel.AvailableNotes, Mode=OneWay}" FontSize="13" LineHeight="20" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" IsTextSelectionEnabled="True" AutomationProperties.AutomationId="UpdateNotes"/>
+        </ScrollViewer>
+      </StackPanel>
+      </StackPanel>
     </Border>
 
     <!-- Restore everything -->

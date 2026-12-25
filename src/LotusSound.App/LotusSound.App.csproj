@@ -25,6 +25,8 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705"/>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0"/>
     <Content Include="Assets\*.png;Assets\*.ico" CopyToOutputDirectory="PreserveNewest"/>
+    <!-- Lotus Sound engine (C++, built by src\LotusSound.Engine\build.cmd); left out when not built. -->
+    <None Include="..\LotusSound.Engine\bin\LotusSound.Engine.dll;..\LotusSound.Engine\bin\EngineSetup.exe" Condition="Exists('..\LotusSound.Engine\bin\EngineSetup.exe')" Link="engine\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
     <ProjectReference Include="../LotusSound.Core/LotusSound.Core.csproj"/>
     <ProjectReference Include="../LotusSound.Infrastructure/LotusSound.Infrastructure.csproj"/>
   </ItemGroup>

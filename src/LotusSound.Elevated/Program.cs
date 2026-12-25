@@ -24,6 +24,8 @@ try
         Log.Information("Elevated helper wrote the Equalizer APO files: exit {Code}", code);
         return code;
     }
+    if (check.Request.Command is ElevatedCommands.EngineInstall or ElevatedCommands.EngineRemove)
+        return LotusSound.Infrastructure.Eq.EngineSetupRunner.RunFromHelper(check.Request.Command == ElevatedCommands.EngineInstall, check.Request.Arguments);
     Log.Information("Elevated helper accepted {Command}; not implemented yet", check.Request.Command);
     return 3;
 }

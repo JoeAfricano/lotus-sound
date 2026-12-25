@@ -20,99 +20,128 @@
       <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="420"/><ColumnDefinition x:Name="CabinetColumn" Width="380"/></Grid.ColumnDefinitions>
 
       <StackPanel Spacing="20" app:Motion.Stagger="True">
-        <!-- Início: the current output (with the switch) and, beside it, the mission or the summary. -->
-        <Grid x:Name="HeroRow" ColumnSpacing="20">
-          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-        <!-- Current output: the one card with the main action. -->
-        <Border x:Name="HeroCard" Style="{StaticResource HeroCardStyle}" app:Motion.Lift="True">
-          <StackPanel Spacing="12">
-            <TextBlock Text="{x:Bind ViewModel.CurrentOutputLabel}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource RoseBrush}" CharacterSpacing="60"/>
-            <StackPanel Orientation="Horizontal" Spacing="16">
-              <Border Width="52" Height="52" CornerRadius="10" Background="{StaticResource IconTileBrush}" BorderBrush="#40F2A7BE" BorderThickness="1">
-                <FontIcon Glyph="&#xE7F5;" FontSize="24" Foreground="{StaticResource RoseBrush}"/>
-              </Border>
-              <StackPanel>
-                <TextBlock Text="{x:Bind ViewModel.CurrentOutputName, Mode=OneWay}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
-                           TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="CurrentOutput"/>
-                <TextBlock Text="{x:Bind ViewModel.CurrentOutputDetail, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"/>
-              </StackPanel>
-            </StackPanel>
-            <!-- Where the sound goes: one row per place (learned Caixa and Fone first, then every other active output).
-                 The one playing now is lit; tapping another switches, through the same path as the tray and the hotkey. -->
-            <StackPanel x:Name="OutputPicker" Visibility="Collapsed" Spacing="6" Margin="0,8,0,0" AutomationProperties.AutomationId="OutputPicker">
-              <TextBlock x:Name="OutputPickerLabel" Style="{StaticResource EyebrowStyle}" Margin="0,0,0,2"/>
-              <StackPanel x:Name="OutputRows" Spacing="6"/>
-            </StackPanel>
-            <Border x:Name="SwitchSoon" Visibility="Collapsed" Margin="0,8,0,0" Padding="14,12" CornerRadius="10" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
-              <StackPanel Orientation="Horizontal" Spacing="10">
-                <FontIcon Glyph="&#xE8AB;" FontSize="16" Foreground="{StaticResource PinkBrush}" VerticalAlignment="Top" Margin="0,2,0,0"/>
-                <TextBlock x:Name="SwitchSoonText" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" MaxWidth="440"/>
-              </StackPanel>
-            </Border>
-            <TextBlock x:Name="ToggleProblem" Visibility="Collapsed" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" MaxWidth="420" HorizontalAlignment="Left" AutomationProperties.AutomationId="HomeToggleProblem"/>
-          </StackPanel>
-        </Border>
-
-        <StackPanel Grid.Column="1" Spacing="20">
-        <!-- Início summary: where each thing is and whether the switch is ready. Details live in Conexões. -->
-        <Border x:Name="SummaryCard" Style="{StaticResource CardStyle}" Visibility="Collapsed" AutomationProperties.AutomationId="HomeSummary">
-          <StackPanel Spacing="14">
-            <StackPanel x:Name="Chips" Orientation="Horizontal" Spacing="10">
-              <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,7">
-                <StackPanel Orientation="Horizontal" Spacing="8">
+        <!-- Início hub: the sound playing now, big, over its cover art (like a game launcher's featured title). Where it plays
+             is picked right here (Caixa | Fone | other outputs); the sounds to choose from sit on the shelf below. -->
+        <Grid x:Name="HeroRow">
+        <Border x:Name="HeroCard" CornerRadius="16" BorderThickness="1" BorderBrush="{StaticResource HeroBorderBrush}" MinHeight="290" app:Motion.Lift="True">
+          <Grid>
+            <Viewbox x:Name="HeroArt" Stretch="UniformToFill" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            <Rectangle IsHitTestVisible="False">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                  <GradientStop Color="#F20D0C0E" Offset="0"/>
+                  <GradientStop Color="#C00D0C0E" Offset="0.45"/>
+                  <GradientStop Color="#200D0C0E" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+            <Grid Padding="30,26" RowSpacing="18">
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel Spacing="6" MaxWidth="560" HorizontalAlignment="Left">
+                <TextBlock x:Name="HeroEyebrow" Style="{StaticResource EyebrowStyle}"/>
+                <TextBlock x:Name="HeroTitle" FontSize="38" FontFamily="Segoe UI Variable Display" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+                           TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="CurrentOutput"/>
+                <StackPanel x:Name="HeroDevice" Orientation="Horizontal" Spacing="8">
                   <FontIcon Glyph="&#xE7F5;" FontSize="14" Foreground="{StaticResource RoseBrush}"/>
-                  <TextBlock x:Name="SpeakersChip" FontSize="13" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummarySpeakers"/>
+                  <TextBlock Text="{x:Bind ViewModel.CurrentOutputName, Mode=OneWay}" FontSize="14" Foreground="{StaticResource TextBrush}"
+                             TextTrimming="CharacterEllipsis"/>
+                  <TextBlock x:Name="HeroPreset" FontSize="14" Foreground="{StaticResource SecondaryTextBrush}"/>
                 </StackPanel>
-              </Border>
-              <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,7">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <FontIcon Glyph="&#xE7F6;" FontSize="14" Foreground="{StaticResource RoseBrush}"/>
-                  <TextBlock x:Name="PhonesChip" FontSize="13" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummaryPhones"/>
+              </StackPanel>
+              <!-- Connections at a glance (details in Conexões). -->
+              <StackPanel x:Name="SummaryCard" Grid.Column="1" Visibility="Collapsed" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <StackPanel x:Name="Chips" Orientation="Horizontal" Spacing="8">
+                  <Border Background="#99000000" CornerRadius="12" Padding="11,6">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                      <FontIcon Glyph="&#xE7F5;" FontSize="13" Foreground="{StaticResource RoseBrush}"/>
+                      <TextBlock x:Name="SpeakersChip" FontSize="12" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummarySpeakers"/>
+                    </StackPanel>
+                  </Border>
+                  <Border Background="#99000000" CornerRadius="12" Padding="11,6">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                      <FontIcon Glyph="&#xE7F6;" FontSize="13" Foreground="{StaticResource RoseBrush}"/>
+                      <TextBlock x:Name="PhonesChip" FontSize="12" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummaryPhones"/>
+                    </StackPanel>
+                  </Border>
+                  <Border Background="#99000000" CornerRadius="12" Padding="11,6">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                      <FontIcon x:Name="ReadyIcon" Glyph="&#xE73E;" FontSize="13" Foreground="{StaticResource RoseBrush}"/>
+                      <TextBlock x:Name="ReadyChip" FontSize="12" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummaryReady"/>
+                    </StackPanel>
+                  </Border>
                 </StackPanel>
-              </Border>
-              <Border Background="{StaticResource PillBrush}" CornerRadius="12" Padding="12,7">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <FontIcon x:Name="ReadyIcon" Glyph="&#xE73E;" FontSize="14" Foreground="{StaticResource RoseBrush}"/>
-                  <TextBlock x:Name="ReadyChip" FontSize="13" Foreground="{StaticResource TextBrush}" AutomationProperties.AutomationId="SummaryReady"/>
+                <HyperlinkButton Content="{x:Bind ViewModel.EditConnections}" Click="OnOpenConnections" Padding="0" HorizontalAlignment="Right" Foreground="{StaticResource RoseBrush}" AutomationProperties.AutomationId="SummaryEdit"/>
+              </StackPanel>
+              <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Spacing="10">
+                <!-- Where the sound goes: one pill per place (learned Caixa and Fone first, then every other active output). -->
+                <StackPanel x:Name="OutputPicker" Visibility="Collapsed" Spacing="8" AutomationProperties.AutomationId="OutputPicker">
+                  <TextBlock x:Name="OutputPickerLabel" Style="{StaticResource EyebrowStyle}"/>
+                  <StackPanel x:Name="OutputRows" Orientation="Horizontal" Spacing="10"/>
                 </StackPanel>
-              </Border>
-            </StackPanel>
-            <TextBlock Text="{x:Bind ViewModel.HotkeyHint}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
-            <HyperlinkButton Content="{x:Bind ViewModel.EditConnections}" Click="OnOpenConnections" Padding="0" Foreground="{StaticResource RoseBrush}" AutomationProperties.AutomationId="SummaryEdit"/>
-          </StackPanel>
+                <Border x:Name="SwitchSoon" Visibility="Collapsed" Padding="14,10" CornerRadius="10" Background="#99000000" HorizontalAlignment="Left">
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <FontIcon Glyph="&#xE8AB;" FontSize="16" Foreground="{StaticResource PinkBrush}" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                    <TextBlock x:Name="SwitchSoonText" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" MaxWidth="520"/>
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="{x:Bind ViewModel.HotkeyHint}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" MaxWidth="560" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="ToggleProblem" Visibility="Collapsed" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" MaxWidth="520" HorizontalAlignment="Left" AutomationProperties.AutomationId="HomeToggleProblem"/>
+              </StackPanel>
+            </Grid>
+          </Grid>
         </Border>
+        </Grid>
 
-        <!-- Mission: three steps that light up as they are done; it leaves once everything is ready. -->
-        <Border x:Name="SetupCard" Style="{StaticResource GlassCardStyle}" Visibility="Collapsed">
-          <StackPanel Spacing="14">
+        <!-- Meus sons: profiles the player builds (name, cover, output, preset) and picks here with one tap. -->
+        <Border x:Name="ProfilesCard" Style="{StaticResource CardStyle}" Visibility="Collapsed">
+          <StackPanel Spacing="16">
             <Grid ColumnSpacing="12">
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-              <Border Style="{StaticResource IconTileStyle}">
-                <FontIcon Glyph="&#xE7FC;" FontSize="18" Foreground="{StaticResource PinkBrush}"/>
-              </Border>
+              <Border Style="{StaticResource IconTileStyle}"><FontIcon Glyph="&#xE8D6;" FontSize="18" Foreground="{StaticResource PinkBrush}"/></Border>
               <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <TextBlock Text="{x:Bind ViewModel.SetupTitle}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                <TextBlock Text="{x:Bind ViewModel.SetupText}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+                <TextBlock x:Name="ProfilesTitle" Style="{StaticResource CardTitleStyle}"/>
+                <TextBlock x:Name="ProfilesHint" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
               </StackPanel>
-              <TextBlock x:Name="MissionCount" Grid.Column="2" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource RoseBrush}"
-                         AutomationProperties.AutomationId="MissionCount"/>
+              <Button Grid.Column="2" x:Name="ProfileNew" Click="OnNewProfile" VerticalAlignment="Center" AutomationProperties.AutomationId="ProfileNew">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE710;" FontSize="13"/><TextBlock x:Name="ProfileNewText"/></StackPanel>
+              </Button>
             </Grid>
-            <ProgressBar x:Name="MissionProgress" Maximum="3" MinHeight="6" CornerRadius="3" Foreground="{StaticResource AccentGradientBrush}" Background="#22FFFFFF"/>
-            <StackPanel x:Name="MissionSteps" Spacing="8"/>
-<StackPanel Orientation="Horizontal" Spacing="16" Margin="0,2,0,0">
-            <Button Click="OnOpenConnections" Style="{StaticResource AccentButtonStyle}" Padding="18,10" CornerRadius="12" AutomationProperties.AutomationId="SetupOpenConnections">
-              <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock x:Name="MissionGo" FontSize="14" FontWeight="SemiBold"/>
-                <FontIcon Glyph="&#xE72A;" FontSize="14"/>
+            <!-- Mission, inside Meus sons: three steps that light up as they are done; it leaves once everything is ready. -->
+            <Border x:Name="SetupCard" Visibility="Collapsed" Padding="18" CornerRadius="12" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
+              <StackPanel Spacing="14">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Border Style="{StaticResource IconTileStyle}">
+                    <FontIcon Glyph="&#xE7FC;" FontSize="18" Foreground="{StaticResource PinkBrush}"/>
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Bind ViewModel.SetupTitle}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                    <TextBlock Text="{x:Bind ViewModel.SetupText}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+                  </StackPanel>
+                  <TextBlock x:Name="MissionCount" Grid.Column="2" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource RoseBrush}"
+                             AutomationProperties.AutomationId="MissionCount"/>
+                </Grid>
+                <ProgressBar x:Name="MissionProgress" Maximum="3" MinHeight="6" CornerRadius="3" Foreground="{StaticResource AccentGradientBrush}" Background="#22FFFFFF"/>
+                <StackPanel x:Name="MissionSteps" Spacing="8"/>
+    <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,2,0,0">
+                <Button Click="OnOpenConnections" Style="{StaticResource AccentButtonStyle}" Padding="18,10" CornerRadius="12" AutomationProperties.AutomationId="SetupOpenConnections">
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock x:Name="MissionGo" FontSize="14" FontWeight="SemiBold"/>
+                    <FontIcon Glyph="&#xE72A;" FontSize="14"/>
+                  </StackPanel>
+                </Button>
+                <!-- USB or Bluetooth headset, nothing in the jacks: the mission is not needed, and the switch above already works. -->
+                <HyperlinkButton x:Name="MissionSkip" Click="OnSkipMission" VerticalAlignment="Center" Foreground="{StaticResource SecondaryTextBrush}" AutomationProperties.AutomationId="MissionSkip"/>
+                </StackPanel>
               </StackPanel>
-            </Button>
-            <!-- USB or Bluetooth headset, nothing in the jacks: the mission is not needed, and the switch above already works. -->
-            <HyperlinkButton x:Name="MissionSkip" Click="OnSkipMission" VerticalAlignment="Center" Foreground="{StaticResource SecondaryTextBrush}" AutomationProperties.AutomationId="MissionSkip"/>
-            </StackPanel>
+            </Border>
+            <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+              <StackPanel x:Name="ProfileRow" Orientation="Horizontal" Spacing="14" Padding="0,0,0,10"/>
+            </ScrollViewer>
+            <TextBlock x:Name="ProfileStatus" FontSize="13" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" Visibility="Collapsed" AutomationProperties.AutomationId="ProfileStatus"/>
           </StackPanel>
         </Border>
-        </StackPanel>
-        </Grid>
 
         <Border x:Name="OutputsCard" Style="{StaticResource CardStyle}" app:Motion.Lift="True">
           <StackPanel Spacing="12">

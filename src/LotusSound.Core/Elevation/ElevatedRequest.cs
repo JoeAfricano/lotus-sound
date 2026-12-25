@@ -20,8 +20,10 @@ public static class ElevatedCommands
     public const string BackupRegistry = "backup-registry";
     public const string ApplyRegistryDiff = "apply-registry-diff";
     public const string WriteApoConfig = "write-apo-config";
+    public const string EngineInstall = "engine-install";
+    public const string EngineRemove = "engine-remove";
     public static readonly IReadOnlySet<string> Allowed = new HashSet<string>(StringComparer.Ordinal)
-        { RestartAudioDevice, BackupRegistry, ApplyRegistryDiff, WriteApoConfig };
+        { RestartAudioDevice, BackupRegistry, ApplyRegistryDiff, WriteApoConfig, EngineInstall, EngineRemove };
 
     public static ElevatedValidation Validate(string requestPath, string expectedSha256, string allowedFolder, byte[] content)
     {

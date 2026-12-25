@@ -167,4 +167,63 @@ public class EqualizerTests
         vm.Activate();
         Assert.Contains("10.0.26100 → 10.0.26300", vm.Status);
     }
+
+    [Fact]
+    public async Task Quick_tone_controls_add_gentle_filters_are_saved_and_the_switch_turns_the_effect_off_and_on()
+    {
+        var host = new Host(); var settings = new Settings();
+        var service = new EqualizerService(host, new OperationJournal(new MemoryStore(), TimeProvider.System), new Quiet(), Path.GetTempPath());
+        var vm = new EqualizerViewModel(service, host, settings, new TextCatalog("pt-BR"), "10.0.26300");
+        vm.Activate();
+        vm.PresetIndex = 0; // Neutro: no bands
+        Assert.Empty(vm.CurrentPreset().Bands);
+        vm.ToneBass = 9; // clamped to 6
+        vm.ToneClarity = 2.3; // rounded to 2.5
+        Assert.Equal([6.0, 2.5], vm.CurrentPreset().Bands.Select(b => b.Gain));
+        Assert.Equal("6;2.5;0", settings.Values[EqualizerViewModel.ToneKey]);
+        Assert.True(vm.HasTone);
+        Assert.True(new EqualizerViewModel(service, host, settings, new TextCatalog("pt-BR"), "x").HasTone); // kept for next time
+
+        Assert.False(vm.Power);
+        await vm.SetPowerAsync(true);
+        Assert.True(vm.Power);
+        Assert.Contains("LSC Fc 105 Hz Gain 6.0 dB", host.ReadOurs());
+        await vm.SetPowerAsync(false);
+        Assert.False(vm.Power);
+        Assert.Equal("Efeito desligado e conferido. Ligue de novo quando quiser.", vm.Status);
+        vm.ResetTone();
+        Assert.False(vm.HasTone);
+    }
+}
+
+public class SpectrumTests
+{
+    [Fact]
+    public void A_1_kHz_tone_lights_the_band_around_1_kHz_and_silence_lights_nothing()
+    {
+        var analyzer = new SpectrumAnalyzer(48000);
+        Assert.All(analyzer.Compute(), l => Assert.Equal(0f, l));
+        var tone = Enumerable.Range(0, SpectrumAnalyzer.Size).Select(i => (float)(0.5 * Math.Sin(2 * Math.PI * 1000 * i / 48000))).ToArray();
+        analyzer.Push(tone);
+        var levels = analyzer.Compute();
+        var loudest = Array.IndexOf(levels, levels.Max());
+        Assert.InRange(SpectrumAnalyzer.Centre(loudest), 850, 1200);
+        Assert.InRange(levels[loudest], 0.8f, 1f); // −6 dBFS sine ≈ 0.9
+        Assert.True(levels[5] < 0.3f && levels[45] < 0.3f); // far bands stay low
+    }
+}
+
+public class TestSceneTests
+{
+    [Theory]
+    [InlineData(TestScenes.Scene.Footsteps)] [InlineData(TestScenes.Scene.Gunfight)] [InlineData(TestScenes.Scene.Voices)]
+    [InlineData(TestScenes.Scene.Ambience)] [InlineData(TestScenes.Scene.Music)]
+    public void Every_scene_is_an_8_second_stereo_loop_under_minus_6_dBFS_and_not_silent(TestScenes.Scene scene)
+    {
+        var s = TestScenes.Build(scene);
+        Assert.Equal(LotusSound.Core.Health.TestSounds.Rate * 8 * 2, s.Length);
+        Assert.InRange(s.Max(Math.Abs), 0.3f, 0.5001f);
+        Assert.True(LotusSound.Core.Health.TestSounds.Rms(s) > 0.01);
+        Assert.Equal(s, TestScenes.Build(scene)); // same every time
+    }
 }

@@ -99,6 +99,23 @@ public class ShellTests
         Retry(() => window.FindFirstDescendant(cf => cf.ByName("Alto-falantes (Steam Streaming Speakers)")), "play on steam");
         Thread.Sleep(450);
         Shot(window, Path.Combine(Shots(), "00-home-play-on.png"));
+        // Meus sons: create one (name only; saving changes nothing in Windows) and it shows as a card.
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileNew")), "new profile").AsButton().Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileName")), "name").AsTextBox().Text = "Ranqueada";
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileArt_crosshair")), "art").AsButton().Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("PrimaryButton")), "save").AsButton().Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Profile_Ranqueada")), "profile card");
+        foreach (var (name, art) in new[] { ("Filme", "film"), ("Noite", "moon"), ("Corrida", "car") })
+        {
+            Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileNew")), "new profile").AsButton().Invoke();
+            Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileName")), "name").AsTextBox().Text = name;
+            Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileArt_" + art)), "art").AsButton().Invoke();
+            if (art == "car") { Thread.Sleep(300); Shot(window, Path.Combine(Shots(), "00-home-profile-editor.png")); }
+            Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("PrimaryButton")), "save").AsButton().Invoke();
+            Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Profile_" + name)), "profile card");
+        }
+        Thread.Sleep(450);
+        Shot(window, Path.Combine(Shots(), "00-home-profiles.png"));
     });
 
     [UiFact]
@@ -141,12 +158,38 @@ public class ShellTests
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Part_eq")), "eq part").Patterns.SelectionItem.Pattern.Select();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqPresetGallery")), "presets").FindAllChildren()[1].Patterns.SelectionItem.Pattern.Select(); // 2nd card: Passos (FPS competitivo)
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqPresetDescription")) is { } d && d.Name.StartsWith("Menos explosão") ? d : null, "footsteps chosen");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqScene_Footsteps")), "scene").AsButton().Invoke(); // silent player in screen tests
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqApply")), "apply").Patterns.Invoke.Pattern.Invoke();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("PrimaryButton")), "confirm").Patterns.Invoke.Pattern.Invoke();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqStatus")) is { } s && s.Name.StartsWith("Gravado e conferido") ? s : null, "applied");
         Retry(() => window.FindFirstDescendant(cf => cf.ByName("NÃO VERIFICADO")), "processing not verified");
         Thread.Sleep(450);
         Shot(window, Path.Combine(Shots(), "07-equalizer.png"));
+    });
+
+    [UiFact]
+    public void A_sound_gets_its_own_cover_image_through_the_Windows_file_picker() => RunApp((window, _, start) =>
+    {
+        var picture = Path.Combine(Root(), "src", "LotusSound.App", "Assets", "LotusSoundMark.png");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileNew")), "new profile").AsButton().Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileName")), "name").AsTextBox().Text = "Capa minha";
+        // Invoke returns only when the picker closes, so press it from another thread.
+        var press = Task.Run(() => Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ProfileImage")), "image").AsButton().Invoke());
+        var desktop = window.Automation.GetDesktop();
+        var fileName = Retry(() => desktop.FindFirstDescendant(cf => cf.ByAutomationId("1148").And(cf.ByControlType(FlaUI.Core.Definitions.ControlType.Edit))), "file name box");
+        fileName.AsTextBox().Text = picture;
+        var dialog = fileName.Parent; while (dialog is not null && dialog.ControlType != FlaUI.Core.Definitions.ControlType.Window) dialog = dialog.Parent;
+        Retry(() => dialog!.FindFirstChild(cf => cf.ByAutomationId("1")), "open").AsButton().Invoke();
+        press.Wait(TimeSpan.FromSeconds(10));
+        Thread.Sleep(600);
+        Shot(window, Path.Combine(Shots(), "11-profile-own-cover-editor.png"));
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("PrimaryButton")), "save").AsButton().Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Profile_Capa minha")), "profile card");
+        var covers = Directory.GetFiles(Path.Combine(start.Environment["LOTUSSOUND_DATA_DIR"]!, "covers"));
+        Assert.Single(covers); // a copy in the app's own folder; the original picture is untouched
+        Assert.Equal(new FileInfo(picture).Length, new FileInfo(covers[0]).Length);
+        Thread.Sleep(450);
+        Shot(window, Path.Combine(Shots(), "11-profile-own-cover.png"));
     });
 
     [UiFact]

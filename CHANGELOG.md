@@ -2,6 +2,25 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.9.2-beta] — 2026-12-25
+
+### Adicionado
+- **Motor de som do Lotus Sound** (Experimental): o equalizador agora tem um motor próprio, feito do zero. Ele entra depois dos efeitos do driver (sem tirar nenhum), aplica até 16 bandas, pré-amplificação, equilíbrio, mono e inverter lados, e mostra de verdade que o som está passando pelo equalizador. Instalar e remover pela tela, com confirmação; remover devolve cada valor como era. Quem já usa o Equalizer APO pode continuar com ele.
+- **Instalador único**: instala o app e o motor de som de uma vez (o motor pede administrador uma vez, só nesse passo). Desinstalar tira o motor de todas as saídas.
+- **Ajustes de canal** no Equalizador: equilíbrio, som em mono e inverter esquerda e direita.
+- **Meus sons** no Início: crie sons com nome e capa (capas prontas ou sua imagem) que trocam saída e equalizador juntos, num toque.
+- **Área de teste** no Equalizador: sons de passos, tiroteio, vozes, chuva e música para ouvir os presets antes de aplicar.
+- Fundos com tema em cada aba e presets com arte.
+
+### Mudado
+- **Atualizações como no Lotus**: procura ao abrir e a cada 12 horas enquanto o app está aberto, ponto na aba Configurações, barra com "Atualizar agora" e "Ver novidades", notas da versão em Configurações. "Instalar sozinho" avisa 20 segundos antes, deixa adiar e nunca instala com um jogo em tela cheia.
+- Início em estilo hub: "Tocando agora" com a saída atual, seletor de saídas e resumo das conexões; a missão foi unida a Meus sons.
+- Instalação menor (só os arquivos que o app usa).
+
+### Corrigido
+- O instalador dizia que faltava o .NET 10 mesmo com ele instalado.
+- Avisos de administrador repetidos em atualizações sem mudança no motor.
+
 ## [0.9.1-beta] — 2026-12-24
 
 Primeira versão publicada no GitHub.

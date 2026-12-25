@@ -260,7 +260,7 @@ public static class EqFile
             using var doc = JsonDocument.Parse(json);
             if (doc.RootElement.GetProperty("format").GetString() != "lotussound-eq") return null;
             var p = doc.RootElement.GetProperty("preset").Deserialize<EqPreset>(Options);
-            if (p is null || p.Bands.Count > EqPreset.MaxBands) return null;
+            if (p is null || p.Bands.Count > EqPreset.MaxBands + 3) return null; // + the three quick controls
             return p with { Id = "user-" + Guid.NewGuid().ToString("N")[..8], Bands = p.Bands.Select(b => b.Clamped()).ToList() };
         }
         catch (Exception e) when (e is JsonException or KeyNotFoundException or InvalidOperationException) { return null; }
