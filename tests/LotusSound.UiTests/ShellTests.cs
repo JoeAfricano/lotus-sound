@@ -196,6 +196,7 @@ public class ShellTests
     public void Automation_starts_off_and_a_profile_runs_and_is_recorded() => RunApp(window =>
     {
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_settings")), "nav").Patterns.SelectionItem.Pattern.Select();
+        Part(window, "Part_automation");
         var toggle = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("AutoToggle")), "auto toggle");
         Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, toggle.Patterns.Toggle.Pattern.ToggleState.Value);
         Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Rule_ex-game-open")), "example").Patterns.Toggle.Pattern.ToggleState.Value);
@@ -212,12 +213,17 @@ public class ShellTests
     public void Restore_everything_asks_first_turns_automation_off_and_lists_it_in_the_history() => RunApp(window =>
     {
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_settings")), "nav").Patterns.SelectionItem.Pattern.Select();
+        Part(window, "Part_automation");
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("AutoToggle")), "auto toggle").Patterns.Toggle.Pattern.Toggle();
+        Part(window, "Part_updates");
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("UpdateText")) is { } u && u.Name.StartsWith("O projeto ainda não tem") ? u : null, "no repository");
+        Part(window, "Part_safety");
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("RestoreAll")), "restore").Patterns.Invoke.Pattern.Invoke();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("PrimaryButton")), "confirm").Patterns.Invoke.Pattern.Invoke();
         var done = Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("RestoreText")) is { } t && t.Name == "Tudo restaurado e conferido." ? t : null, "restored");
-        Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, window.FindFirstDescendant(cf => cf.ByAutomationId("AutoToggle"))!.Patterns.Toggle.Pattern.ToggleState.Value);
+        Part(window, "Part_automation");
+        Assert.Equal(FlaUI.Core.Definitions.ToggleState.Off, Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("AutoToggle")), "auto toggle").Patterns.Toggle.Pattern.ToggleState.Value);
+        Part(window, "Part_safety");
         Retry(() => window.FindFirstDescendant(cf => cf.ByName("Restaurar tudo · tudo restaurado")), "history");
         if (done.Patterns.ScrollItem.IsSupported) done.Patterns.ScrollItem.Pattern.ScrollIntoView();
         Thread.Sleep(450);
@@ -294,6 +300,10 @@ public class ShellTests
             Shot(window, Path.Combine(Shots(), $"{index++:00}-{id[4..]}.png"));
         }
     });
+
+    /// <summary>Configurações is split in parts (SelectorBar): open one by its AutomationId.</summary>
+    private static void Part(AutomationElement window, string id) =>
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId(id)), id).Patterns.SelectionItem.Pattern.Select();
 
     private static AutomationElement Retry(Func<AutomationElement?> find, string what)
     {

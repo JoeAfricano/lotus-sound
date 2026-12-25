@@ -20,6 +20,17 @@ public sealed partial class MaintenanceView : UserControl
     public MaintenanceViewModel ViewModel { get; }
     public Dictionary<string, string> T { get; }
 
+    public enum Part { Language, Updates, Safety }
+
+    /// <summary>Configurações is split in parts: this view shows the language card, the updates card, or Restaurar tudo + history.</summary>
+    public MaintenanceView Only(Part part)
+    {
+        LanguageCard.Visibility = part == Part.Language ? Visibility.Visible : Visibility.Collapsed;
+        UpdateCard.Visibility = part == Part.Updates ? Visibility.Visible : Visibility.Collapsed;
+        RestoreCard.Visibility = HistoryCard.Visibility = part == Part.Safety ? Visibility.Visible : Visibility.Collapsed;
+        return this;
+    }
+
     private void ShowHistory()
     {
         ViewModel.LoadHistory();

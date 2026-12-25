@@ -5,7 +5,7 @@
              xmlns:vm="using:LotusSound.Core.ViewModels">
   <StackPanel Spacing="18">
     <!-- Language -->
-    <Border Style="{StaticResource GlassCardStyle}">
+    <Border x:Name="LanguageCard" Style="{StaticResource GlassCardStyle}">
       <Grid ColumnSpacing="18">
         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <Border Width="44" Height="44" CornerRadius="13" Background="{StaticResource IconTileBrush}" VerticalAlignment="Top">
@@ -22,7 +22,7 @@
     </Border>
 
     <!-- Updates -->
-    <Border Style="{StaticResource GlassCardStyle}">
+    <Border x:Name="UpdateCard" Style="{StaticResource GlassCardStyle}">
       <StackPanel>
       <Grid ColumnSpacing="18">
         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -56,7 +56,7 @@
     </Border>
 
     <!-- Restore everything -->
-    <Border Style="{StaticResource GlassCardStyle}">
+    <Border x:Name="RestoreCard" Style="{StaticResource GlassCardStyle}">
       <StackPanel Spacing="10">
         <Grid ColumnSpacing="18">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -90,7 +90,7 @@
     </Border>
 
     <!-- History -->
-    <Border Style="{StaticResource GlassCardStyle}">
+    <Border x:Name="HistoryCard" Style="{StaticResource GlassCardStyle}">
       <StackPanel Spacing="10">
         <Grid ColumnSpacing="18">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>

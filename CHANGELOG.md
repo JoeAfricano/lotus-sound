@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.9.3-beta] — 2026-12-25
+
+### Mudado
+- **Configurações organizada** em quatro partes: Geral (bandeja, atalho, som de confirmação, iniciar com o Windows, travar saída, idioma), Automação, Atualizações e Restaurar e histórico. "Ver novidades" abre direto a parte Atualizações.
+
 ## [0.9.2-beta] — 2026-12-25
 
 ### Adicionado

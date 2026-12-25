@@ -595,6 +595,10 @@
   <data name="Update_Bar_Auto" xml:space="preserve"><value>Installing in {0} s. Lotus Sound closes and opens again by itself.</value></data>
   <data name="Maint_Update_News" xml:space="preserve"><value>What is new in {0}</value></data>
   <data name="Maint_Update_Page" xml:space="preserve"><value>See it on GitHub</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>General</value></data>
+  <data name="Settings_Tab_Automation" xml:space="preserve"><value>Automation</value></data>
+  <data name="Settings_Tab_Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Settings_Tab_Safety" xml:space="preserve"><value>Restore and history</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Sound</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>Each program's volume, in groups.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Game</value></data>
@@ -713,7 +717,7 @@
   <data name="Drivers_Help_Adrenaline" xml:space="preserve"><value>Fórum Adrenaline (pt-BR)</value></data>
   <data name="Drivers_Help_MicrosoftQA" xml:space="preserve"><value>Microsoft Q&amp;A</value></data>
   <data name="Settings_Heading" xml:space="preserve"><value>Settings</value></data>
-  <data name="Settings_Tagline" xml:space="preserve"><value>Tray, hotkey and the confirmation sound.</value></data>
+  <data name="Settings_Tagline" xml:space="preserve"><value>Everyday options, automation, updates and how to undo everything.</value></data>
   <data name="Settings_Tray_Title" xml:space="preserve"><value>Tray mode</value></data>
   <data name="Settings_Tray_Effect" xml:space="preserve"><value>Switch headphones and speakers without opening the app: from the icon by the clock or with the keyboard shortcut, even in game.</value></data>
   <data name="Settings_Tray_How" xml:space="preserve"><value>While it is on, closing the window keeps Lotus Sound in the tray. To quit, use Exit in the icon menu.</value></data>
