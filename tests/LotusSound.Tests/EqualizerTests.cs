@@ -143,7 +143,7 @@ public class EqualizerTests
         var service = new EqualizerService(host, new OperationJournal(new MemoryStore(), TimeProvider.System), new Quiet(), Path.GetTempPath());
         var vm = new EqualizerViewModel(service, host, settings, new TextCatalog("pt-BR"), "10.0.26300");
         vm.Activate();
-        Assert.Equal(["Neutro", "Passos (FPS competitivo)", "Cinema", "Voz clara", "Graves", "Noite (volume baixo)"], vm.Presets.Select(p => p.Name));
+        Assert.Equal(["Neutro", "Passos (FPS competitivo)", "Cinema", "Voz clara", "Graves", "Noite (volume baixo)", "Passos forte (Battle royale)", "Aventura (mundo aberto)", "Corrida", "Música", "Menos chiado (fone agudo)", "Caixinhas pequenas"], vm.Presets.Select(p => p.Name));
         Assert.Equal(6, vm.Checks.Count);
         vm.PresetIndex = 4;
         Assert.True(vm.Preamp < 0);
@@ -156,7 +156,7 @@ public class EqualizerTests
         Assert.Equal("Meu fone", vm.Presets[vm.PresetIndex].Name);
         var exported = vm.Export();
         Assert.True(vm.ImportFile(exported));
-        Assert.Equal(8, vm.Presets.Count);
+        Assert.Equal(EqPresets.BuiltIn(k => k).Count + 2, vm.Presets.Count);
         Assert.Contains("Meu fone", settings.Values[EqualizerViewModel.PresetsKey]);
 
         for (var i = 0; i < 12; i++) vm.AddBand();

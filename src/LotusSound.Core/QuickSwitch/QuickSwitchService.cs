@@ -100,7 +100,7 @@ public sealed class QuickSwitchService(IAudioEndpointReader audio, IDefaultOutpu
         {
             if (!setter.IsAvailable) return new(QuickSwitchStatus.Unavailable, CheckResult.NotVerified("policy-config-missing"), target);
             var op = journal.Begin(new OperationDraft(Module, Kind, target.EndpointId, Json(new { defaultId = previous })));
-            var set = await setter.SetDefaultAsync(target.EndpointId, cancellation);
+            var set = await TrySetAsync(target.EndpointId, cancellation);
             if (!set) { journal.MarkFailed(op.Id, "set-default-failed"); return new(QuickSwitchStatus.Failed, CheckResult.Failure("set-default-failed"), target); }
             journal.MarkApplied(op.Id, Json(new { defaultId = target.EndpointId }));
             // Read back through the documented API (ADR-002): only that makes it OK.
@@ -108,7 +108,7 @@ public sealed class QuickSwitchService(IAudioEndpointReader audio, IDefaultOutpu
             if (after.Default?.Id != target.EndpointId)
             {
                 journal.RecordVerification(op.Id, CheckResult.Failure("default-did-not-change"), Json(new { defaultId = after.Default?.Id }));
-                if (previous is not null && await setter.SetDefaultAsync(previous, CancellationToken.None)
+                if (previous is not null && await TrySetAsync(previous, CancellationToken.None)
                     && (await ReadAsync(CancellationToken.None)).Default?.Id == previous)
                 {
                     journal.MarkReverted(op.Id);
@@ -130,6 +130,13 @@ public sealed class QuickSwitchService(IAudioEndpointReader audio, IDefaultOutpu
 
         if (PlaySound) sound.Play();
         return new(QuickSwitchStatus.Done, CheckResult.Ok("verified"), target);
+    }
+
+    /// <summary>A Windows call that hangs (timeout) is a failed switch, never an operation left pending.</summary>
+    private async Task<bool> TrySetAsync(string endpointId, CancellationToken cancellation)
+    {
+        try { return await setter.SetDefaultAsync(endpointId, cancellation); }
+        catch (TimeoutException) { return false; }
     }
 
     private async Task<AudioSnapshot> ReadAsync(CancellationToken cancellation) =>

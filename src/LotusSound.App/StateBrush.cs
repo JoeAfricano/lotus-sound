@@ -13,4 +13,7 @@ public static class StateBrush
         "Failure" => "FailureBrush",
         _ => "NotVerifiedBrush",
     }];
+
+    /// <summary>x:Bind helper: an empty status line takes no room.</summary>
+    public static Visibility Show(string? text) => string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
 }

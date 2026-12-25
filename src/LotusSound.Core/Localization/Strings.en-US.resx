@@ -53,7 +53,6 @@
   <data name="Home_CurrentOutput" xml:space="preserve"><value>Current output</value></data>
   <data name="Home_Outputs" xml:space="preserve"><value>Sound outputs</value></data>
   <data name="Home_NoOutput" xml:space="preserve"><value>No active sound output</value></data>
-  <data name="Home_SwitchSoon" xml:space="preserve"><value>Set up the Headphones ⇄ Speakers switch in Connections, just below.</value></data>
   <data name="Home_ReadFailed" xml:space="preserve"><value>The sound devices could not be read right now. Nothing was changed; Lotus Sound tries again when something changes.</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Updated at {0} · follows Windows changes</value></data>
   <data name="Panel_Rear" xml:space="preserve"><value>Rear</value></data>
@@ -456,6 +455,47 @@
   <data name="Maint_Update_sha-ok" xml:space="preserve"><value>Installer checked (SHA-256 OK).</value></data>
   <data name="Maint_Update_Confirm" xml:space="preserve"><value>Install the new version?</value></data>
   <data name="Maint_Update_ConfirmText" xml:space="preserve"><value>Lotus Sound closes, installs the new version and opens again. Your data and settings stay.</value></data>
+  <data name="Tip_Mute" xml:space="preserve"><value>Mute</value></data>
+  <data name="Tip_Group" xml:space="preserve"><value>Group</value></data>
+  <data name="Eq_PreampHeader" xml:space="preserve"><value>Preamp (dB)</value></data>
+  <data name="Maint_Update_AutoCheck" xml:space="preserve"><value>Check for updates by itself when it opens</value></data>
+  <data name="Maint_Update_AutoInstall" xml:space="preserve"><value>Install by itself</value></data>
+  <data name="Maint_Update_AutoInstallEffect" xml:space="preserve"><value>When it opens, downloads the new version, checks its SHA-256 and installs quietly. Your settings stay.</value></data>
+  <data name="Update_Bar_Title" xml:space="preserve"><value>New Lotus Sound version: {0}</value></data>
+  <data name="Update_Bar_Text" xml:space="preserve"><value>Downloads, checks the file and installs in seconds. Your settings stay.</value></data>
+  <data name="Update_Bar_Button" xml:space="preserve"><value>Update now</value></data>
+  <data name="Update_Bar_Failed" xml:space="preserve"><value>Could not update now. See why in Settings › Updates.</value></data>
+  <data name="Home_SwitchSoon" xml:space="preserve"><value>When the mission is done, the Speakers ⇄ Headphones switch shows up here with your other outputs: one tap and the sound moves.</value></data>
+  <data name="Home_PlayOn" xml:space="preserve"><value>PLAY ON</value></data>
+  <data name="Mission_Skip" xml:space="preserve"><value>I use a USB or Bluetooth headset: skip</value></data>
+  <data name="Help_Tab_Guide" xml:space="preserve"><value>How it works</value></data>
+  <data name="Guide_Tagline" xml:space="preserve"><value>A quick tour of the tabs. Start at Home and follow the order.</value></data>
+  <data name="Guide_1_Title" xml:space="preserve"><value>Home</value></data>
+  <data name="Guide_1_Text" xml:space="preserve"><value>Shows where the sound is playing now. Under Play on, tap another output (speakers, headphones, USB, Bluetooth, HDMI) and the sound moves at once. The same switch is in the tray icon and the Ctrl+Alt+F12 hotkey.</value></data>
+  <data name="Guide_2_Title" xml:space="preserve"><value>Connections</value></data>
+  <data name="Guide_2_Text" xml:space="preserve"><value>Drag Speakers, Headphones or Headset onto the jack where each one is plugged, in your PC colors. If speakers and headphones are both on the rear panel, Lotus Sound learns by itself how to switch between them. A USB or Bluetooth headset needs nothing here.</value></data>
+  <data name="Guide_3_Title" xml:space="preserve"><value>Sound › Mixer</value></data>
+  <data name="Guide_3_Text" xml:space="preserve"><value>The volume of each program, split into Game, Chat, Media and System. Pull ChatMix to hear more game or more chat; in the middle everything goes back to its own volume.</value></data>
+  <data name="Guide_4_Title" xml:space="preserve"><value>Sound › Equalizer</value></data>
+  <data name="Guide_4_Text" xml:space="preserve"><value>Needs Equalizer APO (free, official site). Pick a preset, such as Footsteps for FPS, look at the curve and tap Apply. Hold the button to hear it without EQ and compare. Undo goes back.</value></data>
+  <data name="Guide_5_Title" xml:space="preserve"><value>Help › Health</value></data>
+  <data name="Guide_5_Text" xml:space="preserve"><value>Checks your audio and shows the evidence for each result. The score only counts what was verified. The mini-games check left and right, and the report helps when asking for help in forums.</value></data>
+  <data name="Guide_6_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Guide_6_Text" xml:space="preserve"><value>Tray mode and hotkey, lock the default output, start with Windows, Automation (Play, Work and Movie profiles), language, updates and Restore everything, which undoes what the app changed.</value></data>
+  <data name="Guide_Safety_Title" xml:space="preserve"><value>Nothing changes without you</value></data>
+  <data name="Guide_Safety_Text" xml:space="preserve"><value>Opening and looking never changes anything. Every change is checked afterwards and kept in the History. Results show as OK, WARNING, FAILURE or NOT VERIFIED, when Windows or the driver does not allow measuring. No number is made up.</value></data>
+  <data name="Eq_Preset_footsteps_strong" xml:space="preserve"><value>Strong footsteps (Battle royale)</value></data>
+  <data name="Eq_Preset_footsteps_strong_Desc" xml:space="preserve"><value>Cuts more bass and far gunfire to bring out footsteps and reloads. Drier sound.</value></data>
+  <data name="Eq_Preset_openworld" xml:space="preserve"><value>Adventure (open world)</value></data>
+  <data name="Eq_Preset_openworld_Desc" xml:space="preserve"><value>Light bass and air for score and ambience, without hiding voices.</value></data>
+  <data name="Eq_Preset_racing" xml:space="preserve"><value>Racing</value></data>
+  <data name="Eq_Preset_racing_Desc" xml:space="preserve"><value>More body in the engine growl, slightly softer treble.</value></data>
+  <data name="Eq_Preset_music" xml:space="preserve"><value>Music</value></data>
+  <data name="Eq_Preset_music_Desc" xml:space="preserve"><value>Gentle V curve: bass and sparkle a little up, mids in place.</value></data>
+  <data name="Eq_Preset_soft_treble" xml:space="preserve"><value>Less hiss (bright headset)</value></data>
+  <data name="Eq_Preset_soft_treble_Desc" xml:space="preserve"><value>For headsets that tire your ears: lowers hissing S sounds and harsh treble.</value></data>
+  <data name="Eq_Preset_small_speakers" xml:space="preserve"><value>Small speakers</value></data>
+  <data name="Eq_Preset_small_speakers_Desc" xml:space="preserve"><value>Removes bass small speakers cannot play (avoids distortion) and lifts what they can reach.</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Sound</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>Each program's volume, in groups.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Game</value></data>

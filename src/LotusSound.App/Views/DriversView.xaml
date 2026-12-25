@@ -9,7 +9,7 @@
       <InfoBar Severity="Warning" IsClosable="False" IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Message="{x:Bind ViewModel.ProblemText, Mode=OneWay}"/>
 
       <!-- Hero: what this page is for, and what the PC is made of (read only). -->
-      <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="28">
+      <Border Style="{StaticResource HeroCardStyle}">
         <Grid ColumnSpacing="32">
           <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="460"/></Grid.ColumnDefinitions>
           <StackPanel Spacing="12" VerticalAlignment="Center">
@@ -30,7 +30,7 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="vm:PcFactViewModel">
-                <Grid ColumnSpacing="14" Padding="14,10" CornerRadius="14" Background="#B30E0C0F" BorderBrush="#FF2A2227" BorderThickness="1"
+                <Grid ColumnSpacing="14" Padding="14,10" CornerRadius="10" Background="#B30E0C0F" BorderBrush="#FF2A2227" BorderThickness="1"
                       app:Motion.Lift="True">
                   <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                   <Border Width="36" Height="36" CornerRadius="10" Background="{StaticResource PillBrush}">

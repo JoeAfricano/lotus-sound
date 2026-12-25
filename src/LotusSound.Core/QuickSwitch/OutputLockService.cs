@@ -106,7 +106,9 @@ public sealed class OutputLockService
 
             var previous = snapshot.Default?.Id;
             var op = journal.Begin(new OperationDraft(Module, Kind, locked, Json(new { defaultId = previous })));
-            if (!await setter.SetDefaultAsync(locked, cancellation)) { journal.MarkFailed(op.Id, "set-default-failed"); return LockOutcome.Failed; }
+            bool set;
+            try { set = await setter.SetDefaultAsync(locked, cancellation); } catch (TimeoutException) { set = false; }
+            if (!set) { journal.MarkFailed(op.Id, "set-default-failed"); return LockOutcome.Failed; }
             journal.MarkApplied(op.Id, Json(new { defaultId = locked }));
             var after = await ReadAsync(cancellation);
             if (after.Default?.Id != locked)

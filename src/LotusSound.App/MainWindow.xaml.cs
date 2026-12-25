@@ -74,7 +74,7 @@ public sealed partial class MainWindow : Window
         if (!views.TryGetValue(key, out var view))
             views[key] = view = key switch
             {
-                Sections.Home => new HomeView(home, retask, connections, () => SwitchAsync(null), () => Nav.SelectedItem = Nav.MenuItems[1]),
+                Sections.Home => new HomeView(home, retask, connections, () => quick.TargetsAsync(CancellationToken.None), t => SwitchAsync(t), () => Nav.SelectedItem = Nav.MenuItems[1]),
                 Sections.Connections => new HomeView(home, retask, new ConnectionsView(connections, retask, embedded: true)),
                 Sections.Sound => new SoundView(mixer, equalizer, equalizer.Text, () => WinRT.Interop.WindowNative.GetWindowHandle(this)),
                 Sections.Help => new HelpView(equalizer.Text, healthView(), new DriversView(drivers), drivers.Heading, drivers.Tagline),

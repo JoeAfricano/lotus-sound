@@ -116,6 +116,20 @@ public static class EqPresets
             [new(FilterKind.LowShelf, 100, 6, 0.7), new(FilterKind.Peaking, 300, -1.5, 1)]),
         new("night", text("Eq_Preset_night"), text("Eq_Preset_night_Desc"),
             [new(FilterKind.LowShelf, 100, -4, 0.7), new(FilterKind.Peaking, 2500, 2.5, 0.9), new(FilterKind.HighShelf, 8000, -3, 0.7)]),
+        // For everyone, not only competitive FPS: other game styles, music, harsh headsets and small speakers. Gentle moves
+        // (at most 6 dB), the automatic preamp keeps them from clipping; no preset promises a measured gain.
+        new("footsteps_strong", text("Eq_Preset_footsteps_strong"), text("Eq_Preset_footsteps_strong_Desc"),
+            [new(FilterKind.LowShelf, 150, -6, 0.7), new(FilterKind.Peaking, 800, -1.5, 1), new(FilterKind.Peaking, 3000, 4, 1.1), new(FilterKind.Peaking, 6000, 3, 1.5), new(FilterKind.HighShelf, 11000, -2, 0.7)]),
+        new("openworld", text("Eq_Preset_openworld"), text("Eq_Preset_openworld_Desc"),
+            [new(FilterKind.LowShelf, 90, 3, 0.7), new(FilterKind.Peaking, 3000, 1.5, 1), new(FilterKind.HighShelf, 10000, 2.5, 0.7)]),
+        new("racing", text("Eq_Preset_racing"), text("Eq_Preset_racing_Desc"),
+            [new(FilterKind.LowShelf, 80, 3, 0.7), new(FilterKind.Peaking, 250, 1.5, 1), new(FilterKind.Peaking, 3000, 1, 1), new(FilterKind.HighShelf, 9000, -1, 0.7)]),
+        new("music", text("Eq_Preset_music"), text("Eq_Preset_music_Desc"),
+            [new(FilterKind.LowShelf, 105, 4, 0.7), new(FilterKind.Peaking, 2500, -1, 1), new(FilterKind.HighShelf, 10000, 1.5, 0.7)]),
+        new("soft_treble", text("Eq_Preset_soft_treble"), text("Eq_Preset_soft_treble_Desc"),
+            [new(FilterKind.Peaking, 6500, -3, 2), new(FilterKind.HighShelf, 10000, -2.5, 0.7)]),
+        new("small_speakers", text("Eq_Preset_small_speakers"), text("Eq_Preset_small_speakers_Desc"),
+            [new(FilterKind.HighPass, 70, 0, 0.71), new(FilterKind.Peaking, 150, 3, 1.2), new(FilterKind.Peaking, 3000, 1.5, 1)]),
     ];
 }
 

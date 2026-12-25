@@ -53,7 +53,6 @@
   <data name="Home_CurrentOutput" xml:space="preserve"><value>Saída atual</value></data>
   <data name="Home_Outputs" xml:space="preserve"><value>Saídas de som</value></data>
   <data name="Home_NoOutput" xml:space="preserve"><value>Nenhuma saída de som ativa</value></data>
-  <data name="Home_SwitchSoon" xml:space="preserve"><value>Prepare a troca Fone ⇄ Caixa em Conexões, logo abaixo.</value></data>
   <data name="Home_ReadFailed" xml:space="preserve"><value>Não foi possível ler os dispositivos de som agora. Nada foi alterado; o Lotus Sound tenta de novo quando algo mudar.</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Atualizado às {0} · acompanha as mudanças do Windows</value></data>
   <data name="Panel_Rear" xml:space="preserve"><value>Traseiro</value></data>
@@ -456,6 +455,47 @@
   <data name="Maint_Update_sha-ok" xml:space="preserve"><value>Instalador conferido (SHA-256 OK).</value></data>
   <data name="Maint_Update_Confirm" xml:space="preserve"><value>Instalar a versão nova?</value></data>
   <data name="Maint_Update_ConfirmText" xml:space="preserve"><value>O Lotus Sound fecha, instala a versão nova e abre de novo. Seus dados e configurações continuam.</value></data>
+  <data name="Tip_Mute" xml:space="preserve"><value>Mudo</value></data>
+  <data name="Tip_Group" xml:space="preserve"><value>Grupo</value></data>
+  <data name="Eq_PreampHeader" xml:space="preserve"><value>Pré-amplificação (dB)</value></data>
+  <data name="Maint_Update_AutoCheck" xml:space="preserve"><value>Procurar atualizações sozinho ao abrir</value></data>
+  <data name="Maint_Update_AutoInstall" xml:space="preserve"><value>Instalar sozinho</value></data>
+  <data name="Maint_Update_AutoInstallEffect" xml:space="preserve"><value>Ao abrir, baixa a versão nova, confere o SHA-256 e instala em silêncio. Suas configurações ficam.</value></data>
+  <data name="Update_Bar_Title" xml:space="preserve"><value>Nova versão do Lotus Sound: {0}</value></data>
+  <data name="Update_Bar_Text" xml:space="preserve"><value>Baixa, confere o arquivo e instala em segundos. Suas configurações ficam.</value></data>
+  <data name="Update_Bar_Button" xml:space="preserve"><value>Atualizar agora</value></data>
+  <data name="Update_Bar_Failed" xml:space="preserve"><value>Não deu para atualizar agora. Veja o motivo em Configurações › Atualizações.</value></data>
+  <data name="Home_SwitchSoon" xml:space="preserve"><value>Quando a missão terminar, a troca Caixa ⇄ Fone aparece aqui com as outras saídas: um toque e o som muda de lugar.</value></data>
+  <data name="Home_PlayOn" xml:space="preserve"><value>TOCAR EM</value></data>
+  <data name="Mission_Skip" xml:space="preserve"><value>Uso fone USB ou Bluetooth: pular</value></data>
+  <data name="Help_Tab_Guide" xml:space="preserve"><value>Como funciona</value></data>
+  <data name="Guide_Tagline" xml:space="preserve"><value>Um passeio rápido pelas abas. Comece pelo Início e siga a ordem.</value></data>
+  <data name="Guide_1_Title" xml:space="preserve"><value>Início</value></data>
+  <data name="Guide_1_Text" xml:space="preserve"><value>Mostra onde o som está tocando agora. Em Tocar em, toque em outra saída (caixa, fone, USB, Bluetooth, HDMI) e o som muda na hora. A mesma troca está no ícone da bandeja e no atalho Ctrl+Alt+F12.</value></data>
+  <data name="Guide_2_Title" xml:space="preserve"><value>Conexões</value></data>
+  <data name="Guide_2_Text" xml:space="preserve"><value>Arraste Caixa, Fone ou Headset para o conector onde cada um está ligado, nas cores do seu PC. Se caixa e fone estão os dois no painel traseiro, o Lotus Sound aprende sozinho a trocar entre eles. Fone USB ou Bluetooth não precisa de nada aqui.</value></data>
+  <data name="Guide_3_Title" xml:space="preserve"><value>Som › Mixer</value></data>
+  <data name="Guide_3_Text" xml:space="preserve"><value>O volume de cada programa, separado em Jogo, Chat, Mídia e Sistema. Puxe o ChatMix para ouvir mais o jogo ou mais o chat; no centro, tudo volta ao volume que tinha.</value></data>
+  <data name="Guide_4_Title" xml:space="preserve"><value>Som › Equalizador</value></data>
+  <data name="Guide_4_Text" xml:space="preserve"><value>Precisa do Equalizer APO (gratuito, site oficial). Escolha um preset, como Passos para FPS, veja a curva e toque em Aplicar. Segure o botão para ouvir sem EQ e comparar. Desfazer volta ao anterior.</value></data>
+  <data name="Guide_5_Title" xml:space="preserve"><value>Ajuda › Saúde</value></data>
+  <data name="Guide_5_Text" xml:space="preserve"><value>Checa o seu áudio e mostra a prova de cada resultado. A nota só conta o que foi verificado. Os minijogos conferem se esquerda e direita estão certas, e o laudo ajuda a pedir ajuda em fóruns.</value></data>
+  <data name="Guide_6_Title" xml:space="preserve"><value>Configurações</value></data>
+  <data name="Guide_6_Text" xml:space="preserve"><value>Modo bandeja e atalho, travar a saída padrão, iniciar com o Windows, Automação (perfis Jogar, Trabalhar e Filme), idioma, atualizações e Restaurar tudo, que desfaz o que o app mudou.</value></data>
+  <data name="Guide_Safety_Title" xml:space="preserve"><value>Nada muda sem você</value></data>
+  <data name="Guide_Safety_Text" xml:space="preserve"><value>Abrir e olhar nunca altera nada. Toda mudança é conferida depois e fica no Histórico. Os resultados aparecem como OK, AVISO, FALHA ou NÃO VERIFICADO, quando o Windows ou o driver não deixam medir. Nenhum número é inventado.</value></data>
+  <data name="Eq_Preset_footsteps_strong" xml:space="preserve"><value>Passos forte (Battle royale)</value></data>
+  <data name="Eq_Preset_footsteps_strong_Desc" xml:space="preserve"><value>Corta mais graves e tiros distantes para destacar passos e recarga. Som mais seco.</value></data>
+  <data name="Eq_Preset_openworld" xml:space="preserve"><value>Aventura (mundo aberto)</value></data>
+  <data name="Eq_Preset_openworld_Desc" xml:space="preserve"><value>Graves e ar leves para trilha e ambiente, sem esconder as vozes.</value></data>
+  <data name="Eq_Preset_racing" xml:space="preserve"><value>Corrida</value></data>
+  <data name="Eq_Preset_racing_Desc" xml:space="preserve"><value>Mais corpo no ronco do motor, agudo um pouco mais suave.</value></data>
+  <data name="Eq_Preset_music" xml:space="preserve"><value>Música</value></data>
+  <data name="Eq_Preset_music_Desc" xml:space="preserve"><value>Curva em V suave: graves e brilho um pouco acima, médios no lugar.</value></data>
+  <data name="Eq_Preset_soft_treble" xml:space="preserve"><value>Menos chiado (fone agudo)</value></data>
+  <data name="Eq_Preset_soft_treble_Desc" xml:space="preserve"><value>Para fones que cansam o ouvido: abaixa o S chiado e o agudo áspero.</value></data>
+  <data name="Eq_Preset_small_speakers" xml:space="preserve"><value>Caixinhas pequenas</value></data>
+  <data name="Eq_Preset_small_speakers_Desc" xml:space="preserve"><value>Tira o grave que a caixinha não toca (evita distorção) e reforça o que ela alcança.</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Som</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>O volume de cada programa, separado em grupos.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Jogo</value></data>

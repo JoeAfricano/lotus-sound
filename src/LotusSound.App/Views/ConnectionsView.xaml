@@ -6,10 +6,10 @@
              xmlns:vm="using:LotusSound.Core.ViewModels"
              Loaded="OnLoaded" Unloaded="OnUnloaded">
   <ScrollViewer x:Name="Root" VerticalScrollBarVisibility="Auto">
-    <StackPanel x:Name="Body" Margin="32,22,32,32" Spacing="20" MaxWidth="1240" HorizontalAlignment="Left" app:Motion.Stagger="True">
+    <StackPanel x:Name="Body" Style="{StaticResource PagePanelStyle}" app:Motion.Stagger="True">
       <StackPanel x:Name="Header" Spacing="4">
         <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
-        <TextBlock Text="{x:Bind ViewModel.Tagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}"/>
+        <TextBlock Text="{x:Bind ViewModel.Tagline}" Style="{StaticResource PageTaglineStyle}"/>
       </StackPanel>
 
       <Grid ColumnSpacing="20" RowSpacing="16">
@@ -28,7 +28,7 @@
             <ItemsControl ItemsSource="{x:Bind ViewModel.Slots}" AutomationProperties.AutomationId="SlotList">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:JackSlotViewModel">
-                  <Grid Padding="12" Margin="0,5" ColumnSpacing="16" CornerRadius="16" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
+                  <Grid Padding="12" Margin="0,5" ColumnSpacing="16" CornerRadius="12" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
                         AllowDrop="True" DragOver="OnSlotDragOver" Drop="OnSlotDrop">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition Width="*"/><ColumnDefinition Width="160"/></Grid.ColumnDefinitions>
                     <controls:JackIcon VerticalAlignment="Center" ColorHex="{x:Bind ColorHex}" Opacity="{x:Bind SlotOpacity}" IsPlugged="{x:Bind IsPlugged}" IsUnknown="{x:Bind IsUnknown}"/>
@@ -51,7 +51,7 @@
           <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="12"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:RoleTile">
-              <Border Width="220" Padding="14" CornerRadius="16" Background="{StaticResource GlassBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
+              <Border Width="220" Padding="14" CornerRadius="12" Background="{StaticResource GlassBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
                       app:Motion.Lift="True"
                       CanDrag="True" DragStarting="OnTileDragStarting" AutomationProperties.AutomationId="{x:Bind AutomationId}" AutomationProperties.Name="{x:Bind Title}">
                 <StackPanel Orientation="Horizontal" Spacing="14">
@@ -69,7 +69,7 @@
         </ItemsControl>
 
         <!-- Result: Case A / B / C in one sentence, and the only action of this card (undo the last answer). -->
-        <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="22" VerticalAlignment="Top">
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource HeroCardStyle}" VerticalAlignment="Top">
           <StackPanel Spacing="12">
             <TextBlock Text="{x:Bind ViewModel.StatusHeading}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource RoseBrush}" CharacterSpacing="60"/>
             <StackPanel Orientation="Horizontal" Spacing="10">

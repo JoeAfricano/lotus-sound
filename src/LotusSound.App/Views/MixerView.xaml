@@ -7,12 +7,12 @@
     <StackPanel Spacing="20" app:Motion.Stagger="True">
 
       <!-- ChatMix: one slider between the game and the chat; the centre keeps everyone's own volume. -->
-      <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="26" app:Motion.Lift="True">
+      <Border Style="{StaticResource HeroCardStyle}" app:Motion.Lift="True">
         <StackPanel Spacing="12">
           <Grid ColumnSpacing="12">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <Border Width="40" Height="40" CornerRadius="12" Background="{StaticResource AccentGradientBrush}">
-              <FontIcon Glyph="&#xE9E9;" FontSize="18" Foreground="White"/>
+            <Border Style="{StaticResource IconTileStyle}">
+              <FontIcon Glyph="&#xE9E9;" FontSize="18" Foreground="{StaticResource PinkBrush}"/>
             </Border>
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
               <TextBlock Text="{x:Bind ViewModel.ChatMixTitle}" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
@@ -37,7 +37,7 @@
         </StackPanel>
       </Border>
 
-      <TextBlock Text="{x:Bind ViewModel.Status, Mode=OneWay}" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="MixerStatus"/>
+      <TextBlock Text="{x:Bind ViewModel.Status, Mode=OneWay}" Visibility="{x:Bind app:StateBrush.Show(ViewModel.Status), Mode=OneWay}" FontSize="12" Foreground="{StaticResource RoseBrush}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="MixerStatus"/>
       <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
         <TextBlock Text="{x:Bind ViewModel.EmptyText}" FontSize="14" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
       </Border>
@@ -56,7 +56,7 @@
                   <TextBlock Grid.Column="1" Text="{x:Bind Title}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
                   <Slider Grid.Column="2" Minimum="0" Maximum="100" Value="{x:Bind Volume, Mode=TwoWay}" VerticalAlignment="Center"
                           AutomationProperties.AutomationId="{x:Bind AutomationId}" AutomationProperties.Name="{x:Bind Title}"/>
-                  <ToggleButton Grid.Column="3" IsChecked="{x:Bind Muted, Mode=TwoWay}" VerticalAlignment="Center" ToolTipService.ToolTip="Mudo">
+                  <ToggleButton Grid.Column="3" IsChecked="{x:Bind Muted, Mode=TwoWay}" VerticalAlignment="Center" ToolTipService.ToolTip="{StaticResource Tip_Mute}" AutomationProperties.Name="{StaticResource Tip_Mute}">
                     <FontIcon Glyph="&#xE74F;" FontSize="14"/>
                   </ToggleButton>
                 </Grid>
@@ -71,11 +71,11 @@
                         </StackPanel>
                         <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{x:Bind Volume, Mode=TwoWay}" VerticalAlignment="Center"
                                 AutomationProperties.AutomationId="{x:Bind AutomationId}" AutomationProperties.Name="{x:Bind Name}"/>
-                        <ToggleButton Grid.Column="2" IsChecked="{x:Bind Muted, Mode=TwoWay}" VerticalAlignment="Center" ToolTipService.ToolTip="Mudo">
+                        <ToggleButton Grid.Column="2" IsChecked="{x:Bind Muted, Mode=TwoWay}" VerticalAlignment="Center" ToolTipService.ToolTip="{StaticResource Tip_Mute}" AutomationProperties.Name="{StaticResource Tip_Mute}">
                           <FontIcon Glyph="&#xE74F;" FontSize="13"/>
                         </ToggleButton>
                         <ComboBox Grid.Column="3" ItemsSource="{Binding DataContext.GroupNames, ElementName=Root}" SelectedIndex="{x:Bind GroupIndex, Mode=TwoWay}"
-                                  VerticalAlignment="Center" HorizontalAlignment="Stretch" ToolTipService.ToolTip="Grupo"/>
+                                  VerticalAlignment="Center" HorizontalAlignment="Stretch" ToolTipService.ToolTip="{StaticResource Tip_Group}"/>
                       </Grid>
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>

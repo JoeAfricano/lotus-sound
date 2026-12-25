@@ -104,6 +104,50 @@ public class MaintenanceTests
         Assert.Equal("a\r\nb\r\n", ApoConfig.WithoutInclude(ApoConfig.WithInclude("a\r\nb\r\n")));
     }
 
+    [Fact]
+    public void The_checksum_must_be_the_one_published_for_the_chosen_installer()
+    {
+        var json = """
+            {"tag_name":"v1.2.0","html_url":"https://github.com/o/r/releases/tag/v1.2.0","assets":[
+             {"name":"Other.exe.sha256","browser_download_url":"https://github.com/o/r/other.sha256"},
+             {"name":"Lotus-Sound-Setup-1.2.0.exe","browser_download_url":"https://github.com/o/r/setup.exe"},
+             {"name":"Other.exe","browser_download_url":"https://github.com/o/r/other.exe"},
+             {"name":"Lotus-Sound-Setup-1.2.0.exe.sha256","browser_download_url":"https://github.com/o/r/setup.sha256"}]}
+            """;
+        var release = UpdateService.Parse(json)!;
+        Assert.Equal("https://github.com/o/r/setup.exe", release.Setup!.ToString());
+        Assert.Equal("https://github.com/o/r/setup.sha256", release.Sha256!.ToString());
+        // Two installers and none named for this version: nothing is guessed.
+        Assert.Null(UpdateService.Parse(json.Replace("Lotus-Sound-Setup-1.2.0.exe\"", "Lotus-Sound-Setup-1.1.0.exe\""))!.Setup);
+    }
+
+    [Fact]
+    public async Task Automatic_check_runs_at_most_once_in_20_hours_and_can_be_turned_off()
+    {
+        var settings = new Settings();
+        var http = new Http(new() { [Api] = Release("v0.9.0") });
+        var vm = new MaintenanceViewModel(settings, new LotusSound.Core.Localization.TextCatalog("pt-BR"), new OperationJournal(new MemoryStore(), TimeProvider.System),
+            () => [], new UpdateService(http, "owner/lotus-sound", new Version(0, 9, 0)), Path.GetTempPath());
+        Assert.True(vm.AutoCheck);
+        Assert.False(vm.AutoInstall); // installing by itself is off until the user turns it on
+        Assert.True(vm.DueForCheck(DateTimeOffset.UtcNow));
+        await vm.CheckAsync();
+        Assert.False(vm.DueForCheck(DateTimeOffset.UtcNow.AddHours(19)));
+        Assert.True(vm.DueForCheck(DateTimeOffset.UtcNow.AddHours(21)));
+        vm.AutoCheck = false;
+        Assert.False(vm.DueForCheck(DateTimeOffset.UtcNow.AddDays(3)));
+        var none = new MaintenanceViewModel(new Settings(), new LotusSound.Core.Localization.TextCatalog("pt-BR"), new OperationJournal(new MemoryStore(), TimeProvider.System),
+            () => [], new UpdateService(http, "", new Version(0, 9, 0)), Path.GetTempPath());
+        Assert.False(none.DueForCheck(DateTimeOffset.UtcNow)); // no repository, nothing to ask
+    }
+
+    private sealed class Settings : ISettingsStore
+    {
+        private readonly Dictionary<string, string> values = [];
+        public string? Get(string key) => values.GetValueOrDefault(key);
+        public void Set(string key, string value) => values[key] = value;
+    }
+
     [Theory]
     [InlineData("en-US", "pt-BR", "pt-PT", "en-US")]
     [InlineData(null, "pt-BR", "en-GB", "pt-BR")]

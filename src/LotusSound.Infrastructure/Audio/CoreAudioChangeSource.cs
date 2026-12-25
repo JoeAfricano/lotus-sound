@@ -15,12 +15,15 @@ public sealed partial class CoreAudioChangeSource : IAudioChangeSource, IDisposa
     private IMMDeviceEnumerator? enumerator;
     private Client? client;
     private Timer? debounce;
+    private int users;
     public event EventHandler? Changed;
 
+    /// <summary>Counted: Início and Conexões share this source, and a page that leaves must not stop it for the page that arrives.</summary>
     public void Start()
     {
         lock (gate)
         {
+            users++;
             if (enumerator is not null) return;
             try
             {
@@ -29,11 +32,20 @@ public sealed partial class CoreAudioChangeSource : IAudioChangeSource, IDisposa
                 enumerator.RegisterEndpointNotificationCallback(client);
                 debounce = new Timer(_ => Changed?.Invoke(this, EventArgs.Empty));
             }
-            catch (Exception ex) { Log.Warning(ex, "Audio change notifications unavailable"); Stop(); }
+            catch (Exception ex) { Log.Warning(ex, "Audio change notifications unavailable"); Release(); }
         }
     }
 
     public void Stop()
+    {
+        lock (gate)
+        {
+            if (users > 0) users--;
+            if (users == 0) Release();
+        }
+    }
+
+    private void Release()
     {
         lock (gate)
         {
@@ -44,7 +56,7 @@ public sealed partial class CoreAudioChangeSource : IAudioChangeSource, IDisposa
         }
     }
 
-    public void Dispose() => Stop();
+    public void Dispose() { lock (gate) { users = 0; Release(); } }
 
     private void Signal() { lock (gate) debounce?.Change(300, Timeout.Infinite); }
 

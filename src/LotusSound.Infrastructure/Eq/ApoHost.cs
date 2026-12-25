@@ -151,6 +151,8 @@ public sealed class ApoHost(string elevatedRequestsFolder, string elevatedExe, b
         if (apo?.GetValue("ConfigPath") is not string folder || arguments.Count != 2) return 2;
         var allowed = Path.TrimEndingDirectorySeparator(Path.GetFullPath(requestsFolder)) + Path.DirectorySeparatorChar;
         if (arguments.Any(a => !Path.GetFullPath(a).StartsWith(allowed, StringComparison.OrdinalIgnoreCase))) return 2;
+        // Plain files only: a link in the user's folder must not make the elevated side read something else.
+        if (arguments.Any(a => !File.Exists(a) || File.GetAttributes(a).HasFlag(FileAttributes.ReparsePoint))) return 2;
         Directory.CreateDirectory(folder);
         var configPath = Path.Combine(folder, "config.txt");
         var current = File.Exists(configPath) ? File.ReadAllText(configPath) : "";

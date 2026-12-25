@@ -15,7 +15,11 @@ using LotusSound.Core.Realtek;
 
 namespace LotusSound.Core.ViewModels;
 
-public sealed record HealthRow(string Key, string Title, string StateText, string StateKey, string Explain, string Action, string Evidence, string WeightText);
+public sealed record HealthRow(string Key, string Title, string StateText, string StateKey, string Explain, string Action, string Evidence, string WeightText)
+{
+    public bool HasEvidence => Evidence.Length > 0;
+    public bool HasAction => Action.Length > 0;
+}
 public sealed record MissionRow(string Title, bool Done)
 {
     public string Glyph => Done ? "\uE73E" : "\uE91F";

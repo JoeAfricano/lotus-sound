@@ -14,16 +14,34 @@
       </StackPanel>
     </Border>
 
+    <!-- Presets as a gallery: icon, name and a small drawing of the curve; the one in use is lit. -->
+    <StackPanel Spacing="10">
+      <TextBlock Text="{x:Bind T['Eq_Preset']}" Style="{StaticResource EyebrowStyle}"/>
+      <GridView x:Name="Gallery" ItemsSource="{x:Bind ViewModel.Presets}" SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}" SelectionMode="Single"
+                IsItemClickEnabled="False" Padding="0" Margin="-4,0,0,0" AutomationProperties.AutomationId="EqPresetGallery">
+        <GridView.ItemContainerStyle>
+          <Style TargetType="GridViewItem"><Setter Property="Margin" Value="4"/><Setter Property="Padding" Value="0"/><Setter Property="CornerRadius" Value="10"/></Style>
+        </GridView.ItemContainerStyle>
+        <GridView.ItemTemplate>
+          <DataTemplate x:DataType="eq:EqPreset">
+            <Border Width="176" Height="124" Padding="14,12" CornerRadius="10" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1"
+                    AutomationProperties.Name="{x:Bind Name}" ToolTipService.ToolTip="{x:Bind Description}">
+              <Grid RowSpacing="6">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="36"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <FontIcon Glyph="{x:Bind app:PresetLook.Glyph(Id)}" FontSize="16" Foreground="{StaticResource PinkBrush}" HorizontalAlignment="Left"/>
+                <TextBlock Grid.Row="1" Text="{x:Bind Name}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" LineHeight="17" VerticalAlignment="Top"/>
+                <Polyline Grid.Row="2" Points="{x:Bind app:PresetLook.Sparkline(Bands)}" Stroke="{StaticResource PinkBrush}" StrokeThickness="1.5" Opacity="0.8" Height="34" Width="132" HorizontalAlignment="Left"/>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </GridView.ItemTemplate>
+      </GridView>
+      <TextBlock Text="{x:Bind ViewModel.PresetDescription, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="EqPresetDescription"/>
+    </StackPanel>
+
     <Grid ColumnSpacing="16">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <StackPanel Spacing="6">
-        <TextBlock Text="{x:Bind T['Eq_Preset']}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"/>
-        <ComboBox ItemsSource="{x:Bind ViewModel.Presets}" SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="EqPreset">
-          <ComboBox.ItemTemplate><DataTemplate x:DataType="eq:EqPreset"><TextBlock Text="{x:Bind Name}"/></DataTemplate></ComboBox.ItemTemplate>
-        </ComboBox>
-        <TextBlock Text="{x:Bind ViewModel.PresetDescription, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
-      </StackPanel>
-      <StackPanel Grid.Column="1" Spacing="6">
         <TextBlock Text="{x:Bind T['Eq_Device']}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"/>
         <ComboBox ItemsSource="{x:Bind ViewModel.Devices}" SelectedIndex="{x:Bind ViewModel.DeviceIndex, Mode=TwoWay}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="EqDevice">
           <ComboBox.ItemTemplate><DataTemplate x:DataType="eq:ApoDevice"><TextBlock Text="{x:Bind Name}"/></DataTemplate></ComboBox.ItemTemplate>
@@ -32,13 +50,13 @@
     </Grid>
 
     <!-- Response curve: drag a point = frequency and gain, wheel = width (Q). -->
-    <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="18,14">
+    <Border Style="{StaticResource HeroCardStyle}">
       <StackPanel Spacing="8">
         <Grid>
           <TextBlock Text="{x:Bind ViewModel.PreampText, Mode=OneWay}" FontSize="13" Foreground="{StaticResource RoseBrush}" VerticalAlignment="Center" AutomationProperties.AutomationId="EqPreampText"/>
           <ToggleSwitch HorizontalAlignment="Right" OnContent="{x:Bind T['Eq_Preamp_Toggle']}" OffContent="{x:Bind T['Eq_Preamp_Toggle']}" IsOn="{x:Bind ViewModel.AutoPreamp, Mode=TwoWay}" MinWidth="0"/>
         </Grid>
-        <Slider Minimum="-30" Maximum="0" StepFrequency="0.5" Value="{x:Bind ViewModel.Preamp, Mode=TwoWay}" Visibility="{x:Bind ViewModel.ManualPreamp, Mode=OneWay}" Header="Preamp (dB)"/>
+        <Slider Minimum="-30" Maximum="0" StepFrequency="0.5" Value="{x:Bind ViewModel.Preamp, Mode=TwoWay}" Visibility="{x:Bind ViewModel.ManualPreamp, Mode=OneWay}" Header="{StaticResource Eq_PreampHeader}"/>
         <Grid x:Name="CurveHost" Height="220" Background="Transparent" SizeChanged="OnCurveSize" PointerWheelChanged="OnCurveWheel" AutomationProperties.AutomationId="EqCurve">
           <Canvas x:Name="Grid0"/>
           <Canvas x:Name="Plot"/>
@@ -80,7 +98,7 @@
                   <Slider Minimum="-15" Maximum="15" StepFrequency="0.5" Value="{x:Bind Gain, Mode=TwoWay}" IsEnabled="{x:Bind HasGain, Mode=OneWay}"/>
                 </StackPanel>
                 <NumberBox Grid.Column="4" Header="Q" Minimum="0.3" Maximum="10" SmallChange="0.1" Value="{x:Bind Q, Mode=TwoWay}" SpinButtonPlacementMode="Compact" VerticalAlignment="Center"/>
-                <Button Grid.Column="5" Click="OnRemoveBand" Tag="{x:Bind}" VerticalAlignment="Center" ToolTipService.ToolTip="Remover"><FontIcon Glyph="&#xE74D;" FontSize="13"/></Button>
+                <Button Grid.Column="5" Click="OnRemoveBand" Tag="{x:Bind}" VerticalAlignment="Center" ToolTipService.ToolTip="{StaticResource Eq_RemoveBand}"><FontIcon Glyph="&#xE74D;" FontSize="13"/></Button>
               </Grid>
             </DataTemplate>
           </ItemsControl.ItemTemplate>

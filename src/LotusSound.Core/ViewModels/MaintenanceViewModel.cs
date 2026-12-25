@@ -17,6 +17,7 @@ public sealed class MaintenanceViewModel : ObservableObject
 {
     public const string LanguageKey = "ui.language";
     public static readonly string[] Languages = ["", "pt-BR", "en-US"];
+    public const string AutoCheckKey = "updates.autocheck", AutoInstallKey = "updates.autoinstall", LastCheckKey = "updates.lastcheck";
     private readonly ISettingsStore store;
     private readonly ITextCatalog text;
     private readonly OperationJournal journal;
@@ -41,6 +42,25 @@ public sealed class MaintenanceViewModel : ObservableObject
     public ReleaseInfo? Available { get; private set; }
     public bool HasAvailable => Available is not null;
     public bool CanCheck => updates.HasRepository && !busy;
+    public bool HasRepository => updates.HasRepository;
+
+    /// <summary>Look for a new version by itself when the app opens (on by default: it only reads the GitHub release page).</summary>
+    public bool AutoCheck
+    {
+        get => store.Get(AutoCheckKey) != "0";
+        set { store.Set(AutoCheckKey, value ? "1" : "0"); OnPropertyChanged(); }
+    }
+
+    /// <summary>Install a found version by itself (off by default). The SHA-256 check still decides.</summary>
+    public bool AutoInstall
+    {
+        get => store.Get(AutoInstallKey) == "1";
+        set { store.Set(AutoInstallKey, value ? "1" : "0"); OnPropertyChanged(); }
+    }
+
+    /// <summary>At most one automatic check every 20 hours.</summary>
+    public bool DueForCheck(DateTimeOffset now) => HasRepository && AutoCheck
+        && (!DateTimeOffset.TryParse(store.Get(LastCheckKey), CultureInfo.InvariantCulture, DateTimeStyles.None, out var last) || now - last >= TimeSpan.FromHours(20));
 
     public int LanguageIndex
     {
@@ -107,6 +127,7 @@ public sealed class MaintenanceViewModel : ObservableObject
         busy = true; OnPropertyChanged(nameof(CanCheck));
         UpdateText = text["Maint_Update_Checking"];
         var (result, release) = await updates.CheckAsync(CancellationToken.None);
+        if (result.Reason is "available" or "latest") store.Set(LastCheckKey, DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
         Available = result.State == CheckState.Warning ? release : null;
         UpdateState = result.State == CheckState.Warning ? "Ok" : result.State.ToString();
         UpdateText = result.Reason switch

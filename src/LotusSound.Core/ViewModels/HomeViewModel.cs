@@ -14,9 +14,18 @@ public sealed record OutputViewModel(string Name, string Detail, string StateTex
 /// Início, "painel ao vivo" (M1). Reads only. Listens to Windows audio events only between Activate (screen shown) and
 /// Deactivate (screen hidden), so nothing runs while the page is not visible.
 /// </summary>
-public sealed class HomeViewModel(IAudioEndpointReader reader, IAudioChangeSource changes, IUiDispatcher ui, ITextCatalog text, IAppLog log, TimeProvider clock)
-    : ObservableObject
+public sealed class HomeViewModel(IAudioEndpointReader reader, IAudioChangeSource changes, IUiDispatcher ui, ITextCatalog text, IAppLog log, TimeProvider clock,
+    ISettingsStore? store = null) : ObservableObject
 {
+    public const string MissionSkippedKey = "home.mission.skipped";
+
+    /// <summary>The player said the mission is not for them (USB or Bluetooth headset, nothing in the jacks): Início stops asking.</summary>
+    public bool MissionSkipped
+    {
+        get => store?.Get(MissionSkippedKey) == "1";
+        set { store?.Set(MissionSkippedKey, value ? "1" : "0"); OnPropertyChanged(); }
+    }
+
     private readonly SemaphoreSlim refreshGate = new(1, 1);
     private CancellationTokenSource? active;
     private string currentOutputName = "";

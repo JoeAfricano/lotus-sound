@@ -54,6 +54,6 @@ public sealed partial class MaintenanceView : UserControl
             PrimaryButtonText = T["Maint_Update_Install"], CloseButtonText = T["Maint_Restore_Cancel"], DefaultButton = ContentDialogButton.Primary,
         };
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path, "/SILENT /relaunch=1") { UseShellExecute = true });
+        Updater.Run(path);
     }
 }

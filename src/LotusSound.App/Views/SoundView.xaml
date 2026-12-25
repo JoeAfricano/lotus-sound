@@ -2,10 +2,10 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="32,22,32,36" Spacing="16" MaxWidth="1100" HorizontalAlignment="Left">
+    <StackPanel Style="{StaticResource PagePanelStyle}">
       <StackPanel Spacing="4">
         <TextBlock Text="{x:Bind Heading}" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
-        <TextBlock x:Name="Tagline" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+        <TextBlock x:Name="Tagline" Style="{StaticResource PageTaglineStyle}"/>
       </StackPanel>
       <SelectorBar x:Name="Parts" SelectionChanged="OnPart">
         <SelectorBarItem x:Name="MixerPart" Icon="Volume" AutomationProperties.AutomationId="Part_mixer" IsSelected="True"/>

@@ -3,19 +3,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:app="using:LotusSound.App">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="32,22,32,36" Spacing="20" MaxWidth="980" HorizontalAlignment="Left" app:Motion.Stagger="True">
+    <StackPanel Style="{StaticResource PagePanelStyle}" app:Motion.Stagger="True">
       <StackPanel Spacing="4">
         <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
-        <TextBlock Text="{x:Bind ViewModel.Tagline}" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}"/>
+        <TextBlock Text="{x:Bind ViewModel.Tagline}" Style="{StaticResource PageTaglineStyle}"/>
       </StackPanel>
 
       <!-- Modo bandeja: the only resident mode, off until the user turns it on (master prompt 7.3). -->
-      <Border Background="{StaticResource HeroBrush}" BorderBrush="{StaticResource HeroBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="28" app:Motion.Lift="True">
+      <Border Style="{StaticResource HeroCardStyle}" app:Motion.Lift="True">
         <Grid ColumnSpacing="28">
           <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
           <StackPanel Spacing="10">
             <StackPanel Orientation="Horizontal" Spacing="12">
-              <Border Width="40" Height="40" CornerRadius="12" Background="{StaticResource PillBrush}">
+              <Border Style="{StaticResource IconTileStyle}">
                 <FontIcon Glyph="&#xE7E7;" FontSize="18" Foreground="{StaticResource PinkBrush}"/>
               </Border>
               <TextBlock Text="{x:Bind ViewModel.TrayTitle}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>

@@ -32,6 +32,9 @@
           <TextBlock Text="{x:Bind T['Maint_Update_Title']}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
           <TextBlock Text="{x:Bind T['Maint_Update_Effect']}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
           <TextBlock Text="{x:Bind ViewModel.UpdateText, Mode=OneWay}" FontSize="12" Foreground="{x:Bind app:StateBrush.For(ViewModel.UpdateState), Mode=OneWay}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="UpdateText"/>
+          <CheckBox Content="{x:Bind T['Maint_Update_AutoCheck']}" IsChecked="{x:Bind ViewModel.AutoCheck, Mode=TwoWay}" Margin="0,6,0,0" AutomationProperties.AutomationId="UpdateAutoCheck"/>
+          <CheckBox Content="{x:Bind T['Maint_Update_AutoInstall']}" IsChecked="{x:Bind ViewModel.AutoInstall, Mode=TwoWay}" AutomationProperties.AutomationId="UpdateAutoInstall"/>
+          <TextBlock Text="{x:Bind T['Maint_Update_AutoInstallEffect']}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" Margin="28,-4,0,0"/>
         </StackPanel>
         <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Center">
           <Button Content="{x:Bind T['Maint_Update_Check']}" Click="OnCheck" IsEnabled="{x:Bind ViewModel.CanCheck, Mode=OneWay}" HorizontalAlignment="Stretch"/>

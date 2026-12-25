@@ -5,10 +5,9 @@
     <Grid.RowDefinitions><RowDefinition Height="52"/><RowDefinition Height="*"/></Grid.RowDefinitions>
     <!-- Static light: two soft glows and a faint grid (no animation, nothing running in the background). -->
     <Rectangle Grid.RowSpan="2" Fill="{StaticResource AmbientGlowBrush}" IsHitTestVisible="False"/>
-    <Rectangle Grid.RowSpan="2" Fill="{StaticResource AmbientGlowLowBrush}" IsHitTestVisible="False"/>
 
     <!-- Title bar: brand on the left (drag area); window buttons stay on the right. -->
-    <Grid x:Name="TitleBar" Grid.Row="0" Background="Transparent" Padding="20,0,150,0">
+    <Grid x:Name="TitleBar" Grid.Row="0" Background="Transparent" Padding="40,0,150,0">
       <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
         <Grid Width="30" Height="30">
           <Ellipse Width="30" Height="30" Fill="{StaticResource PillBrush}"/>
@@ -26,13 +25,19 @@
     <!-- Tabs on top (José, 19/12/2026). The selection bar slides between tabs (NavigationView's own animation). -->
     <NavigationView x:Name="Nav" Grid.Row="1" PaneDisplayMode="Top" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
                     IsTitleBarAutoPaddingEnabled="False" SelectionFollowsFocus="Disabled"
-                    SelectionChanged="OnSelectionChanged" AutomationProperties.AutomationId="MainNav" Margin="8,0,8,0">
+                    SelectionChanged="OnSelectionChanged" AutomationProperties.AutomationId="MainNav">
       <Grid>
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
         <!-- Hairline under the tabs: rose in the middle, fading to the sides. -->
-        <Rectangle Grid.Row="0" Height="1" Margin="8,0" Fill="{StaticResource TabLineBrush}" IsHitTestVisible="False"/>
-        <InfoBar Grid.Row="1" Margin="32,12,32,0" Severity="Warning" IsClosable="True" IsOpen="{x:Bind ViewModel.HasInterrupted}"
+        <Rectangle Grid.Row="0" Height="1" Fill="{StaticResource TabLineBrush}" IsHitTestVisible="False"/>
+        <StackPanel Grid.Row="1" Margin="40,12,40,0" Spacing="8">
+        <InfoBar Severity="Warning" IsClosable="True" IsOpen="{x:Bind ViewModel.HasInterrupted}"
                  Message="{x:Bind ViewModel.InterruptedNotice}" AutomationProperties.AutomationId="InterruptedNotice"/>
+        <!-- A new version was found by the automatic check: one click downloads, checks the SHA-256 and installs. -->
+        <InfoBar x:Name="UpdateBar" Severity="Informational" IsClosable="True" IsOpen="False" AutomationProperties.AutomationId="UpdateBar">
+          <InfoBar.ActionButton><Button x:Name="UpdateNow" Style="{StaticResource AccentButtonStyle}" Click="OnUpdateNow" AutomationProperties.AutomationId="UpdateNow"/></InfoBar.ActionButton>
+        </InfoBar>
+        </StackPanel>
         <ContentControl x:Name="SectionHost" Grid.Row="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
       </Grid>
     </NavigationView>

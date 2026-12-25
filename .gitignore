@@ -5,3 +5,7 @@
 *.user
 artifacts/
 secrets/
+*.db
+*.db-shm
+*.db-wal
+Logs/

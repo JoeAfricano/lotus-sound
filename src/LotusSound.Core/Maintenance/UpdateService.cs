@@ -41,14 +41,14 @@ public sealed class UpdateService(IHttpFetcher http, string? repository, Version
             var root = doc.RootElement;
             var tag = root.GetProperty("tag_name").GetString() ?? "";
             if (!Version.TryParse(tag.TrimStart('v', 'V').Split('-')[0], out var version)) return null;
-            Uri? setup = null, sha = null;
-            foreach (var asset in root.GetProperty("assets").EnumerateArray())
-            {
-                var name = asset.GetProperty("name").GetString() ?? "";
-                var url = new Uri(asset.GetProperty("browser_download_url").GetString() ?? "");
-                if (name.EndsWith("-Setup-" + tag.TrimStart('v', 'V') + ".exe", StringComparison.OrdinalIgnoreCase) || (setup is null && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))) setup = url;
-                if (name.EndsWith(".exe.sha256", StringComparison.OrdinalIgnoreCase)) sha = url;
-            }
+            // The installer of this version (or the only .exe), and the .sha256 published for that same file name.
+            var assets = root.GetProperty("assets").EnumerateArray()
+                .Select(a => (Name: a.GetProperty("name").GetString() ?? "", Url: a.GetProperty("browser_download_url").GetString() ?? "")).ToList();
+            var exes = assets.Where(a => a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)).ToList();
+            var exe = exes.FirstOrDefault(a => a.Name.EndsWith("-Setup-" + tag.TrimStart('v', 'V') + ".exe", StringComparison.OrdinalIgnoreCase));
+            if (exe.Name is null && exes.Count == 1) exe = exes[0];
+            var shaAsset = exe.Name is null ? default : assets.FirstOrDefault(a => string.Equals(a.Name, exe.Name + ".sha256", StringComparison.OrdinalIgnoreCase));
+            Uri? setup = exe.Name is null ? null : new Uri(exe.Url), sha = shaAsset.Name is null ? null : new Uri(shaAsset.Url);
             return new ReleaseInfo(version, tag, root.TryGetProperty("body", out var b) ? b.GetString() ?? "" : "", new Uri(root.GetProperty("html_url").GetString() ?? ""), setup, sha);
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or UriFormatException) { return null; }

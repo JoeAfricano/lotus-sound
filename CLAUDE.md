@@ -1,7 +1,7 @@
 # Lotus Sound — instruções do projeto
 
 Fonte de verdade: `docs/PROMPT_MESTRE.md`. As seções 1 a 4 estão copiadas abaixo. Responda em português do Brasil.
-Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\JUNIOR\Documents\Projetos\Lotus`) é **somente leitura**: só para copiar convenções.
+Projeto em `%USERPROFILE%\Documents\Projetos\Lotus Sound`. O Lotus (`%USERPROFILE%\Documents\Projetos\Lotus`) é **somente leitura**: só para copiar convenções.
 
 ## Estado em 19/12/2026 — M0 Fundação concluído
 
@@ -39,7 +39,7 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 
 ## Estado em 19/12/2026 (tarde) — PC formatado; abas no topo e aba Drivers
 
-- O PC foi formatado. Projeto agora em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`; Lotus (só leitura) em `C:\Users\JUNIOR\Documents\Projetos\Lotus`. Código, git e docs sobreviveram. **Perdido**: dados do app em `%LOCALAPPDATA%\LotusSound` (o aprendizado do Realtek precisa ser ensinado de novo).
+- O PC foi formatado. Projeto agora em `%USERPROFILE%\Documents\Projetos\Lotus Sound`; Lotus (só leitura) em `%USERPROFILE%\Documents\Projetos\Lotus`. Código, git e docs sobreviveram. **Perdido**: dados do app em `%LOCALAPPDATA%\LotusSound` (o aprendizado do Realtek precisa ser ensinado de novo).
 - PC agora: driver Realtek **6.0.9971.1**, Realtek Audio Console 1.53.393.0, NVIDIA RTX 5060, Gigabyte A520M K V2, AMD, Windows 11 26H2.
 - Interface: **abas no topo** (NavigationView Top), marca + versão na barra de título, brilhos estáticos, animações curtas só com "efeitos de animação" do Windows ligados (`Motion.Stagger`, `Motion.Lift`, troca de página deslizando do lado da aba). Nada fica em loop.
 - Nova seção **Drivers** (ADR-007), 2ª aba: lê placa-mãe/CPU/Windows/drivers de vídeo e som pelo registro (sem admin), 5 passos com estado (OK/AVISO/NÃO VERIFICADO), links só oficiais (conferidos à mão em 19/12), dicas de segurança e onde pedir ajuda. **Nunca instala driver.**
@@ -150,9 +150,23 @@ Projeto em `C:\Users\JUNIOR\Documents\Projetos\Lotus Sound`. O Lotus (`C:\Users\
 - Prova: 120 de 120 unitários; 10 de 10 de tela (prints em `artifacts\ui-tests\2026-12-20_190621`).
 - Não verificado: queda real de cabo ou Bluetooth.
 
+## Estado em 24/12/2026 — 0.9.1 Beta publicado no GitHub
+
+- Repositório **público** `JoeAfricano/lotus-sound` (José escolheu público). `LotusSoundRepository` preenchido; CI pronto em `.github/workflows/ci.yml` mas **fora do GitHub**: o token do `gh` não tem o escopo `workflow` (José precisa rodar `gh auth refresh -s workflow`; depois commitar o arquivo e pôr o selo do CI no README).
+- Visual novo (tokens em `App.xaml`: `PagePanelStyle`, `CardStyle`, `HeroCardStyle`, `IconTileStyle`, `EyebrowStyle`, `CardTitleStyle`; um rosa só, superfícies lisas, cantos 12/10).
+- Atualização automática: `Updater` (App) procura 8 s depois de abrir, no máx. 1x a cada 20 h (`updates.autocheck`, ligado), barra "Atualizar agora"; `updates.autoinstall` desligado por padrão; instalador roda com `/SILENT /relaunch=1` só se o SHA-256 bater. Testes de tela (áudio falso) não têm repositório.
+- Público geral: Início "Tocar em" lista todas as saídas ativas (caixa/fone ensinados primeiro); missão: passo 3 já vale com dispositivos separados; "pular" para fone USB/Bluetooth (`home.mission.skipped`).
+- Ajuda ganhou "Como funciona" (6 cartões + promessa de segurança), aberta por padrão.
+- Equalizador: galeria de presets com ícone e mini-curva (`PresetLook`); 12 presets (novos: Passos forte, Aventura, Corrida, Música, Menos chiado, Caixinhas pequenas).
+- Correções da revisão: `CoreAudioChangeSource` com contagem de usuários; timeout da troca vira falha; `.sha256` precisa ter o nome do instalador; downloads com tempo maior.
+- Testes de tela usam `tests/LotusSound.UiTests/Fixtures/reference-pc-two-outputs.json` (PC de referência + Steam ativo). `Retry` ignora elemento que some no meio da leitura.
+- Lição: `Border` não aparece no UI Automation; dê o AutomationId a um texto dentro dele.
+- Prova: 122 de 122 unitários; 10 de 10 de tela (prints em `artifacts\ui-tests\2026-12-24_210838`).
+- Não verificado: atualização de verdade de uma versão para outra (só existe esta release), instalar pelo instalador.
+
 ## Instalado no PC (19/12/2026)
 
-- Cópia Release em `C:\Users\JUNIOR\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).
+- Cópia Release em `%USERPROFILE%\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).
 - Dados do app continuam em `%LOCALAPPDATA%\LotusSound` (o ensino da troca vale para a versão instalada).
 
 ## Pendências

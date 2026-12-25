@@ -10,15 +10,30 @@ public sealed class HttpFetcher : IHttpFetcher
 
     private static HttpClient Create()
     {
-        var client = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+        // The installer is tens of MB: no global timeout; each call sets its own (30 s for text, 10 min for files).
+        var client = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("LotusSound", "1"));
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         return client;
     }
 
-    public Task<string> GetStringAsync(Uri uri, CancellationToken cancellation) => uri.Scheme == Uri.UriSchemeHttps
-        ? Client.GetStringAsync(uri, cancellation) : throw new InvalidOperationException("HTTPS only");
+    public async Task<string> GetStringAsync(Uri uri, CancellationToken cancellation)
+    {
+        using var limit = Limit(uri, TimeSpan.FromSeconds(30), cancellation);
+        return await Client.GetStringAsync(uri, limit.Token);
+    }
 
-    public Task<byte[]> GetBytesAsync(Uri uri, CancellationToken cancellation) => uri.Scheme == Uri.UriSchemeHttps
-        ? Client.GetByteArrayAsync(uri, cancellation) : throw new InvalidOperationException("HTTPS only");
+    public async Task<byte[]> GetBytesAsync(Uri uri, CancellationToken cancellation)
+    {
+        using var limit = Limit(uri, TimeSpan.FromMinutes(10), cancellation);
+        return await Client.GetByteArrayAsync(uri, limit.Token);
+    }
+
+    private static CancellationTokenSource Limit(Uri uri, TimeSpan time, CancellationToken cancellation)
+    {
+        if (uri.Scheme != Uri.UriSchemeHttps) throw new InvalidOperationException("HTTPS only");
+        var source = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+        source.CancelAfter(time);
+        return source;
+    }
 }

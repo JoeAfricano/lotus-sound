@@ -2,13 +2,16 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="32,22,32,36" Spacing="16" MaxWidth="1200" HorizontalAlignment="Left">
+    <StackPanel Style="{StaticResource PagePanelStyle}">
       <StackPanel Spacing="4">
         <TextBlock x:Name="Heading" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
-        <TextBlock x:Name="Tagline" FontSize="15" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+        <TextBlock x:Name="Tagline" Style="{StaticResource PageTaglineStyle}"/>
       </StackPanel>
       <SelectorBar x:Name="Parts" SelectionChanged="OnPart">
-        <SelectorBarItem x:Name="HealthPart" AutomationProperties.AutomationId="Part_health" IsSelected="True">
+        <SelectorBarItem x:Name="GuidePart" AutomationProperties.AutomationId="Part_guide" IsSelected="True">
+          <SelectorBarItem.Icon><FontIcon Glyph="&#xE736;"/></SelectorBarItem.Icon>
+        </SelectorBarItem>
+        <SelectorBarItem x:Name="HealthPart" AutomationProperties.AutomationId="Part_health">
           <SelectorBarItem.Icon><FontIcon Glyph="&#xE95E;"/></SelectorBarItem.Icon>
         </SelectorBarItem>
         <SelectorBarItem x:Name="DriversPart" AutomationProperties.AutomationId="Part_drivers">

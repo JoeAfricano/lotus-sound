@@ -7,149 +7,164 @@
       <ResourceDictionary.MergedDictionaries>
         <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/>
       </ResourceDictionary.MergedDictionaries>
-      <!-- Lotus Sound tokens (master prompt section 10). Rose / pink / magenta only: no purple or violet, also in gradients. -->
-      <Color x:Key="BackgroundColor">#FF0B0A0C</Color>
-      <SolidColorBrush x:Key="BackgroundBrush" Color="#FF0B0A0C"/>
-      <SolidColorBrush x:Key="SurfaceBrush" Color="#FF151316"/>
-      <SolidColorBrush x:Key="ElevatedBrush" Color="#FF1D1A1E"/>
-      <SolidColorBrush x:Key="CardBorderBrush" Color="#FF2E262B"/>
-      <SolidColorBrush x:Key="TextBrush" Color="#FFF2ECEF"/>
-      <SolidColorBrush x:Key="SecondaryTextBrush" Color="#FFA89DA4"/>
+      <!--
+        Lotus Sound design tokens (v0.9.1). Rose / pink / magenta only: no purple or violet, also in gradients.
+        Rules: flat dark surfaces with neutral borders, one accent (pink) for actions, selection and data,
+        one radius (12 cards, 8 controls), one page width (PagePanelStyle). Light effects stay static and faint.
+      -->
+      <Color x:Key="BackgroundColor">#FF0D0C0E</Color>
+      <SolidColorBrush x:Key="BackgroundBrush" Color="#FF0D0C0E"/>
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#FF161417"/>
+      <SolidColorBrush x:Key="ElevatedBrush" Color="#FF1E1B1F"/>
+      <SolidColorBrush x:Key="CardBorderBrush" Color="#FF29242A"/>
+      <SolidColorBrush x:Key="DividerBrush" Color="#FF221E23"/>
+      <SolidColorBrush x:Key="TextBrush" Color="#FFF3EEF1"/>
+      <SolidColorBrush x:Key="SecondaryTextBrush" Color="#FFA59BA2"/>
+      <SolidColorBrush x:Key="TertiaryTextBrush" Color="#FF746A71"/>
       <SolidColorBrush x:Key="RoseBrush" Color="#FFF2A7BE"/>
-      <SolidColorBrush x:Key="PinkBrush" Color="#FFE86A9E"/>
+      <SolidColorBrush x:Key="PinkBrush" Color="#FFE8578F"/>
       <SolidColorBrush x:Key="MagentaBrush" Color="#FFE0408A"/>
       <SolidColorBrush x:Key="OkBrush" Color="#FF5FD3A0"/>
       <SolidColorBrush x:Key="WarningBrush" Color="#FFF2C46B"/>
       <SolidColorBrush x:Key="FailureBrush" Color="#FFF06A6A"/>
       <SolidColorBrush x:Key="NotVerifiedBrush" Color="#FF8C8389"/>
-      <SolidColorBrush x:Key="PillBrush" Color="#2EE0408A"/>
-      <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFF2A7BE" Offset="0"/><GradientStop Color="#FFE86A9E" Offset="0.5"/><GradientStop Color="#FFE0408A" Offset="1"/>
+      <SolidColorBrush x:Key="PillBrush" Color="#1FE8578F"/>
+      <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FFEE6E9E" Offset="0"/><GradientStop Color="#FFE0408A" Offset="1"/>
       </LinearGradientBrush>
+      <!-- Feature card (one per page at most): a faint pink light in the top-left corner. -->
       <LinearGradientBrush x:Key="HeroBorderBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#99E86A9E" Offset="0"/><GradientStop Color="#1AE0408A" Offset="0.6"/><GradientStop Color="#33F2A7BE" Offset="1"/>
+        <GradientStop Color="#55E8578F" Offset="0"/><GradientStop Color="#FF29242A" Offset="0.45"/><GradientStop Color="#FF29242A" Offset="1"/>
       </LinearGradientBrush>
       <LinearGradientBrush x:Key="HeroBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#33E0408A" Offset="0"/><GradientStop Color="#FF151316" Offset="0.55"/><GradientStop Color="#FF151316" Offset="1"/>
+        <GradientStop Color="#FF221519" Offset="0"/><GradientStop Color="#FF161417" Offset="0.5"/><GradientStop Color="#FF161417" Offset="1"/>
       </LinearGradientBrush>
-      <!-- Static ambient glow (no animation, nothing running in the background). -->
-      <RadialGradientBrush x:Key="AmbientGlowBrush" Center="0.92,0.05" GradientOrigin="0.92,0.05" RadiusX="0.65" RadiusY="0.8">
-        <GradientStop Color="#38E0408A" Offset="0"/><GradientStop Color="#10E86A9E" Offset="0.45"/><GradientStop Color="#000B0A0C" Offset="1"/>
-      </RadialGradientBrush>
-      <RadialGradientBrush x:Key="AmbientGlowLowBrush" Center="0.05,1.05" GradientOrigin="0.05,1.05" RadiusX="0.55" RadiusY="0.6">
-        <GradientStop Color="#22E86A9E" Offset="0"/><GradientStop Color="#08E0408A" Offset="0.5"/><GradientStop Color="#000B0A0C" Offset="1"/>
-      </RadialGradientBrush>
-      <LinearGradientBrush x:Key="TabLineBrush" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#00E0408A" Offset="0"/><GradientStop Color="#66E86A9E" Offset="0.3"/><GradientStop Color="#33F2A7BE" Offset="0.7"/><GradientStop Color="#00E0408A" Offset="1"/>
+      <!-- Static light behind the title bar only (no animation, nothing running in the background). -->
+      <LinearGradientBrush x:Key="AmbientGlowBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#14E0408A" Offset="0"/><GradientStop Color="#00E0408A" Offset="0.22"/>
       </LinearGradientBrush>
-      <!-- Glass card: a little lighter at the top-left, like light hitting the edge. -->
-      <LinearGradientBrush x:Key="GlassBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FF1A171B" Offset="0"/><GradientStop Color="#FF141215" Offset="0.6"/><GradientStop Color="#FF160F13" Offset="1"/>
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#4DF2A7BE" Offset="0"/><GradientStop Color="#FF2E262B" Offset="0.35"/><GradientStop Color="#FF2A2227" Offset="1"/>
-      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AmbientGlowLowBrush" Color="Transparent"/>
+      <SolidColorBrush x:Key="TabLineBrush" Color="#FF1F1B20"/>
+      <!-- Kept names from earlier passes; they now all paint the same flat surface. -->
+      <SolidColorBrush x:Key="GlassBrush" Color="#FF161417"/>
+      <SolidColorBrush x:Key="GlassBorderBrush" Color="#FF29242A"/>
+      <SolidColorBrush x:Key="SlotBrush" Color="#FF1B181C"/>
+      <SolidColorBrush x:Key="IconTileBrush" Color="#24E8578F"/>
       <!-- Top tabs -->
       <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="Transparent"/>
-      <SolidColorBrush x:Key="TopNavigationViewItemForeground" Color="#FFB8AAB2"/>
-      <SolidColorBrush x:Key="TopNavigationViewItemForegroundPointerOver" Color="#FFF2ECEF"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemForeground" Color="#FFA59BA2"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemForegroundPointerOver" Color="#FFF3EEF1"/>
       <SolidColorBrush x:Key="TopNavigationViewItemForegroundPressed" Color="#FFF2A7BE"/>
       <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelected" Color="#FFFFFFFF"/>
       <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPointerOver" Color="#14F2A7BE"/>
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#2AE0408A"/>
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#2EE0408A"/>
-      <Thickness x:Key="TopNavigationViewItemContentPresenterMargin">10,0,14,0</Thickness>
-      <Style x:Key="GlassCardStyle" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource GlassBrush}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="18"/>
-        <Setter Property="Padding" Value="22"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPointerOver" Color="#0FFFFFFF"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#1AE8578F"/>
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#24E8578F"/>
+      <Thickness x:Key="TopNavigationViewTopNavGridMargin">28,0,28,0</Thickness>
+      <Thickness x:Key="TopNavigationViewItemContentPresenterMargin">12,0,14,0</Thickness>
+      <!-- Page: same width, margins and rhythm everywhere; centred when the window is wide. -->
+      <Style x:Key="PagePanelStyle" TargetType="StackPanel">
+        <Setter Property="Margin" Value="40,28,40,40"/>
+        <Setter Property="MaxWidth" Value="1200"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Spacing" Value="24"/>
       </Style>
-      <Style x:Key="LinkPillStyle" TargetType="Button">
-        <Setter Property="CornerRadius" Value="12"/>
-        <Setter Property="Padding" Value="14,7"/>
-        <Setter Property="FontSize" Value="13"/>
-        <Setter Property="Background" Value="#24E0408A"/>
-        <Setter Property="BorderBrush" Value="#66E86A9E"/>
-        <Setter Property="Foreground" Value="#FFF7C9D7"/>
-      </Style>
-      <!-- Premium pass (19/12/2026): display type for titles, gradient primary buttons, glass inputs. -->
-      <Style x:Key="PageTitleStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Segoe UI Variable Display"/>
-        <Setter Property="FontSize" Value="32"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="CharacterSpacing" Value="-10"/>
-        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-      </Style>
-      <Style x:Key="PageTaglineStyle" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="15"/>
-        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
-        <Setter Property="TextWrapping" Value="WrapWholeWords"/>
-      </Style>
-      <LinearGradientBrush x:Key="AccentButtonBackground" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFF2A7BE" Offset="0"/><GradientStop Color="#FFE86A9E" Offset="0.55"/><GradientStop Color="#FFE0408A" Offset="1"/>
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="AccentButtonBackgroundPointerOver" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFF7C9D7" Offset="0"/><GradientStop Color="#FFEE85B0" Offset="0.55"/><GradientStop Color="#FFE8569A" Offset="1"/>
-      </LinearGradientBrush>
-      <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FFC2306F"/>
-      <SolidColorBrush x:Key="AccentButtonForeground" Color="#FF1A0A12"/>
-      <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FF1A0A12"/>
-      <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFFFF"/>
-      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#33FFFFFF"/>
-      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#55FFFFFF"/>
-      <SolidColorBrush x:Key="ButtonBackground" Color="#FF1D1A1E"/>
-      <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FF282228"/>
-      <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FF161317"/>
-      <SolidColorBrush x:Key="ButtonBorderBrush" Color="#FF3A3036"/>
-      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#99E86A9E"/>
-      <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF171417"/>
-      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FF221D21"/>
-      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#FF3A3036"/>
-      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#99E86A9E"/>
-      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FF1A171B"/>
-      <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
-      <!-- Jack row / slot: dark glass with a faint top light. -->
-      <LinearGradientBrush x:Key="SlotBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#FF181518" Offset="0"/><GradientStop Color="#FF0F0D10" Offset="1"/>
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="IconTileBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#55F2A7BE" Offset="0"/><GradientStop Color="#33E0408A" Offset="1"/>
-      </LinearGradientBrush>
-      <!-- Windows accent → Lotus magenta (selection indicator, focus, toggles). -->
-      <Color x:Key="SystemAccentColor">#FFE0408A</Color>
-      <Color x:Key="SystemAccentColorLight1">#FFE86A9E</Color>
-      <Color x:Key="SystemAccentColorLight2">#FFF2A7BE</Color>
-      <Color x:Key="SystemAccentColorLight3">#FFF7C9D7</Color>
-      <Color x:Key="SystemAccentColorDark1">#FFC2306F</Color>
-      <Color x:Key="SystemAccentColorDark2">#FF9E2459</Color>
-      <Color x:Key="SystemAccentColorDark3">#FF7A1A44</Color>
-      <!-- Navigation: transparent pane over the ambient glow, rose selection. -->
-      <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent"/>
-      <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent"/>
-      <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="Transparent"/>
-      <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="Transparent"/>
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#47E0408A"/>
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#5CE0408A"/>
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="#38E0408A"/>
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#1FF2A7BE"/>
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="#14F2A7BE"/>
-      <SolidColorBrush x:Key="NavigationViewItemForeground" Color="#FFD9CDD3"/>
-      <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFFFFFFF"/>
-      <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFE86A9E"/>
-      <CornerRadius x:Key="NavigationViewContentGridCornerRadius">0</CornerRadius>
-      <!-- Keyboard focus: a thin rose ring instead of the default white one (same choice as Lotus). -->
-      <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#FFF2A7BE"/>
-      <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="#660B0A0C"/>
       <Style x:Key="CardStyle" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="16"/>
-        <Setter Property="Padding" Value="20"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="24"/>
       </Style>
+      <Style x:Key="GlassCardStyle" TargetType="Border" BasedOn="{StaticResource CardStyle}"/>
+      <Style x:Key="HeroCardStyle" TargetType="Border" BasedOn="{StaticResource CardStyle}">
+        <Setter Property="Background" Value="{StaticResource HeroBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource HeroBorderBrush}"/>
+      </Style>
+      <Style x:Key="IconTileStyle" TargetType="Border">
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Background" Value="{StaticResource IconTileBrush}"/>
+      </Style>
+      <Style x:Key="EyebrowStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="CharacterSpacing" Value="80"/>
+        <Setter Property="Foreground" Value="{StaticResource RoseBrush}"/>
+      </Style>
+      <Style x:Key="CardTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="TextWrapping" Value="WrapWholeWords"/>
+      </Style>
+      <Style x:Key="LinkPillStyle" TargetType="Button">
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Background" Value="#1AE8578F"/>
+        <Setter Property="BorderBrush" Value="#4DE8578F"/>
+        <Setter Property="Foreground" Value="#FFF7C9D7"/>
+      </Style>
+      <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Display"/>
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+      </Style>
+      <Style x:Key="PageTaglineStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
+        <Setter Property="TextWrapping" Value="WrapWholeWords"/>
+      </Style>
+      <!-- Primary button: solid pink, dark text (contrast above 6:1). -->
+      <SolidColorBrush x:Key="AccentButtonBackground" Color="#FFE8578F"/>
+      <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FFEE73A2"/>
+      <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FFD0457C"/>
+      <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#33E8578F"/>
+      <SolidColorBrush x:Key="AccentButtonForeground" Color="#FF1A0A12"/>
+      <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FF1A0A12"/>
+      <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FF1A0A12"/>
+      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="Transparent"/>
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="Transparent"/>
+      <SolidColorBrush x:Key="ButtonBackground" Color="#FF1E1B1F"/>
+      <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FF262227"/>
+      <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FF19161A"/>
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="#FF332D33"/>
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#FF3F373E"/>
+      <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF1B181C"/>
+      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FF221E23"/>
+      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#FF332D33"/>
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#FF3F373E"/>
+      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FF1B181C"/>
+      <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">10</CornerRadius>
+      <!-- Windows accent → Lotus pink (selection indicator, focus, toggles, sliders). -->
+      <Color x:Key="SystemAccentColor">#FFE8578F</Color>
+      <Color x:Key="SystemAccentColorLight1">#FFEE73A2</Color>
+      <Color x:Key="SystemAccentColorLight2">#FFF2A7BE</Color>
+      <Color x:Key="SystemAccentColorLight3">#FFF7C9D7</Color>
+      <Color x:Key="SystemAccentColorDark1">#FFD0457C</Color>
+      <Color x:Key="SystemAccentColorDark2">#FF9E2459</Color>
+      <Color x:Key="SystemAccentColorDark3">#FF7A1A44</Color>
+      <!-- Navigation: transparent pane, quiet pink selection. -->
+      <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent"/>
+      <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent"/>
+      <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="Transparent"/>
+      <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="Transparent"/>
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#1AE8578F"/>
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#24E8578F"/>
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="#14E8578F"/>
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#0FFFFFFF"/>
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="#0AFFFFFF"/>
+      <SolidColorBrush x:Key="NavigationViewItemForeground" Color="#FFA59BA2"/>
+      <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFFFFFFF"/>
+      <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFE8578F"/>
+      <CornerRadius x:Key="NavigationViewContentGridCornerRadius">0</CornerRadius>
+      <!-- Keyboard focus: a thin rose ring instead of the default white one (same choice as Lotus). -->
+      <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#FFF2A7BE"/>
+      <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="#660D0C0E"/>
     </ResourceDictionary>
   </Application.Resources>
 </Application>

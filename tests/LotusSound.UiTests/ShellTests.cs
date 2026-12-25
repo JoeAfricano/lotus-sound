@@ -42,6 +42,14 @@ public class ShellTests
         return shots;
     }
 
+    /// <summary>Prints the window only after it is in front: a screen capture would otherwise pick up whatever covers it.</summary>
+    internal static void Shot(Window window, string path)
+    {
+        try { window.SetForeground(); } catch (Exception) { }
+        Thread.Sleep(300);
+        Capture.Element(window).ToFile(path);
+    }
+
     private static void RunApp(Action<Window> test) => RunApp((window, _, _) => test(window));
 
     internal static void RunApp(Action<Window, Application, ProcessStartInfo> test)
@@ -49,7 +57,7 @@ public class ShellTests
         var exe = AppPath();
         var start = new ProcessStartInfo(exe, "--dev-instance --lang=pt-BR") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe)! };
         start.Environment["LOTUSSOUND_DATA_DIR"] = Path.Combine(Path.GetTempPath(), "lotussound-ui-data", Guid.NewGuid().ToString("N"));
-        start.Environment["LOTUSSOUND_FAKE_AUDIO"] = Path.Combine(Root(), "tests", "LotusSound.Tests", "Fixtures", "reference-pc-snapshot.json");
+        start.Environment["LOTUSSOUND_FAKE_AUDIO"] = Path.Combine(Root(), "tests", "LotusSound.UiTests", "Fixtures", "reference-pc-two-outputs.json"); // reference PC + one more active output (Steam), so "Tocar em" shows
         using var app = Application.Launch(start);
         using var automation = new UIA3Automation();
         try
@@ -77,12 +85,20 @@ public class ShellTests
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("SetupOpenConnections")), "setup card"); // nothing declared yet: one card, one button
         Assert.Equal("0 de 3", window.FindFirstDescendant(cf => cf.ByAutomationId("MissionCount"))?.Name);
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "00-home-summary.png"));
+        Shot(window, Path.Combine(Shots(), "00-home-summary.png"));
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_connections")), "nav").Patterns.SelectionItem.Pattern.Select();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Jack_Rear_Verde_0")), "green jack");
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Jack_Rear_Azul_1")), "blue jack");
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "00-home-panel.png"));
+        Shot(window, Path.Combine(Shots(), "00-home-panel.png"));
+        // A player with a USB or Bluetooth headset can skip the mission: Início shows the summary instead.
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_home")), "nav home").Patterns.SelectionItem.Pattern.Select();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("MissionSkip")), "skip").AsButton().Invoke();
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("SetupOpenConnections")) is null ? window : null, "mission gone after skip");
+        // "Tocar em": every active output, the current one first lit.
+        Retry(() => window.FindFirstDescendant(cf => cf.ByName("Alto-falantes (Steam Streaming Speakers)")), "play on steam");
+        Thread.Sleep(450);
+        Shot(window, Path.Combine(Shots(), "00-home-play-on.png"));
     });
 
     [UiFact]
@@ -96,13 +112,13 @@ public class ShellTests
         Assert.Equal("Mesmo dispositivo de som", title.Name);
         title.Patterns.ScrollItem.PatternOrDefault?.ScrollIntoView();
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "02b-connections-case-b.png"));
+        Shot(window, Path.Combine(Shots(), "02b-connections-case-b.png"));
         // Back on Início, the summary says where each thing is.
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_home")), "nav").Patterns.SelectionItem.Pattern.Select();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("MissionCount")) is { Name: "2 de 3" } e ? e : null, "mission 2 of 3"); // caixa and fone marked, switch not prepared (screen tests never touch the console)
         Assert.Contains("✓", window.FindFirstDescendant(cf => cf.ByAutomationId("MissionStep1"))?.Name);
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "02c-home-summary.png"));
+        Shot(window, Path.Combine(Shots(), "02c-home-summary.png"));
     });
 
     [UiFact]
@@ -115,7 +131,7 @@ public class ShellTests
         mix.Patterns.RangeValue.Pattern.SetValue(-50);
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ChatMixText")) is { Name: "50% para o jogo" } e ? e : null, "chatmix text");
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "06-mixer.png"));
+        Shot(window, Path.Combine(Shots(), "06-mixer.png"));
     });
 
     [UiFact]
@@ -123,13 +139,14 @@ public class ShellTests
     {
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_sound")), "nav").Patterns.SelectionItem.Pattern.Select();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Part_eq")), "eq part").Patterns.SelectionItem.Pattern.Select();
-        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqPreset")), "preset").AsComboBox().Select("Passos (FPS competitivo)");
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqPresetGallery")), "presets").FindAllChildren()[1].Patterns.SelectionItem.Pattern.Select(); // 2nd card: Passos (FPS competitivo)
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqPresetDescription")) is { } d && d.Name.StartsWith("Menos explosão") ? d : null, "footsteps chosen");
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqApply")), "apply").Patterns.Invoke.Pattern.Invoke();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("PrimaryButton")), "confirm").Patterns.Invoke.Pattern.Invoke();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("EqStatus")) is { } s && s.Name.StartsWith("Gravado e conferido") ? s : null, "applied");
         Retry(() => window.FindFirstDescendant(cf => cf.ByName("NÃO VERIFICADO")), "processing not verified");
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "07-equalizer.png"));
+        Shot(window, Path.Combine(Shots(), "07-equalizer.png"));
     });
 
     [UiFact]
@@ -145,7 +162,7 @@ public class ShellTests
         var run = Retry(() => window.FindFirstDescendant(cf => cf.ByName("Jogar · EqPreset:footsteps")), "run recorded");
         if (run.Patterns.ScrollItem.IsSupported) run.Patterns.ScrollItem.Pattern.ScrollIntoView();
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "10-automation.png"));
+        Shot(window, Path.Combine(Shots(), "10-automation.png"));
     });
 
     [UiFact]
@@ -161,7 +178,7 @@ public class ShellTests
         Retry(() => window.FindFirstDescendant(cf => cf.ByName("Restaurar tudo · tudo restaurado")), "history");
         if (done.Patterns.ScrollItem.IsSupported) done.Patterns.ScrollItem.Pattern.ScrollIntoView();
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "11-settings-restore.png"));
+        Shot(window, Path.Combine(Shots(), "11-settings-restore.png"));
     });
 
     [UiFact]
@@ -183,7 +200,7 @@ public class ShellTests
             Retry(() => w.FindFirstDescendant(cf => cf.ByAutomationId("Nav_settings")) is { Name: "Settings" } e ? e : null, "english tab");
             Retry(() => w.FindFirstDescendant(cf => cf.ByAutomationId("Nav_help")) is { Name: "Help" } e ? e : null, "english help");
             Thread.Sleep(450);
-            Capture.Element(w).ToFile(Path.Combine(Shots(), "12-english-after-reopen.png"));
+            Shot(w, Path.Combine(Shots(), "12-english-after-reopen.png"));
         }
         finally { using var p = Process.GetProcessById(second.ProcessId); p.Kill(); p.WaitForExit(10000); }
     });
@@ -192,6 +209,12 @@ public class ShellTests
     public void Health_scores_only_verified_checks_runs_the_channel_game_and_saves_a_report() => RunApp(window =>
     {
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Nav_help")), "nav").Patterns.SelectionItem.Pattern.Select();
+        // Ajuda opens on the tour: one card per tab, then the safety promise.
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("GuideStep6")), "guide");
+        Assert.NotNull(window.FindFirstDescendant(cf => cf.ByAutomationId("GuideSafety")));
+        Thread.Sleep(450);
+        Shot(window, Path.Combine(Shots(), "08c-guide.png"));
+        Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Part_health")), "health").Patterns.SelectionItem.Pattern.Select();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("HealthScore")) is { } s && s.Name != "—" ? s : null, "score");
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("spatial")) is { Name: "NÃO VERIFICADO" } e ? e : null, "spatial not verified");
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("ChannelStart")), "start").Patterns.Invoke.Pattern.Invoke();
@@ -201,10 +224,10 @@ public class ShellTests
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("HealthReport")), "report").Patterns.Invoke.Pattern.Invoke();
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("HealthReportStatus")) is { } r && r.Name.StartsWith("Laudo salvo") ? r : null, "report saved");
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "08-health.png"));
+        Shot(window, Path.Combine(Shots(), "08-health.png"));
         Retry(() => window.FindFirstDescendant(cf => cf.ByAutomationId("Part_drivers")), "drivers").Patterns.SelectionItem.Pattern.Select();
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(Shots(), "08b-drivers.png"));
+        Shot(window, Path.Combine(Shots(), "08b-drivers.png"));
     });
 
     private static void Choose(Window window, string slotId, string role)
@@ -225,13 +248,20 @@ public class ShellTests
             var shown = Retry(() => window.FindAllDescendants(cf => cf.ByAutomationId("SectionTitle")).FirstOrDefault(e => !e.IsOffscreen && e.Name == title), title);
             Assert.Equal(title, shown.Name);
             Thread.Sleep(450); // let the entrance transition finish before the print
-            Capture.Element(window).ToFile(Path.Combine(Shots(), $"{index++:00}-{id[4..]}.png"));
+            Shot(window, Path.Combine(Shots(), $"{index++:00}-{id[4..]}.png"));
         }
     });
 
     private static AutomationElement Retry(Func<AutomationElement?> find, string what)
     {
-        for (var i = 0; i < 40; i++) { if (find() is { } found) return found; Thread.Sleep(150); }
+        for (var i = 0; i < 40; i++)
+        {
+            // An element can vanish between finding it and reading it (WinUI re-renders a list): treat that as "not yet".
+            try { if (find() is { } found) return found; }
+            catch (FlaUI.Core.Exceptions.PropertyNotSupportedException) { }
+            catch (System.Runtime.InteropServices.COMException) { }
+            Thread.Sleep(150);
+        }
         throw new TimeoutException($"Not found: {what}");
     }
 }
@@ -258,7 +288,7 @@ public class TrayTests
         var hotkey = ShellTestsAccess.Find(window, "HotkeyState");
         for (var i = 0; i < 20 && hotkey.Name != "pronto para usar"; i++) Thread.Sleep(150);
         Thread.Sleep(450);
-        Capture.Element(window).ToFile(Path.Combine(ShellTestsAccess.Shots(), "09-settings-tray-on.png"));
+        ShellTests.Shot(window, Path.Combine(ShellTestsAccess.Shots(), "09-settings-tray-on.png"));
         Assert.Equal("pronto para usar", hotkey.Name);
 
         // The X hides the window; the process stays, quietly.
