@@ -41,6 +41,22 @@ public sealed class MaintenanceViewModel : ObservableObject
     public ObservableCollection<RestoreRow> RestoreResults { get; } = [];
     public ReleaseInfo? Available { get; private set; }
     public bool HasAvailable => Available is not null;
+    public string AvailableTitle => Available is { } r ? string.Format(text["Maint_Update_News"], DisplayTag(r.Tag)) : "";
+
+    /// <summary>"v0.9.3-beta" → "0.9.3 Beta": what people read, never the internal tag (as in the Lotus).</summary>
+    public static string DisplayTag(string tag)
+    {
+        var t = tag.TrimStart('v', 'V');
+        var dash = t.IndexOf('-');
+        return dash < 0 ? t : t[..dash] + " " + char.ToUpperInvariant(t[dash + 1]) + t[(dash + 2)..];
+    }
+    /// <summary>The release notes as plain text: markdown marks (#, **, list dashes) are left out.</summary>
+    public string AvailableNotes => Available is { } r ? PlainNotes(r.Notes) : "";
+
+    public static string PlainNotes(string markdown) => string.Join("\n", markdown.Replace("\r", "").Split('\n')
+        .Select(l => l.TrimEnd())
+        .Select(l => l.TrimStart('#', ' ').Replace("**", "").Replace("__", ""))
+        .Select(l => l.StartsWith("- ") || l.StartsWith("* ") ? "• " + l[2..] : l)).Trim();
     public bool CanCheck => updates.HasRepository && !busy;
     public bool HasRepository => updates.HasRepository;
 
@@ -58,9 +74,9 @@ public sealed class MaintenanceViewModel : ObservableObject
         set { store.Set(AutoInstallKey, value ? "1" : "0"); OnPropertyChanged(); }
     }
 
-    /// <summary>At most one automatic check every 20 hours.</summary>
+    /// <summary>At most one automatic check every 12 hours (as in the Lotus).</summary>
     public bool DueForCheck(DateTimeOffset now) => HasRepository && AutoCheck
-        && (!DateTimeOffset.TryParse(store.Get(LastCheckKey), CultureInfo.InvariantCulture, DateTimeStyles.None, out var last) || now - last >= TimeSpan.FromHours(20));
+        && (!DateTimeOffset.TryParse(store.Get(LastCheckKey), CultureInfo.InvariantCulture, DateTimeStyles.None, out var last) || now - last >= TimeSpan.FromHours(12));
 
     public int LanguageIndex
     {
@@ -132,12 +148,12 @@ public sealed class MaintenanceViewModel : ObservableObject
         UpdateState = result.State == CheckState.Warning ? "Ok" : result.State.ToString();
         UpdateText = result.Reason switch
         {
-            "available" => string.Format(text["Maint_Update_available"], release!.Tag),
+            "available" => string.Format(text["Maint_Update_available"], DisplayTag(release!.Tag)),
             "latest" => text["Maint_Update_latest"],
             _ => text["Maint_Update_" + result.Reason],
         };
         busy = false;
-        foreach (var n in new[] { nameof(CanCheck), nameof(Available), nameof(HasAvailable) }) OnPropertyChanged(n);
+        foreach (var n in new[] { nameof(CanCheck), nameof(Available), nameof(HasAvailable), nameof(AvailableTitle), nameof(AvailableNotes) }) OnPropertyChanged(n);
     }
 
     /// <summary>Downloads and checks the installer; the window runs it only after the user confirms.</summary>

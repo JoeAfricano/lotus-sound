@@ -141,4 +141,7 @@ public static class TestSounds
 public interface ISoundPlayer
 {
     void Play(byte[] wav);
+    /// <summary>Plays over and over until <see cref="Stop"/> (equalizer scenes).</summary>
+    void Loop(byte[] wav) => Play(wav);
+    void Stop() { }
 }

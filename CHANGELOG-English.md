@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.9.2-beta] — 2026-12-25
+
+### Added
+- **Lotus Sound sound engine** (Experimental): the equalizer now has its own engine, built from scratch. It runs after the driver's effects (removing none), applies up to 16 bands, preamp, balance, mono and channel swap, and really shows that sound goes through the equalizer. Install and remove from the screen, with confirmation; removing puts every value back. Equalizer APO users can keep it.
+- **One installer**: installs the app and the sound engine together (the engine asks for administrator once, only for that step). Uninstalling takes the engine off every output.
+- **Channel tweaks** in the Equalizer: balance, mono sound and left/right swap.
+- **My sounds** on Home: named sounds with a cover (ready covers or your own picture) that switch the output and the equalizer together, in one tap.
+- **Test area** in the Equalizer: footsteps, gunfire, voices, rain and music to hear presets before applying them.
+- Themed backgrounds on every tab and presets with art.
+
+### Changed
+- **Updates like in Lotus**: checks when it opens and every 12 hours while open, a dot on Settings, a bar with "Update now" and "See what is new", release notes in Settings. "Install by itself" warns 20 seconds before, can be postponed and never installs during a full-screen game.
+- Hub-style Home: "Now playing" with the current output, output picker and connection summary; the mission joined My sounds.
+- Smaller install (only the files the app uses).
+
+### Fixed
+- The installer said .NET 10 was missing even when it was installed.
+- Repeated administrator prompts on updates with no engine change.
+
 ## [0.9.1-beta] — 2026-12-24
 
 First version published on GitHub.

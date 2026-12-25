@@ -44,6 +44,12 @@ public sealed partial class MaintenanceView : UserControl
 
     private async void OnCheck(object sender, RoutedEventArgs e) => await ViewModel.CheckAsync();
 
+    private void OnOpenRelease(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.Available?.Page is { } page && page.Host.EndsWith("github.com", StringComparison.OrdinalIgnoreCase))
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(page.ToString()) { UseShellExecute = true })?.Dispose();
+    }
+
     private async void OnInstall(object sender, RoutedEventArgs e)
     {
         var path = await ViewModel.DownloadAsync();

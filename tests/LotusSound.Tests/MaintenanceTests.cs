@@ -122,7 +122,7 @@ public class MaintenanceTests
     }
 
     [Fact]
-    public async Task Automatic_check_runs_at_most_once_in_20_hours_and_can_be_turned_off()
+    public async Task Automatic_check_runs_at_most_once_in_12_hours_and_can_be_turned_off()
     {
         var settings = new Settings();
         var http = new Http(new() { [Api] = Release("v0.9.0") });
@@ -132,8 +132,8 @@ public class MaintenanceTests
         Assert.False(vm.AutoInstall); // installing by itself is off until the user turns it on
         Assert.True(vm.DueForCheck(DateTimeOffset.UtcNow));
         await vm.CheckAsync();
-        Assert.False(vm.DueForCheck(DateTimeOffset.UtcNow.AddHours(19)));
-        Assert.True(vm.DueForCheck(DateTimeOffset.UtcNow.AddHours(21)));
+        Assert.False(vm.DueForCheck(DateTimeOffset.UtcNow.AddHours(11)));
+        Assert.True(vm.DueForCheck(DateTimeOffset.UtcNow.AddHours(13)));
         vm.AutoCheck = false;
         Assert.False(vm.DueForCheck(DateTimeOffset.UtcNow.AddDays(3)));
         var none = new MaintenanceViewModel(new Settings(), new LotusSound.Core.Localization.TextCatalog("pt-BR"), new OperationJournal(new MemoryStore(), TimeProvider.System),

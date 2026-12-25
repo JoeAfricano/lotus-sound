@@ -11,6 +11,7 @@ public sealed partial class MainWindow : Window
     // One view per section, created on first visit and kept (master prompt: "uma página por seção, em cache").
     private readonly Dictionary<string, UIElement> views = [];
 
+    private readonly LotusSound.Core.Profiles.SoundProfilesViewModel profiles;
     private readonly HomeViewModel home;
     private readonly DriversViewModel drivers;
     private readonly ConnectionsViewModel connections;
@@ -28,10 +29,12 @@ public sealed partial class MainWindow : Window
 
     public MainWindow(ShellViewModel viewModel, HomeViewModel home, DriversViewModel drivers, ConnectionsViewModel connections, RetaskViewModel retask,
         SettingsViewModel settings, LotusSound.Core.QuickSwitch.QuickSwitchService quick, LotusSound.Core.QuickSwitch.OutputLockService outputLock, MixerViewModel mixer, EqualizerViewModel equalizer,
-        AutomationViewModel automation, Func<Microsoft.UI.Dispatching.DispatcherQueue, AutomationHost> automationHost, Func<HealthView> healthView, MaintenanceViewModel maintenance)
+        AutomationViewModel automation, Func<Microsoft.UI.Dispatching.DispatcherQueue, AutomationHost> automationHost, Func<HealthView> healthView, MaintenanceViewModel maintenance,
+        LotusSound.Core.Profiles.SoundProfilesViewModel profiles)
     {
         ViewModel = viewModel;
         this.home = home;
+        this.profiles = profiles;
         this.drivers = drivers;
         this.connections = connections;
         this.retask = retask;
@@ -65,6 +68,21 @@ public sealed partial class MainWindow : Window
 
     public ShellViewModel ViewModel { get; }
 
+    /// <summary>Each tab has its own art in the background (see tools\Make-Backgrounds.ps1); it fades in only when Windows animations are on.</summary>
+    private void ShowBackdrop(string key)
+    {
+        var uri = new Uri($"ms-appx:///Assets/Background-{key}.png");
+        if (Backdrop.Source is Microsoft.UI.Xaml.Media.Imaging.BitmapImage { UriSource: { } now } && now == uri) return;
+        Backdrop.Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(uri);
+        if (!Motion.Enabled) return;
+        var fade = new Microsoft.UI.Xaml.Media.Animation.DoubleAnimation { From = 0.35, To = 1, Duration = TimeSpan.FromMilliseconds(320) };
+        Microsoft.UI.Xaml.Media.Animation.Storyboard.SetTarget(fade, Backdrop);
+        Microsoft.UI.Xaml.Media.Animation.Storyboard.SetTargetProperty(fade, "Opacity");
+        var board = new Microsoft.UI.Xaml.Media.Animation.Storyboard();
+        board.Children.Add(fade);
+        board.Begin();
+    }
+
     private void OnSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
         if (args.SelectedItem is not NavigationViewItem { Tag: string key } item) return;
@@ -74,7 +92,8 @@ public sealed partial class MainWindow : Window
         if (!views.TryGetValue(key, out var view))
             views[key] = view = key switch
             {
-                Sections.Home => new HomeView(home, retask, connections, () => quick.TargetsAsync(CancellationToken.None), t => SwitchAsync(t), () => Nav.SelectedItem = Nav.MenuItems[1]),
+                Sections.Home => new HomeView(home, retask, connections, () => quick.TargetsAsync(CancellationToken.None), t => SwitchAsync(t), () => Nav.SelectedItem = Nav.MenuItems[1],
+                    profiles, () => WinRT.Interop.WindowNative.GetWindowHandle(this)),
                 Sections.Connections => new HomeView(home, retask, new ConnectionsView(connections, retask, embedded: true)),
                 Sections.Sound => new SoundView(mixer, equalizer, equalizer.Text, () => WinRT.Interop.WindowNative.GetWindowHandle(this)),
                 Sections.Help => new HelpView(equalizer.Text, healthView(), new DriversView(drivers), drivers.Heading, drivers.Tagline),
@@ -86,5 +105,6 @@ public sealed partial class MainWindow : Window
         SectionHost.ContentTransitions = Motion.PageEntrance(currentIndex < 0 ? 0 : index - currentIndex);
         currentIndex = index;
         SectionHost.Content = view;
+        ShowBackdrop(key);
     }
 }

@@ -1,4 +1,5 @@
 using LotusSound.Core.Connections;
+using LotusSound.Core.Profiles;
 using LotusSound.Core.QuickSwitch;
 using LotusSound.Core.ViewModels;
 using Microsoft.UI.Xaml;
@@ -23,7 +24,8 @@ public sealed partial class HomeView : UserControl
 
     /// <summary>Início: the summary. Works for every PC: USB, Bluetooth, front panel, any driver; the Realtek switch adds Caixa and Fone.</summary>
     public HomeView(HomeViewModel viewModel, RetaskViewModel retask, ConnectionsViewModel connections,
-        Func<Task<IReadOnlyList<SwitchTarget>>> targets, Func<SwitchTarget, Task<string?>> switchTo, Action openConnections)
+        Func<Task<IReadOnlyList<SwitchTarget>>> targets, Func<SwitchTarget, Task<string?>> switchTo, Action openConnections,
+        SoundProfilesViewModel profiles, Func<nint> windowHandle)
         : this(viewModel, retask, viewModel.Heading, viewModel.Tagline)
     {
         this.targets = targets;
@@ -43,6 +45,7 @@ public sealed partial class HomeView : UserControl
             if (e.PropertyName == nameof(HomeViewModel.CurrentOutputName)) _ = RefreshPickerAsync();
             else if (e.PropertyName == nameof(HomeViewModel.MissionSkipped)) UpdateSummary(); // skipped from any page that shows the mission
         };
+        InitProfiles(profiles, windowHandle);
         UpdateSummary();
     }
 
@@ -78,7 +81,7 @@ public sealed partial class HomeView : UserControl
         var count = done.Count(d => d);
         var missionOver = count == done.Length || ViewModel.MissionSkipped;
         SetupCard.Visibility = missionOver ? Visibility.Collapsed : Visibility.Visible;
-        SummaryCard.Visibility = missionOver ? Visibility.Visible : Visibility.Collapsed;
+        SummaryCard.Visibility = Visibility.Visible; // the mission now sits inside Meus sons, so the summary keeps this place
         SwitchSoon.Visibility = missionOver ? Visibility.Collapsed : Visibility.Visible;
         SwitchSoonText.Text = ViewModel["Home_SwitchSoon"];
         MissionProgress.Value = count;
@@ -109,6 +112,8 @@ public sealed partial class HomeView : UserControl
         OutputRows.Children.Clear();
         foreach (var target in list.Take(6)) OutputRows.Children.Add(Row(target));
         OutputPicker.Visibility = list.Count >= 2 ? Visibility.Visible : Visibility.Collapsed;
+        current = list.FirstOrDefault(t => t.IsCurrent);
+        UpdateHero();
     }
 
     private Button Row(SwitchTarget target)
@@ -120,27 +125,15 @@ public sealed partial class HomeView : UserControl
             LotusSound.Core.Realtek.OutputTarget.Headphones => ("\uE7F6", ViewModel["Role_Headphones"], target.Name),
             _ => ("\uE7F5", target.Name, ""),
         };
-        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
-        if (detail.Length > 0) text.Children.Add(new TextBlock { Text = detail, FontSize = 12, Opacity = 0.75, TextTrimming = TextTrimming.CharacterEllipsis });
-        var grid = new Grid { ColumnSpacing = 12 };
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        grid.Children.Add(new FontIcon { Glyph = glyph, FontSize = 18, VerticalAlignment = VerticalAlignment.Center });
-        Grid.SetColumn(text, 1); grid.Children.Add(text);
-        if (target.IsCurrent)
-        {
-            var check = new FontIcon { Glyph = "\uE73E", FontSize = 14, VerticalAlignment = VerticalAlignment.Center };
-            Grid.SetColumn(check, 2); grid.Children.Add(check);
-        }
-        var button = new Button
-        {
-            Content = grid, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            Padding = new Thickness(14, 10, 14, 10), Tag = target,
-        };
+        // A pill: icon and name; the device name goes in the tooltip. The one playing now is lit.
+        var pill = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+        pill.Children.Add(new FontIcon { Glyph = glyph, FontSize = 17, VerticalAlignment = VerticalAlignment.Center });
+        pill.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, MaxWidth = 220, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center });
+        if (target.IsCurrent) pill.Children.Add(new FontIcon { Glyph = "\uE73E", FontSize = 13, VerticalAlignment = VerticalAlignment.Center });
+        var button = new Button { Content = pill, Padding = new Thickness(18, 11, 18, 11), CornerRadius = new CornerRadius(22), Tag = target };
         if (target.IsCurrent) button.Style = (Style)res["AccentButtonStyle"];
-        else { button.Background = (Brush)res["SlotBrush"]; button.BorderBrush = (Brush)res["CardBorderBrush"]; }
+        else { button.Background = new SolidColorBrush(Microsoft.UI.ColorHelper.FromArgb(0xA6, 0x14, 0x12, 0x15)); button.BorderBrush = (Brush)res["CardBorderBrush"]; }
+        if (detail.Length > 0) ToolTipService.SetToolTip(button, detail);
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(button, "PlayOn_" + target.Key.Replace(':', '_'));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(button, detail.Length > 0 ? $"{title} ({detail})" : title);
         button.Click += async (_, _) => { if (!target.IsCurrent) await SwitchAsync(target); };

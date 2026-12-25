@@ -9,7 +9,7 @@ namespace LotusSound.Core.Eq;
 public sealed record ApoDevice(string EndpointId, string Name, bool Registered, bool EnhancementsOn, string DeviceMatch);
 
 /// <summary>What the detector found (method in docs/research/apo-deteccao.md). Problem explains an incomplete install.</summary>
-public sealed record ApoStatus(bool Installed, string? ConfigPath, string? Version, IReadOnlyList<ApoDevice> Devices, string? Problem = null)
+public sealed record ApoStatus(bool Installed, string? ConfigPath, string? Version, IReadOnlyList<ApoDevice> Devices, string? Problem = null, bool IsEngine = false)
 {
     public static ApoStatus Missing { get; } = new(false, null, null, []);
 }
@@ -28,6 +28,15 @@ public interface IApoHost
 
     /// <summary>True when the config folder can be written without administrator (needed for the live A/B comparison).</summary>
     bool CanWriteDirectly { get; }
+
+    /// <summary>Proof that sound goes through the equalizer. Equalizer APO cannot tell (spike M7); the Lotus Sound engine can.</summary>
+    CheckResult Processing(ApoDevice? device) => CheckResult.NotVerified("cannot-measure");
+}
+
+/// <summary>Backends that also apply the engine-only controls (balance, mono, swap) on the next write.</summary>
+public interface IEngineExtras
+{
+    EngineExtras Extras { get; set; }
 }
 
 public sealed record EqCheck(string Key, CheckResult Result);
@@ -136,7 +145,7 @@ public sealed class EqualizerService(IApoHost apo, OperationJournal journal, IAp
         list.Add(new("include", config is null ? CheckResult.NotVerified("no-config") : ApoConfig.HasInclude(config) ? CheckResult.Ok() : CheckResult.Warning("no-include")));
         var ours = apo.ReadOurs();
         list.Add(new("file", ours is null ? CheckResult.NotVerified("no-file") : ApoConfig.IsValid(ours) ? CheckResult.Ok() : CheckResult.Failure("invalid-file")));
-        list.Add(new("processing", CheckResult.NotVerified("cannot-measure")));
+        list.Add(new("processing", apo.Processing(device)));
         return list;
     }
 

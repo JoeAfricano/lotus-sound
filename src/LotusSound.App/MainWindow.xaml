@@ -4,7 +4,8 @@
   <Grid x:Name="Root" Background="{StaticResource BackgroundBrush}">
     <Grid.RowDefinitions><RowDefinition Height="52"/><RowDefinition Height="*"/></Grid.RowDefinitions>
     <!-- Static light: two soft glows and a faint grid (no animation, nothing running in the background). -->
-    <Rectangle Grid.RowSpan="2" Fill="{StaticResource AmbientGlowBrush}" IsHitTestVisible="False"/>
+    <!-- Background art (tools\Make-Background.ps1): rose glows and a faint seigaiha wave; cards stay solid above it. -->
+    <Image x:Name="Backdrop" Grid.RowSpan="2" Source="ms-appx:///Assets/Background-home.png" Stretch="UniformToFill" HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False"/>
 
     <!-- Title bar: brand on the left (drag area); window buttons stay on the right. -->
     <Grid x:Name="TitleBar" Grid.Row="0" Background="Transparent" Padding="40,0,150,0">
@@ -36,6 +37,7 @@
         <!-- A new version was found by the automatic check: one click downloads, checks the SHA-256 and installs. -->
         <InfoBar x:Name="UpdateBar" Severity="Informational" IsClosable="True" IsOpen="False" AutomationProperties.AutomationId="UpdateBar">
           <InfoBar.ActionButton><Button x:Name="UpdateNow" Style="{StaticResource AccentButtonStyle}" Click="OnUpdateNow" AutomationProperties.AutomationId="UpdateNow"/></InfoBar.ActionButton>
+          <InfoBar.Content><Button x:Name="UpdateNews" Click="OnUpdateNews" Visibility="Collapsed" Margin="0,0,0,10" AutomationProperties.AutomationId="UpdateNews"/></InfoBar.Content>
         </InfoBar>
         </StackPanel>
         <ContentControl x:Name="SectionHost" Grid.Row="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>

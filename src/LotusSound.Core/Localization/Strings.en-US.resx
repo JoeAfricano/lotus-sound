@@ -26,7 +26,7 @@
   <data name="Section_mixer_Body" xml:space="preserve"><value>Per-app volume in groups (Game, Chat, Media, System) and ChatMix, which balances game and chat without an extra driver.</value></data>
   <data name="Section_equalizer_Title" xml:space="preserve"><value>Equalizer</value></data>
   <data name="Section_equalizer_Subtitle" xml:space="preserve"><value>Tune the bass, the voices and the footsteps.</value></data>
-  <data name="Section_equalizer_Body" xml:space="preserve"><value>Parametric equalizer through Equalizer APO, with ready presets, a preset per game and a level-matched A/B comparison.</value></data>
+  <data name="Section_equalizer_Body" xml:space="preserve"><value>Parametric equalizer through the Lotus Sound engine (or Equalizer APO), with ready presets, a preset per game and a level-matched A/B comparison.</value></data>
   <data name="Section_automation_Title" xml:space="preserve"><value>Automation</value></data>
   <data name="Section_automation_Subtitle" xml:space="preserve"><value>Rules and profiles that work for you.</value></data>
   <data name="Section_automation_Body" xml:space="preserve"><value>Rules such as "when the game opens, use the headphones" and ready profiles for Gaming, Work and Movies. All off until you turn them on.</value></data>
@@ -152,7 +152,7 @@
   <data name="Settings_Hotkey_Pick" xml:space="preserve"><value>Switch shortcut</value></data>
   <data name="Eq_Tab" xml:space="preserve"><value>Equalizer</value></data>
   <data name="Mixer_Tab" xml:space="preserve"><value>Mixer</value></data>
-  <data name="Eq_Tagline" xml:space="preserve"><value>Shape the output's sound with Equalizer APO. Nothing is written until you confirm.</value></data>
+  <data name="Eq_Tagline" xml:space="preserve"><value>Shape the output's sound. Nothing is written until you confirm.</value></data>
   <data name="Eq_Apo_Missing" xml:space="preserve"><value>Equalizer APO is not installed. It is free and it is what applies the equalizer in Windows. Lotus Sound never installs anything by itself: get it from the official site and come back.</value></data>
   <data name="Eq_Apo_Found" xml:space="preserve"><value>Equalizer APO found (version {0}).</value></data>
   <data name="Eq_Apo_Site" xml:space="preserve"><value>Open the official site</value></data>
@@ -174,7 +174,7 @@
   <data name="Eq_Preamp_Manual" xml:space="preserve"><value>Manual preamp: {0} dB</value></data>
   <data name="Eq_Preamp_Toggle" xml:space="preserve"><value>Automatic preamp</value></data>
   <data name="Eq_Curve_Help" xml:space="preserve"><value>Drag the points to change frequency and gain; the mouse wheel changes the width.</value></data>
-  <data name="Eq_Apply" xml:space="preserve"><value>Apply to Equalizer APO</value></data>
+  <data name="Eq_Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="Eq_Undo" xml:space="preserve"><value>Undo</value></data>
   <data name="Eq_Compare" xml:space="preserve"><value>Hold to hear without EQ</value></data>
   <data name="Eq_Compare_Help" xml:space="preserve"><value>Fair comparison: without the EQ the volume is matched, because louder always sounds better.</value></data>
@@ -191,11 +191,11 @@
   <data name="Eq_Saved" xml:space="preserve"><value>Preset "{0}" saved.</value></data>
   <data name="Eq_AllOutputs" xml:space="preserve"><value>all outputs</value></data>
   <data name="Eq_Confirm_Title" xml:space="preserve"><value>Apply the equalizer?</value></data>
-  <data name="Eq_Confirm_Body" xml:space="preserve"><value>Preset "{0}" will apply to {1}. Lotus Sound writes only its own file (LotusSound.txt) and one Include line in config.txt, with a backup copy. Suggested preamp: {2} dB. You can undo it.</value></data>
+  <data name="Eq_Confirm_Body" xml:space="preserve"><value>Preset "{0}" will apply to {1}. Lotus Sound writes only its own settings file, with a backup copy. Suggested preamp: {2} dB. You can undo it.</value></data>
   <data name="Eq_Confirm_Yes" xml:space="preserve"><value>Apply</value></data>
   <data name="Eq_Confirm_No" xml:space="preserve"><value>Cancel</value></data>
   <data name="Eq_Apply_Applied" xml:space="preserve"><value>Written and checked. The sound processing itself stays "not verified": Windows does not let us measure it without a loopback cable.</value></data>
-  <data name="Eq_Apply_NotInstalled" xml:space="preserve"><value>Equalizer APO is not installed.</value></data>
+  <data name="Eq_Apply_NotInstalled" xml:space="preserve"><value>The equalizer is not installed on this output yet.</value></data>
   <data name="Eq_Apply_NoConfigFolder" xml:space="preserve"><value>Could not find the Equalizer APO config folder (incomplete install).</value></data>
   <data name="Eq_Apply_Refused" xml:space="preserve"><value>Nothing was written: the administrator prompt was declined.</value></data>
   <data name="Eq_Apply_WriteFailed" xml:space="preserve"><value>Could not write. Nothing changed.</value></data>
@@ -207,12 +207,12 @@
   <data name="Eq_Import_Failed" xml:space="preserve"><value>Invalid AutoEq file: {0}</value></data>
   <data name="Eq_ImportFile_Done" xml:space="preserve"><value>Preset "{0}" imported.</value></data>
   <data name="Eq_ImportFile_Failed" xml:space="preserve"><value>This file is not a Lotus Sound preset.</value></data>
-  <data name="Eq_WindowsUpdated" xml:space="preserve"><value>Windows was updated ({0} → {1}). Check the items below: updates sometimes turn Equalizer APO off.</value></data>
-  <data name="Eq_Watch" xml:space="preserve"><value>Equalizer APO watch</value></data>
+  <data name="Eq_WindowsUpdated" xml:space="preserve"><value>Windows was updated ({0} → {1}). Check the items below: updates sometimes turn sound effects off.</value></data>
+  <data name="Eq_Watch" xml:space="preserve"><value>Equalizer watch</value></data>
   <data name="Eq_Check_installed" xml:space="preserve"><value>Installed</value></data>
   <data name="Eq_Check_registered" xml:space="preserve"><value>Enabled on this output</value></data>
   <data name="Eq_Check_enhancements" xml:space="preserve"><value>Audio enhancements</value></data>
-  <data name="Eq_Check_include" xml:space="preserve"><value>Lotus Sound line in config.txt</value></data>
+  <data name="Eq_Check_include" xml:space="preserve"><value>Equalizer on</value></data>
   <data name="Eq_Check_file" xml:space="preserve"><value>Lotus Sound file</value></data>
   <data name="Eq_Check_processing" xml:space="preserve"><value>Sound going through the EQ</value></data>
   <data name="Eq_Reason_not-installed" xml:space="preserve"><value>Equalizer APO missing.</value></data>
@@ -220,7 +220,7 @@
   <data name="Eq_Reason_no-device" xml:space="preserve"><value>Pick an output.</value></data>
   <data name="Eq_Reason_not-registered" xml:space="preserve"><value>Equalizer APO is not enabled on this output. Open the Equalizer APO Configurator and tick this output.</value></data>
   <data name="Eq_Reason_enhancements-off" xml:space="preserve"><value>Enhancements are off on this output, so Equalizer APO does nothing. Turn them on in Windows Settings &gt; Sound &gt; this output.</value></data>
-  <data name="Eq_Reason_no-config" xml:space="preserve"><value>No config.txt yet.</value></data>
+  <data name="Eq_Reason_no-config" xml:space="preserve"><value>Not applied yet.</value></data>
   <data name="Eq_Reason_no-include" xml:space="preserve"><value>Not applied yet.</value></data>
   <data name="Eq_Reason_no-file" xml:space="preserve"><value>Not applied yet.</value></data>
   <data name="Eq_Reason_invalid-file" xml:space="preserve"><value>The file was changed outside the app. Apply again.</value></data>
@@ -360,7 +360,7 @@
   <data name="Health_Explain_connections_teach" xml:space="preserve"><value>Speakers and headphones share one device; without teaching, switching does not work.</value></data>
   <data name="Health_Explain_connections_no-detection" xml:space="preserve"><value>The driver does not report jacks; everything follows your answers.</value></data>
   <data name="Health_Explain_connections_no-reading" xml:space="preserve"><value>Could not read the devices right now.</value></data>
-  <data name="Health_Explain_eq_ok" xml:space="preserve"><value>The Lotus Sound file is in Equalizer APO. The sound going through the EQ cannot be measured.</value></data>
+  <data name="Health_Explain_eq_ok" xml:space="preserve"><value>The Lotus Sound equalizer is applied on the output.</value></data>
   <data name="Health_Explain_eq_apo-missing" xml:space="preserve"><value>Equalizer APO not installed: equalizer unavailable.</value></data>
   <data name="Health_Explain_eq_apo-no-device" xml:space="preserve"><value>Equalizer APO is installed but on no output.</value></data>
   <data name="Health_Explain_eq_eq-not-set" xml:space="preserve"><value>No preset applied yet.</value></data>
@@ -458,9 +458,9 @@
   <data name="Tip_Mute" xml:space="preserve"><value>Mute</value></data>
   <data name="Tip_Group" xml:space="preserve"><value>Group</value></data>
   <data name="Eq_PreampHeader" xml:space="preserve"><value>Preamp (dB)</value></data>
-  <data name="Maint_Update_AutoCheck" xml:space="preserve"><value>Check for updates by itself when it opens</value></data>
+  <data name="Maint_Update_AutoCheck" xml:space="preserve"><value>Look for updates by itself (when it opens and every 12 hours)</value></data>
   <data name="Maint_Update_AutoInstall" xml:space="preserve"><value>Install by itself</value></data>
-  <data name="Maint_Update_AutoInstallEffect" xml:space="preserve"><value>When it opens, downloads the new version, checks its SHA-256 and installs quietly. Your settings stay.</value></data>
+  <data name="Maint_Update_AutoInstallEffect" xml:space="preserve"><value>Downloads the new version, checks its SHA-256, warns 20 seconds before (you can postpone) and installs. Never while a game is in full screen. Your settings stay.</value></data>
   <data name="Update_Bar_Title" xml:space="preserve"><value>New Lotus Sound version: {0}</value></data>
   <data name="Update_Bar_Text" xml:space="preserve"><value>Downloads, checks the file and installs in seconds. Your settings stay.</value></data>
   <data name="Update_Bar_Button" xml:space="preserve"><value>Update now</value></data>
@@ -477,7 +477,7 @@
   <data name="Guide_3_Title" xml:space="preserve"><value>Sound › Mixer</value></data>
   <data name="Guide_3_Text" xml:space="preserve"><value>The volume of each program, split into Game, Chat, Media and System. Pull ChatMix to hear more game or more chat; in the middle everything goes back to its own volume.</value></data>
   <data name="Guide_4_Title" xml:space="preserve"><value>Sound › Equalizer</value></data>
-  <data name="Guide_4_Text" xml:space="preserve"><value>Needs Equalizer APO (free, official site). Pick a preset, such as Footsteps for FPS, look at the curve and tap Apply. Hold the button to hear it without EQ and compare. Undo goes back.</value></data>
+  <data name="Guide_4_Text" xml:space="preserve"><value>Uses the Lotus Sound engine (Experimental), or Equalizer APO if you already have it. Pick a preset, such as Footsteps for FPS, look at the curve and tap Apply. Hold the button to hear it without EQ and compare. Undo goes back.</value></data>
   <data name="Guide_5_Title" xml:space="preserve"><value>Help › Health</value></data>
   <data name="Guide_5_Text" xml:space="preserve"><value>Checks your audio and shows the evidence for each result. The score only counts what was verified. The mini-games check left and right, and the report helps when asking for help in forums.</value></data>
   <data name="Guide_6_Title" xml:space="preserve"><value>Settings</value></data>
@@ -496,6 +496,105 @@
   <data name="Eq_Preset_soft_treble_Desc" xml:space="preserve"><value>For headsets that tire your ears: lowers hissing S sounds and harsh treble.</value></data>
   <data name="Eq_Preset_small_speakers" xml:space="preserve"><value>Small speakers</value></data>
   <data name="Eq_Preset_small_speakers_Desc" xml:space="preserve"><value>Removes bass small speakers cannot play (avoids distortion) and lifts what they can reach.</value></data>
+  <data name="Eq_Power" xml:space="preserve"><value>Lotus Sound effect</value></data>
+  <data name="Eq_Power_Help" xml:space="preserve"><value>Turns everything on or off at once. Off, the sound plays as if the app were not there.</value></data>
+  <data name="Eq_Power_On" xml:space="preserve"><value>On</value></data>
+  <data name="Eq_Power_OffLabel" xml:space="preserve"><value>Off</value></data>
+  <data name="Eq_Power_Off" xml:space="preserve"><value>Effect off and checked. Turn it on again whenever you like.</value></data>
+  <data name="Eq_Power_OffFailed" xml:space="preserve"><value>Could not turn it off: the equalizer file did not change. See the History.</value></data>
+  <data name="Eq_Tone_Bass" xml:space="preserve"><value>Bass</value></data>
+  <data name="Eq_Tone_Clarity" xml:space="preserve"><value>Clarity</value></data>
+  <data name="Eq_Tone_Treble" xml:space="preserve"><value>Treble</value></data>
+  <data name="Eq_Tone_Help" xml:space="preserve"><value>Quick tweaks on top of the preset, up to 6 dB. Clarity brings out voices and footsteps. They count when you apply.</value></data>
+  <data name="Eq_Tone_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>My sounds</value></data>
+  <data name="Profile_Hint" xml:space="preserve"><value>Pick a sound: output and equalizer change together, in one tap.</value></data>
+  <data name="Profile_New" xml:space="preserve"><value>New</value></data>
+  <data name="Profile_Empty" xml:space="preserve"><value>Create your first sound: for example Game on headphones with Footsteps.</value></data>
+  <data name="Profile_NewTitle" xml:space="preserve"><value>New sound</value></data>
+  <data name="Profile_EditTitle" xml:space="preserve"><value>Edit sound</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Profile_NamePlaceholder" xml:space="preserve"><value>E.g. Ranked, Movie, Music</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>My sound</value></data>
+  <data name="Profile_Cover" xml:space="preserve"><value>Cover</value></data>
+  <data name="Profile_Motif_waves" xml:space="preserve"><value>Waves</value></data>
+  <data name="Profile_Motif_rings" xml:space="preserve"><value>Rings</value></data>
+  <data name="Profile_Motif_stripes" xml:space="preserve"><value>Stripes</value></data>
+  <data name="Profile_Motif_plain" xml:space="preserve"><value>Plain</value></data>
+  <data name="Profile_Image" xml:space="preserve"><value>My image...</value></data>
+  <data name="Profile_Output" xml:space="preserve"><value>Play on</value></data>
+  <data name="Profile_AnyOutput" xml:space="preserve"><value>Current output</value></data>
+  <data name="Profile_Preset" xml:space="preserve"><value>Equalizer preset</value></data>
+  <data name="Profile_NoPreset" xml:space="preserve"><value>None (leaves the equalizer alone)</value></data>
+  <data name="Profile_EditorNote" xml:space="preserve"><value>Saving changes nothing in Windows. The switch only happens when you tap the sound.</value></data>
+  <data name="Profile_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Profile_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Profile_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Profile_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Profile_DeleteTitle" xml:space="preserve"><value>Delete {0}?</value></data>
+  <data name="Profile_DeleteText" xml:space="preserve"><value>Only the profile is removed. Windows sound stays as it is.</value></data>
+  <data name="Profile_Done" xml:space="preserve"><value>{0} is on: everything checked.</value></data>
+  <data name="Profile_OutputMissing" xml:space="preserve"><value>{0} is not connected now; the output did not change.</value></data>
+  <data name="Profile_OutputFailed" xml:space="preserve"><value>The output switch was not confirmed.</value></data>
+  <data name="Profile_EqMissing" xml:space="preserve"><value>The preset needs the equalizer on (see Sound › Equalizer).</value></data>
+  <data name="Profile_EqAdmin" xml:space="preserve"><value>The preset needs administrator: apply it once in Sound › Equalizer.</value></data>
+  <data name="Profile_EqFailed" xml:space="preserve"><value>The preset was not confirmed in the equalizer.</value></data>
+  <data name="Profile_Unexpected" xml:space="preserve"><value>Something went wrong; see the History.</value></data>
+  <data name="Eq_Scenes" xml:space="preserve"><value>Test area</value></data>
+  <data name="Eq_Scenes_Help" xml:space="preserve"><value>Tap a scene and switch presets while you listen: the preview changes at once, at the same loudness. The sounds are made by the app and stop when you tap again. The preview does not touch the output's equalizer.</value></data>
+  <data name="Eq_Scene_Footsteps" xml:space="preserve"><value>Footsteps</value></data>
+  <data name="Eq_Scene_Gunfight" xml:space="preserve"><value>Gunfight</value></data>
+  <data name="Eq_Scene_Voices" xml:space="preserve"><value>Team voices</value></data>
+  <data name="Eq_Scene_Ambience" xml:space="preserve"><value>Rain and wind</value></data>
+  <data name="Eq_Scene_Music" xml:space="preserve"><value>Music</value></data>
+  <data name="Profile_Art_headphones" xml:space="preserve"><value>Headphones</value></data>
+  <data name="Profile_Art_speaker" xml:space="preserve"><value>Speaker</value></data>
+  <data name="Profile_Art_controller" xml:space="preserve"><value>Controller</value></data>
+  <data name="Profile_Art_crosshair" xml:space="preserve"><value>Crosshair</value></data>
+  <data name="Profile_Art_music" xml:space="preserve"><value>Music</value></data>
+  <data name="Profile_Art_film" xml:space="preserve"><value>Movie</value></data>
+  <data name="Profile_Art_chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Profile_Art_car" xml:space="preserve"><value>Racing</value></data>
+  <data name="Profile_Art_moon" xml:space="preserve"><value>Night</value></data>
+  <data name="Profile_Art_lotus" xml:space="preserve"><value>Lotus</value></data>
+  <data name="Profile_Art_bolt" xml:space="preserve"><value>Energy</value></data>
+  <data name="Profile_Art_none" xml:space="preserve"><value>No drawing</value></data>
+  <data name="Hero_NowPlaying" xml:space="preserve"><value>Now playing</value></data>
+  <data name="Eq_Engine_Missing" xml:space="preserve"><value>The equalizer uses Lotus Sound's own sound engine (Experimental). It is not on this output yet. Installing asks for administrator once and the sound drops for about 2 seconds. You can remove it any time and everything goes back as it was.</value></data>
+  <data name="Eq_Engine_Unavailable" xml:space="preserve"><value>This copy of the app has no Lotus Sound sound engine, and Equalizer APO is not installed. Install the full Lotus Sound or Equalizer APO from its official site.</value></data>
+  <data name="Eq_Engine_Found" xml:space="preserve"><value>Lotus Sound sound engine on this output (version {0}, Experimental).</value></data>
+  <data name="Eq_Engine_Install" xml:space="preserve"><value>Install the engine on this output</value></data>
+  <data name="Eq_Engine_Remove" xml:space="preserve"><value>Remove the engine from this output</value></data>
+  <data name="Eq_Engine_ConfirmTitle" xml:space="preserve"><value>Install the sound engine?</value></data>
+  <data name="Eq_Engine_ConfirmText" xml:space="preserve"><value>On {0}: the engine goes after the driver's effects (they keep working), Windows starts accepting sound effects without a Microsoft signature and the sound service restarts (2 seconds of silence). Every changed value is saved and comes back on remove. Windows will ask for administrator once.</value></data>
+  <data name="Eq_Engine_RemoveTitle" xml:space="preserve"><value>Remove the sound engine?</value></data>
+  <data name="Eq_Engine_RemoveText" xml:space="preserve"><value>On {0}: the values saved at install come back, the engine goes away and the sound service restarts (2 seconds of silence). Windows will ask for administrator once.</value></data>
+  <data name="Eq_Engine_Installing" xml:space="preserve"><value>Installing the engine. Accept the Windows administrator prompt.</value></data>
+  <data name="Eq_Engine_Removing" xml:space="preserve"><value>Removing the engine. Accept the Windows administrator prompt.</value></data>
+  <data name="Eq_Engine_Installed" xml:space="preserve"><value>Engine installed and checked on this output. Pick a preset and apply.</value></data>
+  <data name="Eq_Engine_Removed" xml:space="preserve"><value>Engine removed and checked. The output is back as it was.</value></data>
+  <data name="Eq_Engine_InstallFailed" xml:space="preserve"><value>Not installed (prompt refused or failure). Nothing was left half done.</value></data>
+  <data name="Eq_Engine_RemoveFailed" xml:space="preserve"><value>Not removed (prompt refused or failure). Try again.</value></data>
+  <data name="Eq_Reason_no-sound-playing" xml:space="preserve"><value>Play some sound to check.</value></data>
+  <data name="Eq_Reason_no-status" xml:space="preserve"><value>The engine has not answered yet.</value></data>
+  <data name="Eq_Reason_no-settings" xml:space="preserve"><value>The engine is running, but no equalization is applied.</value></data>
+  <data name="Eq_Reason_engine-not-registered" xml:space="preserve"><value>The engine is not on this output. Use the Install the engine on this output button.</value></data>
+  <data name="Eq_Reason_engine-not-installed" xml:space="preserve"><value>Sound engine not installed yet.</value></data>
+  <data name="Eq_Extras_Title" xml:space="preserve"><value>Channel tweaks</value></data>
+  <data name="Eq_Extras_Help" xml:space="preserve"><value>From the Lotus Sound engine. They take effect when you apply.</value></data>
+  <data name="Eq_Balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Eq_Balance_Center" xml:space="preserve"><value>Centered</value></data>
+  <data name="Eq_Balance_Left" xml:space="preserve"><value>{0}% to the left</value></data>
+  <data name="Eq_Balance_Right" xml:space="preserve"><value>{0}% to the right</value></data>
+  <data name="Eq_Mono" xml:space="preserve"><value>Mono sound (the same on both sides, good for one earbud)</value></data>
+  <data name="Eq_Swap" xml:space="preserve"><value>Swap left and right (for headphones with the sides reversed)</value></data>
+  <data name="Eq_Engine_Yes_Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Eq_Engine_Yes_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Update_Bar_News" xml:space="preserve"><value>See what is new</value></data>
+  <data name="Update_Bar_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Update_Bar_Auto" xml:space="preserve"><value>Installing in {0} s. Lotus Sound closes and opens again by itself.</value></data>
+  <data name="Maint_Update_News" xml:space="preserve"><value>What is new in {0}</value></data>
+  <data name="Maint_Update_Page" xml:space="preserve"><value>See it on GitHub</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Sound</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>Each program's volume, in groups.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Game</value></data>

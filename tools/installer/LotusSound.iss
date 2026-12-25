@@ -70,11 +70,20 @@ en.NeedsDotnet=Lotus Sound needs Microsoft's .NET Desktop Runtime 10 (x64), and 
 pt.UpdateWelcome=Este assistente vai atualizar o Lotus Sound para a versão [ver]. Suas configurações, o ensino da troca caixa/fone e o histórico continuam como estão.%n%nSe o Lotus Sound estiver aberto (inclusive na bandeja), ele será fechado.
 en.UpdateWelcome=This will update Lotus Sound to version [ver]. Your settings, the speakers/headphones switch you taught and the history stay as they are.%n%nIf Lotus Sound is open (also in the tray), it will be closed.
 
+pt.EngineTask=Instalar o motor de som do Lotus Sound (Experimental): é ele que aplica o equalizador. Pede administrador uma vez e o som some por uns 2 segundos.
+en.EngineTask=Install the Lotus Sound sound engine (Experimental): it applies the equalizer. Asks for administrator once and the sound drops for about 2 seconds.
+pt.EngineStatus=Instalando o motor de som (aceite o aviso do Windows)...
+en.EngineStatus=Installing the sound engine (accept the Windows prompt)...
+pt.EngineFailed=O motor de som não foi instalado (aviso recusado ou falha). O resto do Lotus Sound funciona; dá para instalar depois em Som > Equalizador.
+en.EngineFailed=The sound engine was not installed (prompt refused or failure). The rest of Lotus Sound works; you can install it later in Sound > Equalizer.
+pt.EngineRemoveFailed=O motor de som não foi removido (aviso recusado ou falha). Para tirar, rode de novo a desinstalação.
+en.EngineRemoveFailed=The sound engine was not removed (prompt refused or failure). Run the uninstall again to take it off.
+
 [Messages]
 pt.WelcomeLabel1=Bem-vindo ao Lotus Sound
 en.WelcomeLabel1=Welcome to Lotus Sound
-pt.WelcomeLabel2=Este assistente vai instalar o [name/ver] neste PC, só para o seu usuário (sem administrador).%n%nNada no Windows muda sem você confirmar, e tudo que o Lotus Sound mexe pode ser desfeito.
-en.WelcomeLabel2=This will install [name/ver] on this PC, for your user only (no administrator).%n%nNothing in Windows changes without your confirmation, and everything Lotus Sound changes can be undone.
+pt.WelcomeLabel2=Este assistente vai instalar o [name/ver] neste PC, só para o seu usuário. Só o motor de som pede administrador, uma vez.%n%nNada no Windows muda sem você confirmar, e tudo que o Lotus Sound mexe pode ser desfeito.
+en.WelcomeLabel2=This will install [name/ver] on this PC, for your user only. Only the sound engine asks for administrator, once.%n%nNothing in Windows changes without your confirmation, and everything Lotus Sound changes can be undone.
 pt.FinishedHeadingLabel=Tudo pronto. Bom som!
 en.FinishedHeadingLabel=All set. Enjoy the sound!
 pt.FinishedLabel=O Lotus Sound está instalado. Seus dados ficam no seu PC.
@@ -84,6 +93,7 @@ en.FinishedLabelNoIcons=Lotus Sound is installed. Your data stays on your PC.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:DesktopIcon}"; Flags: checkedonce
+Name: "engine"; Description: "{cm:EngineTask}"
 
 [InstallDelete]
 ; The program folder of an earlier version is replaced whole (data lives elsewhere).
@@ -121,14 +131,26 @@ begin
   Result := WizardSilent() and (ExpandConstant('{param:relaunch|0}') = '1');
 end;
 
-// The app needs Microsoft.WindowsDesktop.App 10.x (x64). Read from the registry key the .NET installer writes.
-function HasDesktopRuntime10(): Boolean;
+// The app needs Microsoft.WindowsDesktop.App 10.x (x64). The .NET installer writes its versions in the 32-bit registry
+// view (WOW6432Node), even for x64; the 64-bit view is read too, and the runtime folder itself is the last word.
+function HasVersion10(Root: Integer): Boolean;
 var Names: TArrayOfString; I: Integer;
 begin
   Result := False;
-  if RegGetValueNames(HKLM64, 'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.WindowsDesktop.App', Names) then
+  if RegGetValueNames(Root, 'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.WindowsDesktop.App', Names) then
     for I := 0 to GetArrayLength(Names) - 1 do
       if Copy(Names[I], 1, 3) = '10.' then Result := True;
+end;
+
+function HasDesktopRuntime10(): Boolean;
+var Found: TFindRec;
+begin
+  Result := HasVersion10(HKLM32) or HasVersion10(HKLM64);
+  if not Result and FindFirst(ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App\10.*'), Found) then
+  begin
+    Result := True;
+    FindClose(Found);
+  end;
 end;
 
 function InitializeSetup(): Boolean;
@@ -180,4 +202,51 @@ end;
 function ShouldSkipPage(PageID: Integer): Boolean;
 begin
   Result := IsUpdate() and ((PageID = wpSelectTasks) or (PageID = wpReady));
+end;
+
+// Sound engine (Experimental): EngineSetup.exe runs elevated (one UAC prompt) only for this step; the app stays per-user.
+const EngineClsid = '{6F3A5C1E-6B0D-4C4B-9C2E-5A1F0E7D3B21}';
+
+function EngineRegistered(): Boolean;
+begin
+  Result := RegKeyExists(HKLM64, 'SOFTWARE\Classes\CLSID\' + EngineClsid);
+end;
+
+// Not on any output yet, or this version brings a different engine DLL. An update with the same engine asks nothing.
+function EngineNeedsInstall(): Boolean;
+var Installed, Shipped: String;
+begin
+  Installed := ExpandConstant('{commonpf64}\Lotus Sound Engine\LotusSound.Engine.dll');
+  Shipped := ExpandConstant('{app}\app\engine\LotusSound.Engine.dll');
+  if not FileExists(Shipped) then Result := False
+  else if not EngineRegistered() or not FileExists(Installed) then Result := True
+  else Result := GetSHA256OfFile(Installed) <> GetSHA256OfFile(Shipped);
+end;
+
+function RunEngineSetup(Params: String): Boolean;
+var Code: Integer;
+begin
+  Result := ShellExec('runas', ExpandConstant('{app}\app\engine\EngineSetup.exe'), Params, ExpandConstant('{app}\app\engine'), SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 0);
+  Log(Format('EngineSetup %s -> %d', [Params, Code]));
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  // A silent update (from inside the app) never brings a new administrator prompt: it only refreshes an engine already on.
+  if (CurStep = ssPostInstall) and WizardIsTaskSelected('engine') and EngineNeedsInstall() and (EngineRegistered() or not WizardSilent()) then
+  begin
+    WizardForm.StatusLabel.Caption := CustomMessage('EngineStatus');
+    if not RunEngineSetup('install default') then
+      if WizardSilent() then Log('Engine not installed')
+      else MsgBox(CustomMessage('EngineFailed'), mbInformation, MB_OK);
+  end;
+end;
+
+// Uninstall puts every output back as it was (EngineSetup keeps a backup per output) before the files go.
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var Code: Integer;
+begin
+  if (CurUninstallStep = usUninstall) and EngineRegistered() and FileExists(ExpandConstant('{app}\app\engine\EngineSetup.exe')) then
+    if not (ShellExec('runas', ExpandConstant('{app}\app\engine\EngineSetup.exe'), 'remove all', ExpandConstant('{app}\app\engine'), SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 0)) then
+      if not UninstallSilent() then MsgBox(CustomMessage('EngineRemoveFailed'), mbInformation, MB_OK);
 end;

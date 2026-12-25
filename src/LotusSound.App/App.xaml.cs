@@ -12,6 +12,7 @@ using LotusSound.Core.Journal;
 using LotusSound.Core.Localization;
 using LotusSound.Core.Maintenance;
 using LotusSound.Core.Mixer;
+using LotusSound.Core.Profiles;
 using LotusSound.Core.QuickSwitch;
 using LotusSound.Core.Realtek;
 using LotusSound.Core.ViewModels;
@@ -124,17 +125,25 @@ public partial class App : Application
             : new RunKeyStartup(Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "LotusSound.App.exe")));
         collection.AddSingleton<IAudioSessionBackend>(fakeAudio ? new FakeAudioSessions() : new CoreAudioSessions());
         collection.AddSingleton<MixerViewModel>();
+        var elevatedExe = Path.Combine(AppContext.BaseDirectory, "LotusSound.Elevated.exe");
+        // Equalizer backend: the Lotus Sound engine (Experimental) when installed or when Equalizer APO is not; tests use a fake APO.
         collection.AddSingleton<IApoHost>(fakeAudio ? new FakeApoHost(Path.Combine(paths.Root, "fake-apo"))
-            : new ApoHost(paths.ElevatedRequestsFolder, Path.Combine(AppContext.BaseDirectory, "LotusSound.Elevated.exe"), dev));
+            : new SwitchingApoHost(new EngineHost(EngineHost.DefaultFolder), new ApoHost(paths.ElevatedRequestsFolder, elevatedExe, dev), EngineSetupRunner.Available));
+        var engineSetup = fakeAudio || !EngineSetupRunner.Available ? null : new EngineSetupRunner(paths.ElevatedRequestsFolder, elevatedExe, dev);
         collection.AddSingleton(sp => new EqualizerService(sp.GetRequiredService<IApoHost>(), sp.GetRequiredService<OperationJournal>(),
             sp.GetRequiredService<IAppLog>(), paths.BackupsFolder));
         collection.AddSingleton(sp => new EqualizerViewModel(sp.GetRequiredService<EqualizerService>(), sp.GetRequiredService<IApoHost>(),
-            sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), Environment.OSVersion.Version.ToString()));
+            sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), Environment.OSVersion.Version.ToString())
+            { Spectrum = fakeAudio ? new FakeSpectrum() : new SpectrumCapture(), Player = sp.GetRequiredService<ISoundPlayer>(),
+              EngineSetup = engineSetup is null ? null : (install, endpoint) => engineSetup.RunAsync(install, endpoint, CancellationToken.None) });
         collection.AddSingleton<SettingsViewModel>();
-        collection.AddSingleton(sp => new AutomationEngine(new AutomationActions(
+        collection.AddSingleton<IAutomationActions>(sp => new AutomationActions(
             sp.GetRequiredService<QuickSwitchService>(), sp.GetRequiredService<IAudioSessionBackend>(),
             sp.GetRequiredService<EqualizerService>(), sp.GetRequiredService<IApoHost>(), sp.GetRequiredService<ISettingsStore>(),
-            k => sp.GetRequiredService<ITextCatalog>()[k]), TimeProvider.System, sp.GetRequiredService<IAppLog>()));
+            k => sp.GetRequiredService<ITextCatalog>()[k]));
+        collection.AddSingleton(sp => new AutomationEngine(sp.GetRequiredService<IAutomationActions>(), TimeProvider.System, sp.GetRequiredService<IAppLog>()));
+        collection.AddSingleton(sp => new SoundProfilesViewModel(sp.GetRequiredService<IAutomationActions>(), sp.GetRequiredService<QuickSwitchService>(),
+            sp.GetRequiredService<ISettingsStore>(), sp.GetRequiredService<ITextCatalog>(), sp.GetRequiredService<IAppLog>(), Path.Combine(paths.Root, "covers")));
         collection.AddSingleton(sp => new AutomationViewModel(sp.GetRequiredService<AutomationEngine>(), sp.GetRequiredService<ISettingsStore>(),
             sp.GetRequiredService<ITextCatalog>(), () => sp.GetRequiredService<SettingsViewModel>().TrayEnabled));
         // Automation follows Windows audio events on its own source (a quiet one in screen tests).
@@ -167,7 +176,9 @@ public partial class App : Application
             // Screen tests (fake audio) never call GitHub: no repository there.
         }, new UpdateService(new HttpFetcher(),
             fakeAudio ? null : typeof(App).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "LotusSoundRepository")?.Value,
-            typeof(App).Assembly.GetName().Version ?? new Version(0, 0)), Path.Combine(paths.Root, "updates")));
+            // Development instance only: LOTUSSOUND_PRETEND_VERSION=0.9.0 shows the update flow without installing anything.
+            (dev && Version.TryParse(Environment.GetEnvironmentVariable("LOTUSSOUND_PRETEND_VERSION"), out var pretend) ? pretend : null)
+            ?? typeof(App).Assembly.GetName().Version ?? new Version(0, 0)), Path.Combine(paths.Root, "updates")));
         // Saúde: the report carries the app version, the Windows build and the audio drivers read by the Drivers part.
         Func<Views.HealthView> healthView = () =>
         {
@@ -189,14 +200,14 @@ public partial class App : Application
             var main = new MainWindow(services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<HomeViewModel>(), services.GetRequiredService<DriversViewModel>(), services.GetRequiredService<ConnectionsViewModel>(), services.GetRequiredService<RetaskViewModel>(),
                 services.GetRequiredService<SettingsViewModel>(), services.GetRequiredService<QuickSwitchService>(),
                 services.GetRequiredService<OutputLockService>(), services.GetRequiredService<MixerViewModel>(), services.GetRequiredService<EqualizerViewModel>(),
-                services.GetRequiredService<AutomationViewModel>(), automationHost, healthView, services.GetRequiredService<MaintenanceViewModel>());
+                services.GetRequiredService<AutomationViewModel>(), automationHost, healthView, services.GetRequiredService<MaintenanceViewModel>(), services.GetRequiredService<SoundProfilesViewModel>());
             window = main;
             var queue = DispatcherQueue.GetForCurrentThread();
             // Waits on a kernel event (no polling) for "show yourself" from a second launch.
             var wait = ThreadPool.RegisterWaitForSingleObject(show!, (_, _) => queue.TryEnqueue(main.ShowFromTray), null, Timeout.Infinite, false);
             window.Closed += (_, _) => { wait.Unregister(null); Log.Information("Lotus Sound closed"); Log.CloseAndFlush(); };
             _ = services.GetRequiredService<DisconnectWatcher>().StartAsync();
-            _ = Updater.CheckOnStartAsync(services.GetRequiredService<MaintenanceViewModel>(), main.OfferUpdate);
+            _ = Updater.CheckLoopAsync(services.GetRequiredService<MaintenanceViewModel>(), main);
             if (cmd.Contains("--tray") && main.StartInTray()) Log.Information("Started hidden in the tray (start with Windows)");
             else
             {

@@ -4,13 +4,50 @@
              xmlns:app="using:LotusSound.App"
              xmlns:vm="using:LotusSound.Core.ViewModels"
              xmlns:eq="using:LotusSound.Core.Eq"
-             x:Name="Root" Loaded="OnLoaded">
+             x:Name="Root" Loaded="OnLoaded" Unloaded="OnUnloaded">
   <StackPanel Spacing="18" app:Motion.Stagger="True">
     <!-- Equalizer APO missing: what it is and the official site. Nothing is installed by Lotus Sound. -->
     <Border Style="{StaticResource GlassCardStyle}" Visibility="{x:Bind ViewModel.NotInstalled, Mode=OneWay}">
       <StackPanel Spacing="12">
         <TextBlock Text="{x:Bind ViewModel.ApoSummary, Mode=OneWay}" FontSize="14" Foreground="{StaticResource TextBrush}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="ApoSummary"/>
-        <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind T['Eq_Apo_Site']}" Click="OnOfficialSite" AutomationProperties.AutomationId="ApoSite"/>
+        <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind T['Eq_Apo_Site']}" Click="OnOfficialSite" Visibility="{x:Bind ViewModel.ShowOfficialSite, Mode=OneWay}" AutomationProperties.AutomationId="ApoSite"/>
+        <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind T['Eq_Engine_Install']}" Click="OnInstallEngine" IsEnabled="{x:Bind ViewModel.NotBusy, Mode=OneWay}" Visibility="{x:Bind ViewModel.CanInstallEngine, Mode=OneWay}" AutomationProperties.AutomationId="EngineInstall"/>
+        <TextBlock Text="{x:Bind ViewModel.Status, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" Visibility="{x:Bind ViewModel.IsEngine, Mode=OneWay}"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Quick controls: one switch for the whole effect and three gentle tone knobs over the chosen preset. -->
+    <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.Installed, Mode=OneWay}">
+      <StackPanel Spacing="18">
+        <Grid ColumnSpacing="14">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource IconTileStyle}"><FontIcon Glyph="&#xE7E8;" FontSize="18" Foreground="{StaticResource PinkBrush}"/></Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="{x:Bind T['Eq_Power']}" Style="{StaticResource CardTitleStyle}"/>
+            <TextBlock Text="{x:Bind T['Eq_Power_Help']}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+          </StackPanel>
+          <ToggleSwitch Grid.Column="2" x:Name="PowerSwitch" IsOn="{x:Bind ViewModel.Power, Mode=OneWay}" Toggled="OnPower" IsEnabled="{x:Bind ViewModel.NotBusy, Mode=OneWay}"
+                        OnContent="{x:Bind T['Eq_Power_On']}" OffContent="{x:Bind T['Eq_Power_OffLabel']}" MinWidth="0" AutomationProperties.AutomationId="EqPower"/>
+        </Grid>
+        <Grid ColumnSpacing="24">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <StackPanel Spacing="2">
+            <Grid><TextBlock Text="{x:Bind T['Eq_Tone_Bass']}" FontWeight="SemiBold"/><TextBlock Text="{x:Bind ViewModel.ToneBassText, Mode=OneWay}" HorizontalAlignment="Right" Foreground="{StaticResource RoseBrush}"/></Grid>
+            <Slider Minimum="-6" Maximum="6" StepFrequency="0.5" Value="{x:Bind ViewModel.ToneBass, Mode=TwoWay}" AutomationProperties.AutomationId="EqToneBass" AutomationProperties.Name="{x:Bind T['Eq_Tone_Bass']}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="2">
+            <Grid><TextBlock Text="{x:Bind T['Eq_Tone_Clarity']}" FontWeight="SemiBold"/><TextBlock Text="{x:Bind ViewModel.ToneClarityText, Mode=OneWay}" HorizontalAlignment="Right" Foreground="{StaticResource RoseBrush}"/></Grid>
+            <Slider Minimum="-6" Maximum="6" StepFrequency="0.5" Value="{x:Bind ViewModel.ToneClarity, Mode=TwoWay}" AutomationProperties.AutomationId="EqToneClarity" AutomationProperties.Name="{x:Bind T['Eq_Tone_Clarity']}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="2">
+            <Grid><TextBlock Text="{x:Bind T['Eq_Tone_Treble']}" FontWeight="SemiBold"/><TextBlock Text="{x:Bind ViewModel.ToneTrebleText, Mode=OneWay}" HorizontalAlignment="Right" Foreground="{StaticResource RoseBrush}"/></Grid>
+            <Slider Minimum="-6" Maximum="6" StepFrequency="0.5" Value="{x:Bind ViewModel.ToneTreble, Mode=TwoWay}" AutomationProperties.AutomationId="EqToneTreble" AutomationProperties.Name="{x:Bind T['Eq_Tone_Treble']}"/>
+          </StackPanel>
+        </Grid>
+        <Grid>
+          <TextBlock Text="{x:Bind T['Eq_Tone_Help']}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" Margin="0,0,120,0" VerticalAlignment="Center"/>
+          <HyperlinkButton Content="{x:Bind T['Eq_Tone_Reset']}" Click="OnToneReset" IsEnabled="{x:Bind ViewModel.HasTone, Mode=OneWay}" HorizontalAlignment="Right" AutomationProperties.AutomationId="EqToneReset"/>
+        </Grid>
       </StackPanel>
     </Border>
 
@@ -24,13 +61,20 @@
         </GridView.ItemContainerStyle>
         <GridView.ItemTemplate>
           <DataTemplate x:DataType="eq:EqPreset">
-            <Border Width="176" Height="124" Padding="14,12" CornerRadius="10" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1"
+            <Border Width="184" Height="132" CornerRadius="10" Background="{StaticResource SlotBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1"
                     AutomationProperties.Name="{x:Bind Name}" ToolTipService.ToolTip="{x:Bind Description}">
-              <Grid RowSpacing="6">
-                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="36"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <FontIcon Glyph="{x:Bind app:PresetLook.Glyph(Id)}" FontSize="16" Foreground="{StaticResource PinkBrush}" HorizontalAlignment="Left"/>
-                <TextBlock Grid.Row="1" Text="{x:Bind Name}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" LineHeight="17" VerticalAlignment="Top"/>
-                <Polyline Grid.Row="2" Points="{x:Bind app:PresetLook.Sparkline(Bands)}" Stroke="{StaticResource PinkBrush}" StrokeThickness="1.5" Opacity="0.8" Height="34" Width="132" HorizontalAlignment="Left"/>
+              <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="72"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <!-- Cover art: the style's colours, a big faint icon and the real curve of the preset. -->
+                <Grid CornerRadius="9,9,0,0" Background="{x:Bind app:PresetLook.Cover(Id)}">
+                  <FontIcon Glyph="{x:Bind app:PresetLook.Glyph(Id)}" FontSize="60" Foreground="White" Opacity="0.16" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,10,0"/>
+                  <Polygon Points="{x:Bind app:PresetLook.SparkArea(Bands)}" Fill="#26FFFFFF"/>
+                  <Polyline Points="{x:Bind app:PresetLook.Sparkline(Bands)}" Stroke="White" StrokeThickness="1.8" Opacity="0.9" StrokeLineJoin="Round"/>
+                  <Border Width="30" Height="30" CornerRadius="8" Background="#33000000" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0">
+                    <FontIcon Glyph="{x:Bind app:PresetLook.Glyph(Id)}" FontSize="15" Foreground="White"/>
+                  </Border>
+                </Grid>
+                <TextBlock Grid.Row="1" Text="{x:Bind Name}" Margin="12,8,12,8" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" LineHeight="17" VerticalAlignment="Center"/>
               </Grid>
             </Border>
           </DataTemplate>
@@ -38,6 +82,21 @@
       </GridView>
       <TextBlock Text="{x:Bind ViewModel.PresetDescription, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="EqPresetDescription"/>
     </StackPanel>
+
+    <!-- Test scenes: game-like sounds made by the app (no download) to hear each preset before choosing. -->
+    <Border Style="{StaticResource CardStyle}">
+      <StackPanel Spacing="14">
+        <Grid ColumnSpacing="14">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource IconTileStyle}"><FontIcon Glyph="&#xE768;" FontSize="18" Foreground="{StaticResource PinkBrush}"/></Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="{x:Bind T['Eq_Scenes']}" Style="{StaticResource CardTitleStyle}"/>
+            <TextBlock Text="{x:Bind T['Eq_Scenes_Help']}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+          </StackPanel>
+        </Grid>
+        <StackPanel x:Name="SceneRow" Orientation="Horizontal" Spacing="10"/>
+      </StackPanel>
+    </Border>
 
     <Grid ColumnSpacing="16">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -58,6 +117,7 @@
         </Grid>
         <Slider Minimum="-30" Maximum="0" StepFrequency="0.5" Value="{x:Bind ViewModel.Preamp, Mode=TwoWay}" Visibility="{x:Bind ViewModel.ManualPreamp, Mode=OneWay}" Header="{StaticResource Eq_PreampHeader}"/>
         <Grid x:Name="CurveHost" Height="220" Background="Transparent" SizeChanged="OnCurveSize" PointerWheelChanged="OnCurveWheel" AutomationProperties.AutomationId="EqCurve">
+          <Canvas x:Name="SpectrumLayer" IsHitTestVisible="False"/>
           <Canvas x:Name="Grid0"/>
           <Canvas x:Name="Plot"/>
         </Grid>
@@ -116,11 +176,29 @@
       </StackPanel>
     </Border>
 
+    <!-- Lotus Sound engine only: balance, mono, swap (valid at the next apply). -->
+    <Border Style="{StaticResource GlassCardStyle}" Visibility="{x:Bind ViewModel.ShowEngineExtras, Mode=OneWay}">
+      <StackPanel Spacing="10">
+        <TextBlock Text="{x:Bind T['Eq_Extras_Title']}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+        <TextBlock Text="{x:Bind T['Eq_Extras_Help']}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+        <Grid ColumnSpacing="14">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+          <TextBlock Text="{x:Bind T['Eq_Balance']}" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}"/>
+          <Slider Grid.Column="1" Minimum="-100" Maximum="100" StepFrequency="5" Value="{x:Bind ViewModel.Balance, Mode=TwoWay}"
+                  AutomationProperties.AutomationId="EqBalance" AutomationProperties.Name="{x:Bind T['Eq_Balance']}"/>
+          <TextBlock Grid.Column="2" Text="{x:Bind ViewModel.BalanceText, Mode=OneWay}" VerticalAlignment="Center" Foreground="{StaticResource SecondaryTextBrush}"/>
+        </Grid>
+        <ToggleSwitch OnContent="{x:Bind T['Eq_Mono']}" OffContent="{x:Bind T['Eq_Mono']}" IsOn="{x:Bind ViewModel.Mono, Mode=TwoWay}" AutomationProperties.AutomationId="EqMono"/>
+        <ToggleSwitch OnContent="{x:Bind T['Eq_Swap']}" OffContent="{x:Bind T['Eq_Swap']}" IsOn="{x:Bind ViewModel.Swap, Mode=TwoWay}" AutomationProperties.AutomationId="EqSwap"/>
+      </StackPanel>
+    </Border>
+
     <!-- APO watch: each item with its state; processing is always NOT VERIFIED (spike M7). -->
     <Border Style="{StaticResource GlassCardStyle}">
       <StackPanel Spacing="10">
         <TextBlock Text="{x:Bind T['Eq_Watch']}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
         <TextBlock Text="{x:Bind ViewModel.ApoSummary, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="WrapWholeWords"/>
+        <HyperlinkButton Content="{x:Bind T['Eq_Engine_Remove']}" Click="OnRemoveEngine" Padding="0" IsEnabled="{x:Bind ViewModel.NotBusy, Mode=OneWay}" Visibility="{x:Bind ViewModel.CanRemoveEngine, Mode=OneWay}" AutomationProperties.AutomationId="EngineRemove"/>
         <ItemsControl ItemsSource="{x:Bind ViewModel.Checks}" AutomationProperties.AutomationId="EqChecks">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:EqCheckRow">
