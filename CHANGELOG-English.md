@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.9.3-beta] — 2026-12-25
+
+### Changed
+- **Settings reorganized** in four parts: General (tray, hotkey, confirmation sound, start with Windows, output lock, language), Automation, Updates, and Restore and history. "See what is new" opens the Updates part directly.
+
 ## [0.9.2-beta] — 2026-12-25
 
 ### Added

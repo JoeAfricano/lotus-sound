@@ -2,12 +2,30 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:app="using:LotusSound.App">
-  <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
     <StackPanel Style="{StaticResource PagePanelStyle}" app:Motion.Stagger="True">
       <StackPanel Spacing="4">
         <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource PageTitleStyle}" AutomationProperties.AutomationId="SectionTitle"/>
         <TextBlock Text="{x:Bind ViewModel.Tagline}" Style="{StaticResource PageTaglineStyle}"/>
       </StackPanel>
+
+      <!-- Four parts instead of one long page (no new tab): everyday options, Automation, updates, and undo + history. -->
+      <SelectorBar x:Name="Parts" SelectionChanged="OnPart">
+        <SelectorBarItem x:Name="GeneralTab" AutomationProperties.AutomationId="Part_general" IsSelected="True">
+          <SelectorBarItem.Icon><FontIcon Glyph="&#xE713;"/></SelectorBarItem.Icon>
+        </SelectorBarItem>
+        <SelectorBarItem x:Name="AutomationTab" AutomationProperties.AutomationId="Part_automation">
+          <SelectorBarItem.Icon><FontIcon Glyph="&#xE945;"/></SelectorBarItem.Icon>
+        </SelectorBarItem>
+        <SelectorBarItem x:Name="UpdatesTab" AutomationProperties.AutomationId="Part_updates">
+          <SelectorBarItem.Icon><FontIcon Glyph="&#xE895;"/></SelectorBarItem.Icon>
+        </SelectorBarItem>
+        <SelectorBarItem x:Name="SafetyTab" AutomationProperties.AutomationId="Part_safety">
+          <SelectorBarItem.Icon><FontIcon Glyph="&#xE777;"/></SelectorBarItem.Icon>
+        </SelectorBarItem>
+      </SelectorBar>
+
+      <StackPanel x:Name="GeneralPart" Spacing="18">
 
       <!-- Modo bandeja: the only resident mode, off until the user turns it on (master prompt 7.3). -->
       <Border Style="{StaticResource HeroCardStyle}" app:Motion.Lift="True">
@@ -92,9 +110,11 @@
         </Grid>
       </Border>
 
-      <ContentControl x:Name="AutomationSlot" HorizontalContentAlignment="Stretch"/>
+      <ContentControl x:Name="LanguageSlot" HorizontalContentAlignment="Stretch"/>
+      </StackPanel>
 
-      <ContentControl x:Name="MaintenanceSlot" HorizontalContentAlignment="Stretch"/>
+      <ContentControl x:Name="AutomationSlot" HorizontalContentAlignment="Stretch" Visibility="Collapsed"/>
+      <ContentControl x:Name="MaintenanceSlot" HorizontalContentAlignment="Stretch" Visibility="Collapsed"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

@@ -16,7 +16,7 @@
 
 **Lotus Sound** é um aplicativo para Windows que entende o que está ligado no áudio do seu PC, faz o som sair onde você quer, equaliza e explica problemas. Feito para quem joga no PC e não é especialista em áudio.
 
-> Versão **0.9.2 Beta**. Nada no Windows muda sem você confirmar, e tudo o que o Lotus Sound mexe pode ser desfeito.
+> Versão **0.9.3 Beta**. Nada no Windows muda sem você confirmar, e tudo o que o Lotus Sound mexe pode ser desfeito.
 
 [English below](#english)
 

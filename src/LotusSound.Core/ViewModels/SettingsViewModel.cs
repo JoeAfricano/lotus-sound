@@ -43,6 +43,10 @@ public sealed class SettingsViewModel : ObservableObject
     public event EventHandler? HotkeyChanged;
 
     public string Heading => text["Settings_Heading"];
+    public string TabGeneral => text["Settings_Tab_General"];
+    public string TabAutomation => text["Settings_Tab_Automation"];
+    public string TabUpdates => text["Settings_Tab_Updates"];
+    public string TabSafety => text["Settings_Tab_Safety"];
     public string Tagline => text["Settings_Tagline"];
     public string TrayTitle => text["Settings_Tray_Title"];
     public string TrayEffect => text["Settings_Tray_Effect"];

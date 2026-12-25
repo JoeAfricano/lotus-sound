@@ -177,6 +177,13 @@ Projeto em `%USERPROFILE%\Documents\Projetos\Lotus Sound`. O Lotus (`%USERPROFIL
 - Instalador único (25/12, pedido do José): a tarefa "engine" (marcada) roda `EngineSetup install default` (saída padrão atual) com um aviso de administrador só nesse passo; o app continua por usuário. Atualização silenciosa nunca traz aviso novo: só renova um motor já instalado (SHA-256 da DLL diferente). Desinstalar roda `EngineSetup remove all` (todas as saídas voltam pelo backup). `Build-Installer.ps1` compila o motor antes e mantém a pasta `engine`.
 - Não verificado: Instalar/Remover pelo botão do app com o aviso de administrador real; motor em duas saídas de verdade (só simulado); fone USB/Bluetooth.
 
+## Estado em 25/12/2026 — 0.9.2 Beta publicado
+
+- Release `v0.9.2-beta` (PR #1, merge `af3d1b7`) com instalador único (app + motor) e `.sha256` conferido baixando de volta.
+- Atualização no estilo do Lotus: procura ao abrir e a cada 12 h (laço de 30 min que só lê a configuração), ponto na aba Configurações, barra "Atualizar agora" + "Ver novidades", notas da versão em Configurações, "Instalar sozinho" com aviso de 20 s, "Depois", e nunca com jogo em tela cheia (`SHQueryUserNotificationState`). Versão mostrada como "0.9.2 Beta" (`DisplayTag`). Testar o fluxo sem instalar: instância de dev com `LOTUSSOUND_PRETEND_VERSION=0.9.0` (a instância de dev nunca roda o instalador).
+- `tools\Engine-DevTasks.ps1` e `.github/` ficaram fora do commit (ferramenta local de teste; CI espera o escopo `workflow`).
+- Pendente: apagar as tarefas agendadas de teste (`tools\Engine-DevTasks.ps1 -Remove`, admin) e a cópia antiga em `%USERPROFILE%\Programas\Lotus Sound` (esperando o José).
+
 ## Instalado no PC (19/12/2026)
 
 - Cópia Release em `%USERPROFILE%\Programas\Lotus Sound` (cópia da saída de build `src\LotusSound.App\bin\x64\Release\...\win-x64`; `dotnet publish` não leva o `LotusSound.App.pri`/`.xbf`, por isso copiar a saída do build). Atalhos na área de trabalho e no menu Iniciar (`tools\Install-StartMenuShortcut.ps1`, rodado no terminal do José porque o menu Iniciar fica em %APPDATA%).

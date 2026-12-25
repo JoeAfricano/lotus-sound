@@ -595,6 +595,10 @@
   <data name="Update_Bar_Auto" xml:space="preserve"><value>Instalando em {0} s. O Lotus Sound fecha e abre de novo sozinho.</value></data>
   <data name="Maint_Update_News" xml:space="preserve"><value>Novidades da versão {0}</value></data>
   <data name="Maint_Update_Page" xml:space="preserve"><value>Ver no GitHub</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Geral</value></data>
+  <data name="Settings_Tab_Automation" xml:space="preserve"><value>Automação</value></data>
+  <data name="Settings_Tab_Updates" xml:space="preserve"><value>Atualizações</value></data>
+  <data name="Settings_Tab_Safety" xml:space="preserve"><value>Restaurar e histórico</value></data>
   <data name="Mixer_Heading" xml:space="preserve"><value>Som</value></data>
   <data name="Mixer_Tagline" xml:space="preserve"><value>O volume de cada programa, separado em grupos.</value></data>
   <data name="Mixer_Group_Game" xml:space="preserve"><value>Jogo</value></data>
@@ -713,7 +717,7 @@
   <data name="Drivers_Help_Adrenaline" xml:space="preserve"><value>Fórum Adrenaline</value></data>
   <data name="Drivers_Help_MicrosoftQA" xml:space="preserve"><value>Microsoft Q&amp;A</value></data>
   <data name="Settings_Heading" xml:space="preserve"><value>Configurações</value></data>
-  <data name="Settings_Tagline" xml:space="preserve"><value>Bandeja, atalho e o som de confirmação.</value></data>
+  <data name="Settings_Tagline" xml:space="preserve"><value>O dia a dia, a automação, as atualizações e como desfazer tudo.</value></data>
   <data name="Settings_Tray_Title" xml:space="preserve"><value>Modo bandeja</value></data>
   <data name="Settings_Tray_Effect" xml:space="preserve"><value>Troque fone e caixa sem abrir o app: pelo ícone perto do relógio ou com o atalho de teclado, até dentro do jogo.</value></data>
   <data name="Settings_Tray_How" xml:space="preserve"><value>Com ele ligado, fechar a janela deixa o Lotus Sound na bandeja. Para fechar de vez, use Sair no menu do ícone.</value></data>

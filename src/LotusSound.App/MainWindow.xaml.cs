@@ -97,7 +97,7 @@ public sealed partial class MainWindow : Window
                 Sections.Connections => new HomeView(home, retask, new ConnectionsView(connections, retask, embedded: true)),
                 Sections.Sound => new SoundView(mixer, equalizer, equalizer.Text, () => WinRT.Interop.WindowNative.GetWindowHandle(this)),
                 Sections.Help => new HelpView(equalizer.Text, healthView(), new DriversView(drivers), drivers.Heading, drivers.Tagline),
-                Sections.Settings => new SettingsView(settings, new AutomationView(automation), new MaintenanceView(maintenance)),
+                Sections.Settings => new SettingsView(settings, new AutomationView(automation), () => new MaintenanceView(maintenance)),
                 _ => new SectionView(section, ViewModel),
             };
         // The new page comes in from the side of the tab that was clicked.

@@ -59,6 +59,7 @@ public sealed partial class MainWindow
             return;
         }
         Nav.SelectedItem = Nav.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i => (string)i.Tag == Sections.Settings);
+        if (views.TryGetValue(Sections.Settings, out var view) && view is Views.SettingsView settingsView) settingsView.ShowUpdates();
     }
 
     private async Task RunUpdateAsync()
